@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -11,27 +11,76 @@
   --bg-soft:#f3f8fc;
   --bg-mint:#eef9f4;
   --bg-warn:#fff8eb;
+  --card:#ffffff;
+  --card-s:#f7fbfe;
+  --nav-bg:rgba(255,255,255,0.96);
   --ink:#0f2638;
   --ink-mid:#365066;
   --ink-muted:#5c758a;
   --line:#d5e4f0;
+  --line-soft:#e3edf5;
   --blue:#0b5e9c;
   --blue-bright:#0f7cc3;
   --blue-pale:#e8f3fb;
   --green:#128a5f;
   --green-bright:#10b981;
+  --green-bg:#e4f7ee;
+  --green-bd:#b5e4ce;
+  --green-ink:#124d36;
   --amber:#b45309;
   --amber-bd:#d97706;
+  --amber-ink:#8a4703;
   --red:#dc2626;
+  --hero-grad:radial-gradient(circle at 82% 18%,#e2f2fc 0%,#ffffff 52%);
+  --mint-grad:linear-gradient(180deg,#f1fbf6 0%,#f8fdfb 100%);
+  --mint-bd:#d4ede1;
+  --tbl-th:#edf5fc;
+  --svg-bg:#f7fbfe;
+  --svg-grad:linear-gradient(180deg,#f1f8fd 0%,#fbfdff 100%);
   --radius:16px;
   --shadow:0 12px 32px rgba(11,94,156,0.08);
   --shadow-sm:0 4px 14px rgba(11,94,156,0.05);
+}
+[data-theme="dark"]{
+  --bg:#07131f;
+  --bg-soft:#0b1b2b;
+  --bg-mint:#09211b;
+  --bg-warn:#271a07;
+  --card:#102336;
+  --card-s:#142b42;
+  --nav-bg:rgba(7,19,31,0.94);
+  --ink:#eaf4fc;
+  --ink-mid:#bfd4e6;
+  --ink-muted:#8aa6be;
+  --line:#1f3d58;
+  --line-soft:#163047;
+  --blue:#4db8ff;
+  --blue-bright:#38bdf8;
+  --blue-pale:#13314a;
+  --green:#2dd49a;
+  --green-bright:#34d399;
+  --green-bg:#0d3026;
+  --green-bd:#1d5e49;
+  --green-ink:#a7f3d0;
+  --amber:#fbbf24;
+  --amber-bd:#f59e0b;
+  --amber-ink:#fde68a;
+  --red:#f87171;
+  --hero-grad:radial-gradient(circle at 82% 18%,#113452 0%,#07131f 55%);
+  --mint-grad:linear-gradient(180deg,#081d18 0%,#07151c 100%);
+  --mint-bd:#164136;
+  --tbl-th:#142e47;
+  --svg-bg:#0d2033;
+  --svg-grad:linear-gradient(180deg,#0e2438 0%,#122b42 100%);
+  --shadow:0 14px 36px rgba(0,0,0,0.42);
+  --shadow-sm:0 4px 16px rgba(0,0,0,0.3);
 }
 html{scroll-behavior:smooth;}
 body{
   margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;
   line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;
+  transition:background-color .25s,color .25s;
 }
 img{max-width:100%;display:block;}
 a{color:var(--blue);text-decoration:none;}
@@ -40,79 +89,79 @@ button,select,input,textarea{font-family:inherit;}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
 .prog{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--blue),var(--green-bright));z-index:1200;}
 /* NAV */
-.nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.nav{position:sticky;top:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
 .nav-in{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:15.5px;white-space:nowrap;}
-.brand-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.brand-ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0b5e9c,#128a5f);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
 .nav-links{display:flex;align-items:center;gap:20px;}
 .nav-links a{font-size:13.5px;font-weight:700;color:var(--ink-mid);padding:4px 2px;border-bottom:2px solid transparent;transition:all .2s;}
 .nav-links a:hover{color:var(--blue);border-bottom-color:var(--blue);text-decoration:none;}
-.nav-act{display:flex;align-items:center;gap:8px;}
-.btn-lang{border:1px solid #b8d3e8;background:var(--blue-pale);color:var(--blue);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;}
-.btn-lang:hover{background:#d7eaf8;}
-.menu-btn{display:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:15px;cursor:pointer;}
+.nav-act{display:flex;align-items:center;gap:7px;}
+.btn-pill{border:1px solid var(--line);background:var(--blue-pale);color:var(--blue);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.btn-pill:hover{filter:brightness(1.06);}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:8px;font-size:15px;cursor:pointer;}
 /* SECTIONS */
 .sec{padding:64px 0;}
-.sec-soft{background:var(--bg-soft);border-top:1px solid #e3edf5;border-bottom:1px solid #e3edf5;}
-.sec-mint{background:linear-gradient(180deg,#f1fbf6 0%,#f8fdfb 100%);border-top:1px solid #d4ede1;border-bottom:1px solid #d4ede1;}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--green);background:#e4f7ee;border:1px solid #b5e4ce;padding:4px 12px;border-radius:999px;margin-bottom:12px;}
-.h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 12px 0;font-weight:900;color:#0b283f;letter-spacing:-.015em;}
-.h2{font-size:clamp(24px,3vw,33px);line-height:1.25;margin:0 0 10px 0;font-weight:800;color:#0d314d;}
+.sec-soft{background:var(--bg-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
+.sec-mint{background:var(--mint-grad);border-top:1px solid var(--mint-bd);border-bottom:1px solid var(--mint-bd);}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--green);background:var(--green-bg);border:1px solid var(--green-bd);padding:4px 12px;border-radius:999px;margin-bottom:12px;}
+.h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 12px 0;font-weight:900;color:var(--ink);letter-spacing:-.015em;}
+.h2{font-size:clamp(24px,3vw,33px);line-height:1.25;margin:0 0 10px 0;font-weight:800;color:var(--ink);}
 .h3{font-size:17.5px;line-height:1.35;margin:0 0 8px 0;font-weight:700;color:var(--blue);}
 .slogan{font-size:18px;font-weight:700;color:var(--blue);margin:0 0 18px 0;}
 .sub{font-size:15px;color:var(--ink-mid);margin:0 0 22px 0;max-width:680px;}
 /* BUTTONS & CHIPS */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all .2s;}
-.btn-p{background:var(--blue);color:#fff;}
+.btn-p{background:#0b5e9c;color:#fff;}
 .btn-p:hover{background:#094a7c;text-decoration:none;}
-.btn-g{background:var(--green);color:#fff;}
+.btn-g{background:#128a5f;color:#fff;}
 .btn-g:hover{background:#0d6e4b;text-decoration:none;}
-.btn-o{background:#fff;border-color:#b8d3e8;color:var(--blue);}
+.btn-o{background:var(--card);border-color:var(--line);color:var(--blue);}
 .btn-o:hover{background:var(--blue-pale);text-decoration:none;}
 .chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
-.chip{border:1px solid #bdd7ec;background:#fff;color:var(--blue);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;}
 .chip:hover{background:var(--blue-pale);}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
-.chip.on-g{background:var(--green);border-color:var(--green);color:#fff;}
-.chip.on-a{background:var(--amber);border-color:var(--amber);color:#fff;}
+.chip.on{background:#0b5e9c;border-color:#0b5e9c;color:#fff;}
+.chip.on-g{background:#128a5f;border-color:#128a5f;color:#fff;}
+.chip.on-a{background:#b45309;border-color:#b45309;color:#fff;}
 /* CARDS & GRIDS */
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
-.card-s{background:#f7fbfe;border:1px solid var(--line);border-radius:13px;padding:14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.card-s{background:var(--card-s);border:1px solid var(--line);border-radius:13px;padding:14px;}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;width:fit-content;}
 .tag-b{background:var(--blue-pale);color:var(--blue);}
-.tag-g{background:var(--green);color:#fff;}
-.tag-a{background:#f59e0b;color:#fff;}
+.tag-g{background:#128a5f;color:#fff;}
+.tag-a{background:#d97706;color:#fff;}
 /* HERO */
-.hero{padding:38px 0 54px 0;background:radial-gradient(circle at 82% 18%,#e2f2fc 0%,#ffffff 52%);}
+.hero{padding:38px 0 54px 0;background:var(--hero-grad);}
 .hero-grid{display:grid;grid-template-columns:0.95fr 1.2fr;gap:30px;align-items:center;}
 .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px 0;}
-.hpill{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 13px;box-shadow:var(--shadow-sm);}
+.hpill{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 13px;box-shadow:var(--shadow-sm);}
 .hpill b{display:block;font-size:16px;color:var(--blue);font-weight:800;}
 .hpill span{font-size:11.5px;color:var(--ink-muted);}
-.hero-visual{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 16px 40px rgba(11,94,156,0.11);}
-.hero-photo-wrap{position:relative;border-radius:14px;overflow:hidden;background:#e6f2fa;aspect-ratio:4/3;cursor:zoom-in;border:1px solid #cce0f0;}
+.hero-visual{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);}
+.hero-photo-wrap{position:relative;border-radius:14px;overflow:hidden;background:var(--card-s);aspect-ratio:4/3;cursor:zoom-in;border:1px solid var(--line);}
 .hero-photo-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .35s;}
 .hero-photo-wrap:hover img{transform:scale(1.03);}
-.zoom-badge{position:absolute;right:12px;bottom:12px;background:rgba(11,40,63,0.84);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);}
-.seal-badge{position:absolute;left:12px;top:12px;background:rgba(18,138,95,0.94);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.18);}
-.canvas-box{position:relative;border-radius:13px;overflow:hidden;border:1px solid #c9ddec;background:#e4f2fb;}
+.zoom-badge{position:absolute;right:12px;bottom:12px;background:rgba(11,40,63,0.86);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);}
+.seal-badge{position:absolute;left:12px;top:12px;background:rgba(18,138,95,0.94);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+.canvas-box{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--svg-bg);}
 .canvas-box canvas{display:block;width:100%;height:290px;}
-.range{width:100%;accent-color:var(--blue);cursor:pointer;margin:4px 0;}
-/* SECTION 2: FLOWCHART (IMAGE 4) */
+.range{width:100%;accent-color:var(--blue-bright);cursor:pointer;margin:4px 0;}
+/* SECTION 2: FLOWCHART */
 .flow-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;}
-.fcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;}
+.fcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;}
 .fcard:hover,.fcard.active{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-2px);}
-.fcard-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;}
-.fcard.active .fcard-num{background:var(--green);}
-.fcard-svg{background:linear-gradient(180deg,#f1f8fd 0%,#fbfdff 100%);border:1px solid #d7e7f4;border-radius:12px;margin:10px 0;overflow:hidden;}
+.fcard-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#0b5e9c;color:#fff;font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0;}
+.fcard.active .fcard-num{background:#128a5f;}
+.fcard-svg{background:var(--svg-grad);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden;}
 .fcard-svg svg{display:block;width:100%;height:130px;}
 .fcard-cap{font-size:13.5px;color:var(--ink-mid);margin:0;line-height:1.58;}
-.chain-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px;}
-.cnode{padding:8px 14px;border-radius:10px;background:#f2f8fc;border:1.5px solid #c9ddec;font-size:13px;font-weight:800;color:var(--ink-mid);cursor:pointer;transition:all .2s;}
-.cnode.active{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.04);}
+.chain-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px;}
+.cnode{padding:8px 14px;border-radius:10px;background:var(--card-s);border:1.5px solid var(--line);font-size:13px;font-weight:800;color:var(--ink-mid);cursor:pointer;transition:all .2s;}
+.cnode.active{background:#0b5e9c;border-color:#0b5e9c;color:#fff;transform:scale(1.04);}
 .carrow{color:var(--green);font-weight:900;font-size:16px;}
 @keyframes spinCW{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
 @keyframes spinCCW{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
@@ -122,54 +171,56 @@ button,select,input,textarea{font-family:inherit;}
 .rot-ccw{transform-box:fill-box;transform-origin:center;animation:spinCCW 4s linear infinite;}
 .flow-line{stroke-dasharray:7 5;animation:dashFlow .9s linear infinite;}
 .bob{animation:waveBob 2.4s ease-in-out infinite;}
-.elec-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);}
+.elec-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);}
 .vid-drawer{display:none;margin-top:16px;}
 .vid-drawer.open{display:block;}
-.vid-frame{position:relative;padding-top:56.25%;background:#0e2538;border-radius:12px;overflow:hidden;}
+.vid-frame{position:relative;padding-top:56.25%;background:#0a1c2d;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
 .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-/* SECTION 3: TECH ANALYSIS & PHOTO WALL (IMAGE 2) */
-.hz-meter{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;}
+/* SECTION 3: TECH ANALYSIS, EARLY VIDEOS & PHOTO WALL */
+.hz-meter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;}
 .hz-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
-.hz-col{border-radius:12px;padding:12px;border:1.5px solid var(--line);background:#f9fcfe;}
-.hz-col.ok{border-color:var(--green);background:#eefaf4;}
-.hz-col.surge{border-color:#0f7cc3;background:linear-gradient(135deg,#e8f6ff 0%,#e7fbf2 100%);box-shadow:0 0 0 3px rgba(16,185,129,0.18);}
-.hz-col.fail{border-color:#e5b3b3;background:#fff6f6;}
-.bar-t{height:10px;background:#dce8f2;border-radius:999px;overflow:hidden;margin-top:6px;}
+.hz-col{border-radius:12px;padding:12px;border:1.5px solid var(--line);background:var(--card-s);}
+.hz-col.ok{border-color:var(--green);background:var(--green-bg);}
+.hz-col.surge{border-color:var(--blue-bright);background:var(--blue-pale);box-shadow:0 0 0 3px rgba(16,185,129,0.2);}
+.hz-col.fail{border-color:rgba(220,38,38,0.45);background:rgba(220,38,38,0.08);}
+.bar-t{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px;}
 .bar-f{height:100%;border-radius:999px;transition:width .25s,background .25s;}
+.early-vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px;}
+.evid-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
-.b-tile{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#e7f1f8;aspect-ratio:4/3;cursor:zoom-in;}
+.b-tile{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--card-s);aspect-ratio:4/3;cursor:zoom-in;}
 .b-tile.big{grid-column:span 2;aspect-ratio:16/10;}
 .b-tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
 .b-tile:hover img{transform:scale(1.04);}
-.b-cap{position:absolute;left:0;right:0;bottom:0;padding:8px 11px;background:linear-gradient(0deg,rgba(10,28,44,0.84) 0%,rgba(10,28,44,0) 100%);color:#fff;font-size:12px;font-weight:700;}
-.b-slot{border:1.5px dashed #aac8df;background:#f7fbfe;border-radius:13px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--ink-mid);}
+.b-cap{position:absolute;left:0;right:0;bottom:0;padding:8px 11px;background:linear-gradient(0deg,rgba(7,20,32,0.88) 0%,rgba(7,20,32,0) 100%);color:#fff;font-size:12px;font-weight:700;}
+.b-slot{border:1.5px dashed var(--line);background:var(--card-s);border-radius:13px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--ink-mid);}
 .b-slot b{font-size:12.5px;color:var(--blue);}
 .b-slot span{font-size:11px;color:var(--ink-muted);margin-top:4px;}
-.img-fb{display:none;position:absolute;inset:0;background:#eef5fa;align-items:center;justify-content:center;flex-direction:column;padding:12px;text-align:center;font-size:12px;color:var(--ink-mid);}
+.img-fb{display:none;position:absolute;inset:0;background:var(--card-s);align-items:center;justify-content:center;flex-direction:column;padding:12px;text-align:center;font-size:12px;color:var(--ink-mid);}
 .is-err img{display:none;}
 .is-err .img-fb{display:flex;}
-/* SECTION 4: ECONOMIC BENEFIT (IMAGES 1, 3, 6) */
-.roi-banner{background:linear-gradient(135deg,#0b4d82 0%,#0f759c 55%,#128a5f 100%);color:#fff;border-radius:20px;padding:28px 26px;margin-bottom:22px;box-shadow:0 14px 36px rgba(11,77,130,0.2);}
+/* SECTION 4: ECONOMIC BENEFIT */
+.roi-banner{background:linear-gradient(135deg,#0b4d82 0%,#0f759c 55%,#128a5f 100%);color:#fff;border-radius:20px;padding:28px 26px;margin-bottom:22px;box-shadow:0 14px 36px rgba(11,77,130,0.24);}
 .roi-banner .ey{font-size:13px;color:#bcebd7;font-weight:700;letter-spacing:.04em;margin-bottom:6px;}
-.roi-banner .big-hook{font-size:clamp(24px,3.6vw,38px);font-weight:900;line-height:1.22;margin:0 0 18px 0;}
+.roi-banner .big-hook{font-size:clamp(24px,3.6vw,38px);font-weight:900;line-height:1.22;margin:0 0 18px 0;color:#fff;}
 .roi-switch{display:inline-flex;gap:10px;flex-wrap:wrap;align-items:center;}
 .rsw-btn{border:2px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.12);color:#fff;padding:11px 24px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;}
 .rsw-btn:hover{background:rgba(255,255,255,0.22);}
 .rsw-btn.active{background:#ffffff;color:#0b5e9c;border-color:#ffffff;box-shadow:0 6px 18px rgba(0,0,0,0.18);}
 .roi-pane{display:none;}
 .roi-pane.active{display:block;}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;}
-table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
-table.tbl th,table.tbl td{padding:10px 14px;text-align:center;border-bottom:1px solid #e6eff6;}
-table.tbl th{background:#edf5fc;color:#0d314d;font-weight:800;}
-table.tbl td:first-child,table.tbl th:first-child{text-align:left;font-weight:700;color:#0d314d;}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--ink);}
+table.tbl th,table.tbl td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--line-soft);}
+table.tbl th{background:var(--tbl-th);color:var(--ink);font-weight:800;}
+table.tbl td:first-child,table.tbl th:first-child{text-align:left;font-weight:700;color:var(--ink);}
 table.tbl tr:last-child td{border-bottom:0;}
-.formula-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#ecfaf4;border:1.5px solid #8ad9b7;border-radius:14px;padding:14px 18px;margin-top:14px;}
-.formula-strip .f-eq{font-size:14.5px;color:#0d4d35;font-weight:700;}
+.formula-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--green-bg);border:1.5px solid var(--green-bd);border-radius:14px;padding:14px 18px;margin-top:14px;}
+.formula-strip .f-eq{font-size:14.5px;color:var(--green-ink);font-weight:700;}
 .formula-strip .f-ans{font-size:24px;font-weight:900;color:var(--green);}
 .kpi-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
-.kpi-box{background:#f7fbfe;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
-.kpi-box.hi{background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;border:0;}
+.kpi-box{background:var(--card-s);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.kpi-box.hi{background:linear-gradient(135deg,#0b5e9c,#128a5f);color:#fff;border:0;}
 .kpi-l{font-size:11.5px;color:var(--ink-muted);}
 .kpi-box.hi .kpi-l{color:#dcf7ec;}
 .kpi-v{font-size:21px;font-weight:900;color:var(--blue);margin-top:2px;}
@@ -177,38 +228,38 @@ table.tbl tr:last-child td{border-bottom:0;}
 .buoy-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
 .bdot{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe670,#e5a900);border:1.5px solid #a87900;display:inline-block;}
 /* SECTION 5: OUTLOOK & TEAM */
-.team-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow-sm);display:flex;gap:14px;align-items:flex-start;}
+.team-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow-sm);display:flex;gap:14px;align-items:flex-start;}
 .av-img{width:64px;height:64px;border-radius:14px;object-fit:cover;object-position:center top;flex-shrink:0;border:1px solid var(--line);cursor:zoom-in;}
 .av-let{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;flex-shrink:0;}
 .eco-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.eco-p{background:#fff;border:1px solid #bfe4d3;color:#0e583d;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;}
+.eco-p{background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green-ink);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;}
 .field{margin-bottom:10px;}
-.field label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#173d5a;margin-bottom:4px;}
-.field input[type="text"],.field input[type="email"],.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid #bdd7ec;border-radius:10px;background:#fff;color:var(--ink);font-size:13.5px;}
-.note{padding:10px 13px;border-radius:10px;font-size:12.5px;border-left:4px solid var(--green);background:var(--bg-mint);color:#13543b;line-height:1.55;}
-.note.warn{border-left-color:var(--amber-bd);background:var(--bg-warn);color:#8a4703;}
+.field label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-mid);margin-bottom:4px;}
+.field input[type="text"],.field input[type="email"],.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card-s);color:var(--ink);font-size:13.5px;}
+.note{padding:10px 13px;border-radius:10px;font-size:12.5px;border-left:4px solid var(--green);background:var(--green-bg);color:var(--green-ink);line-height:1.55;}
+.note.warn{border-left-color:var(--amber-bd);background:var(--bg-warn);color:var(--amber-ink);}
 /* LIGHTBOX */
-.lb{display:none;position:fixed;inset:0;background:rgba(8,22,34,0.9);z-index:2000;align-items:center;justify-content:center;padding:18px;}
+.lb{display:none;position:fixed;inset:0;background:rgba(6,16,26,0.92);z-index:2000;align-items:center;justify-content:center;padding:18px;}
 .lb.open{display:flex;}
-.lb-in{max-width:940px;width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
-.lb-box{background:#091826;max-height:72vh;display:flex;align-items:center;justify-content:center;position:relative;}
+.lb-in{max-width:940px;width:100%;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.5);border:1px solid var(--line);}
+.lb-box{background:#07131e;max-height:72vh;display:flex;align-items:center;justify-content:center;position:relative;}
 .lb-box img{max-height:72vh;width:auto;max-width:100%;object-fit:contain;}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.18);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;font-weight:800;}
-.lb-nav:hover{background:rgba(255,255,255,0.34);}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.2);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;font-weight:800;}
+.lb-nav:hover{background:rgba(255,255,255,0.36);}
 .lb-prev{left:12px;}.lb-next{right:12px;}
 .lb-bar{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);}
-.footer{background:#0c263b;color:#cde0ee;padding:30px 0;font-size:12.5px;line-height:1.7;}
-.top-btn{position:fixed;right:16px;bottom:16px;z-index:900;border:0;border-radius:999px;background:var(--blue);color:#fff;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(11,94,156,0.3);display:none;}
+.footer{background:#081c2c;color:#cde0ee;padding:30px 0;font-size:12.5px;line-height:1.7;border-top:1px solid #16334c;}
+.top-btn{position:fixed;right:16px;bottom:16px;z-index:900;border:0;border-radius:999px;background:#0b5e9c;color:#fff;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.3);display:none;}
 .top-btn.show{display:inline-flex;}
 @media(max-width:920px){
-  .hero-grid,.g2,.flow-cards{grid-template-columns:1fr;}
+  .hero-grid,.g2,.flow-cards,.early-vids{grid-template-columns:1fr;}
   .g3{grid-template-columns:1fr 1fr;}
   .bento{grid-template-columns:repeat(2,1fr);}
   .b-tile.big{grid-column:span 2;}
   .kpi-4,.g4{grid-template-columns:repeat(2,1fr);}
 }
 @media(max-width:640px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;flex-direction:column;align-items:flex-start;gap:10px;}
   .nav-links.open{display:flex;}
   .menu-btn{display:inline-flex;}
   .g3,.hz-bars{grid-template-columns:1fr;}
@@ -235,14 +286,15 @@ table.tbl tr:last-child td{border-bottom:0;}
       <a href="#outlook" data-zh="展望" data-en="Outlook">展望</a>
     </nav>
     <div class="nav-act">
-      <button type="button" class="btn-lang" id="lang-btn">繁中 / EN</button>
+      <button type="button" class="btn-pill" id="theme-btn" aria-label="Toggle Dark Mode">🌙 深色</button>
+      <button type="button" class="btn-pill" id="lang-btn" aria-label="Toggle Language">EN</button>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
     </div>
   </div>
 </header>
 
 <main>
-<!-- ==================== 1. 首頁 (Image 4: 網站首頁 P1) ==================== -->
+<!-- ==================== 1. 首頁 ==================== -->
 <section class="hero" id="home">
   <div class="wrap hero-grid">
     <div>
@@ -256,12 +308,11 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a href="#roi" class="btn btn-g" data-zh="查看經濟效益圖表" data-en="View ROI Charts">查看經濟效益圖表</a>
-        <a href="#tech" class="btn btn-p" data-zh="十年實拍相片牆" data-en="10-Year Photo Wall">十年實拍相片牆</a>
+        <a href="#gallery" class="btn btn-p" data-zh="十年實拍與影片" data-en="10-Yr Photos &amp; Clips">十年實拍與影片</a>
         <a href="#flow" class="btn btn-o" data-zh="發電流程" data-en="How It Works">發電流程</a>
       </div>
     </div>
 
-    <!-- Hero Centerpiece: Large Zoomable Real Sealed Buoy Photo + Live Simulator Toggle -->
     <div class="hero-visual">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
         <div class="chips">
@@ -271,7 +322,6 @@ table.tbl tr:last-child td{border-bottom:0;}
         <button type="button" class="chip" id="hero-zoom-btn" data-zh="🔍 放大" data-en="🔍 Zoom">🔍 放大</button>
       </div>
 
-      <!-- Pane A: Prominent Real Buoy Photo -->
       <div id="hero-pane-photo">
         <div class="hero-photo-wrap" id="hero-photo-frame">
           <span class="seal-badge" data-zh="100% 全密封外殼・商業目標形態" data-en="100% Sealed Shell • Target Build">100% 全密封外殼・商業目標形態</span>
@@ -279,12 +329,9 @@ table.tbl tr:last-child td{border-bottom:0;}
           <div class="img-fb"><b data-zh="實物圖片未能載入" data-en="Image unavailable">實物圖片未能載入</b><a id="hero-buoy-fb" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟原圖 ↗" data-en="Open URL ↗">開啟原圖 ↗</a></div>
           <span class="zoom-badge" data-zh="點擊放大檢視 ↗" data-en="Click to Zoom ↗">點擊放大檢視 ↗</span>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--ink-mid);flex-wrap:wrap;">
-          <span data-zh="全密封圓筒浮波設計，杜絕海水與鹽霧侵蝕；免打樁、漂浮部署。" data-en="Sealed cylindrical buoy blocks salt corrosion; floats without piling.">全密封圓筒浮波設計，杜絕海水與鹽霧侵蝕；免打樁、漂浮部署。</span>
-        </div>
+        <div style="margin-top:10px;font-size:12.5px;color:var(--ink-mid);" data-zh="全密封圓筒浮波設計，杜絕海水與鹽霧侵蝕；免打樁、漂浮部署。" data-en="Sealed cylindrical buoy blocks salt corrosion; floats without piling.">全密封圓筒浮波設計，杜絕海水與鹽霧侵蝕；免打樁、漂浮部署。</div>
       </div>
 
-      <!-- Pane B: Live Canvas Simulator -->
       <div id="hero-pane-sim" style="display:none;">
         <div class="chips" style="margin-bottom:8px;">
           <button type="button" class="chip on-g" id="sim-m-buoy" data-zh="商業全密封浮波" data-en="Sealed Buoy">商業全密封浮波</button>
@@ -308,7 +355,7 @@ table.tbl tr:last-child td{border-bottom:0;}
   </div>
 </section>
 
-<!-- ==================== 2. 發電流程 (Image 4: 3-Step Visual + MPPT Chain) ==================== -->
+<!-- ==================== 2. 發電流程 ==================== -->
 <section class="sec sec-soft" id="flow">
   <div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
@@ -321,7 +368,6 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- Collapsible Bilingual Principle Animation -->
     <div class="vid-drawer card" id="vid-drawer" style="margin-bottom:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <div class="chips">
@@ -335,29 +381,13 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- 3 Visual Cards Directly Matching Client's Image 4 Sketch -->
     <div class="flow-cards">
       <div class="fcard active" data-fstep="0">
         <div style="display:flex;align-items:center;">
           <span class="fcard-num">1</span>
           <strong style="font-size:15px;" data-zh="雙動位能往復・能量轉換" data-en="Dual-Action Capture">雙動位能往復・能量轉換</strong>
         </div>
-        <div class="fcard-svg">
-          <svg viewBox="0 0 320 130" aria-label="Ocean waves turning gear">
-            <rect width="320" height="130" fill="#e8f5fd"/>
-            <path d="M0 86 Q40 74 80 86 T160 86 T240 86 T320 86 L320 130 L0 130 Z" fill="#1584c7" opacity=".28" class="bob"/>
-            <path d="M18 46 Q42 36 66 46 T114 46" fill="none" stroke="#0f7cc3" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 72 Q42 62 66 72 T114 72" fill="none" stroke="#0f7cc3" stroke-width="3" stroke-linecap="round"/>
-            <g class="rot-cw">
-              <circle cx="195" cy="65" r="34" fill="#fff" stroke="#0b5e9c" stroke-width="5" stroke-dasharray="10 6"/>
-              <circle cx="195" cy="65" r="24" fill="#e8f3fb" stroke="#0b5e9c" stroke-width="3"/>
-              <circle cx="195" cy="65" r="8" fill="#0b5e9c"/>
-              <line x1="171" y1="65" x2="219" y2="65" stroke="#0b5e9c" stroke-width="3"/>
-              <line x1="195" y1="41" x2="195" y2="89" stroke="#0b5e9c" stroke-width="3"/>
-            </g>
-            <text x="160" y="120" text-anchor="middle" fill="#0b5e9c" font-size="11" font-weight="700" id="svg-f1-lbl">海洋背景・齒輪單向轉動</text>
-          </svg>
-        </div>
+        <div class="fcard-svg" id="flow-svg-1"></div>
         <p class="fcard-cap" data-zh="內置雙動位能往復裝置，將海洋微小能量完全吸納，轉變為旋轉狀態。" data-en="Internal dual-action reciprocating unit captures subtle wave energy and converts it into rotation.">內置雙動位能往復裝置，將海洋微小能量完全吸納，轉變為旋轉狀態。</p>
       </div>
 
@@ -366,19 +396,7 @@ table.tbl tr:last-child td{border-bottom:0;}
           <span class="fcard-num">2</span>
           <strong style="font-size:15px;" data-zh="扭矩調節器・平穩輸出" data-en="Torque Regulator">扭矩調節器・平穩輸出</strong>
         </div>
-        <div class="fcard-svg">
-          <svg viewBox="0 0 320 130" aria-label="Torque regulator rotating shaft">
-            <rect width="320" height="130" fill="#eef8f5"/>
-            <path d="M90 36 A32 32 0 0 0 70 86" fill="none" stroke="#128a5f" stroke-width="3.5" stroke-linecap="round"/>
-            <polygon points="65,81 76,84 68,94" fill="#128a5f"/>
-            <rect x="92" y="48" width="136" height="32" rx="16" fill="#0b5e9c"/>
-            <rect x="108" y="55" width="104" height="6" rx="3" fill="#7dd3fc" class="flow-line"/>
-            <ellipse cx="98" cy="64" rx="10" ry="16" fill="#3b9ad9" stroke="#083f6b" stroke-width="2"/>
-            <path d="M236 42 A28 28 0 0 1 250 86" fill="none" stroke="#0f7cc3" stroke-width="3.5" stroke-linecap="round"/>
-            <polygon points="256,80 244,83 252,93" fill="#0f7cc3"/>
-            <text x="160" y="118" text-anchor="middle" fill="#0d6a47" font-size="11" font-weight="700" id="svg-f2-lbl">轉動軸・吸納儲能調節扭矩</text>
-          </svg>
-        </div>
+        <div class="fcard-svg" id="flow-svg-2"></div>
         <p class="fcard-cap" data-zh="扭矩調節器吸收並儲存不穩定的位能，使扭矩與轉速平穩輸出。" data-en="Torque regulator absorbs and stores irregular potential energy for steady torque and speed.">扭矩調節器吸收並儲存不穩定的位能，使扭矩與轉速平穩輸出。</p>
       </div>
 
@@ -387,25 +405,11 @@ table.tbl tr:last-child td{border-bottom:0;}
           <span class="fcard-num">3</span>
           <strong style="font-size:15px;" data-zh="飛輪＋行星增速器 → 發電機" data-en="Flywheel &amp; Planetary Gear">飛輪＋行星增速器 → 發電機</strong>
         </div>
-        <div class="fcard-svg">
-          <svg viewBox="0 0 320 130" aria-label="Flywheel and planetary speed increaser">
-            <rect width="320" height="130" fill="#f3f8fc"/>
-            <line x1="28" y1="64" x2="215" y2="64" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
-            <g class="rot-ccw">
-              <ellipse cx="115" cy="64" rx="22" ry="42" fill="#d1fae5" stroke="#128a5f" stroke-width="6"/>
-              <circle cx="115" cy="64" r="9" fill="#128a5f"/>
-            </g>
-            <rect x="200" y="34" width="90" height="60" rx="14" fill="#0b5e9c"/>
-            <circle cx="245" cy="64" r="18" fill="#10b981"/>
-            <path d="M243 52 L236 65 L245 65 L242 77 L255 61 L246 61 Z" fill="#fff7d1"/>
-            <text x="160" y="120" text-anchor="middle" fill="#0b5e9c" font-size="11" font-weight="700" id="svg-f3-lbl">飛輪二次調節・行星增速驅動發電機</text>
-          </svg>
-        </div>
+        <div class="fcard-svg" id="flow-svg-3"></div>
         <p class="fcard-cap" data-zh="飛輪完成二次調節，經行星增速器連接發電機，輸出穩定電力。" data-en="Flywheel performs secondary smoothing before planetary gearing drives the generator.">飛輪完成二次調節，經行星增速器連接發電機，輸出穩定電力。</p>
       </div>
     </div>
 
-    <!-- 5-Stage Chain Highlight Bar (Image 4 exact flow) -->
     <div class="chain-bar" id="chain-bar">
       <button type="button" class="cnode active" data-cstep="0" data-zh="能量轉換" data-en="Energy Capture">能量轉換</button>
       <span class="carrow">→</span>
@@ -418,7 +422,6 @@ table.tbl tr:last-child td{border-bottom:0;}
       <button type="button" class="cnode" data-cstep="2" data-zh="發電機" data-en="Generator">發電機</button>
     </div>
 
-    <!-- Electrical Output Chain (Image 4 Bottom: MPPT -> Battery Bank -> Inverter -> User) -->
     <div class="elec-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <h3 class="h3" style="margin:0;font-size:15.5px;" data-zh="電力輸出與配電架構" data-en="Electrical Delivery Architecture">電力輸出與配電架構</h3>
@@ -427,19 +430,18 @@ table.tbl tr:last-child td{border-bottom:0;}
           <button type="button" class="chip" data-emode="farm" data-zh="大型發電場（列陣 → 配電站 → 電網）" data-en="Offshore Farm (Array → Substation → Grid)">大型發電場（列陣 → 配電站 → 電網）</button>
         </div>
       </div>
-      <div id="elec-svg-box" style="background:#f7fbfe;border:1px solid #d7e7f4;border-radius:12px;padding:10px;"></div>
+      <div id="elec-svg-box" style="background:var(--svg-bg);border:1px solid var(--line);border-radius:12px;padding:10px;"></div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 3. 技術分析 & 研發過程 (Image 2) ==================== -->
+<!-- ==================== 3. 技術分析 & 早期發展（影片＋相片牆） ==================== -->
 <section class="sec" id="tech">
   <div class="wrap">
     <span class="eyebrow" data-zh="技術分析" data-en="Technical Analysis">技術分析</span>
     <h2 class="h2" data-zh="車房模擬台實證：微風起動，共振倍增" data-en="Testbed Proof: Light-Breeze Activation &amp; Resonance Surge">車房模擬台實證：微風起動，共振倍增</h2>
 
     <div class="g2" style="align-items:stretch;">
-      <!-- Left: Exact Image 2 Test Parameters + Interactive Hz Simulator -->
       <div class="card">
         <div class="g2" style="gap:10px;margin-bottom:12px;">
           <div class="card-s">
@@ -450,16 +452,15 @@ table.tbl tr:last-child td{border-bottom:0;}
               <li data-zh="模擬海面 2–3 級微風" data-en="Simulates Beaufort 2–3 light breeze">模擬海面 2–3 級微風</li>
             </ul>
           </div>
-          <div class="card-s" style="background:#eefaf4;border-color:#b7e5d1;">
+          <div class="card-s" style="background:var(--green-bg);border-color:var(--green-bd);">
             <span class="tag tag-g" data-zh="測試所得" data-en="Test Findings">測試所得</span>
-            <ul style="margin:8px 0 0 0;padding-left:18px;font-size:13px;color:#124d36;line-height:1.7;">
+            <ul style="margin:8px 0 0 0;padding-left:18px;font-size:13px;color:var(--green-ink);line-height:1.7;">
               <li data-zh="40 Hz 時起動裝置運作良好（傳統系統未能啟動）" data-en="40 Hz: smooth start (conventional stalls)">40 Hz 時起動裝置運作良好（傳統系統未能啟動）</li>
               <li data-zh="45 Hz 以上出現共振效應，能量增加 N 倍" data-en="≥45 Hz: resonance multiplies energy N×">45 Hz 以上出現共振效應，能量增加 N 倍</li>
             </ul>
           </div>
         </div>
 
-        <!-- Interactive Frequency / Resonance Tester -->
         <div class="hz-meter">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:13.5px;color:var(--blue);" data-zh="互動變頻測試台（拖曳頻率觀察共振）" data-en="Interactive Frequency Testbed">互動變頻測試台（拖曳頻率觀察共振）</strong>
@@ -490,7 +491,6 @@ table.tbl tr:last-child td{border-bottom:0;}
         </div>
       </div>
 
-      <!-- Right: Garage Simulation Test Rig (Image 2: 靜止狀態 / 運作中) + T1+T2 Videos -->
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -498,20 +498,20 @@ table.tbl tr:last-child td{border-bottom:0;}
             <span class="tag tag-b" data-zh="傳統 / 微浪裝置測試" data-en="Bench Test">傳統 / 微浪裝置測試</span>
           </div>
           <div class="g2" style="gap:10px;">
-            <div class="b-tile" id="garage-tile-1" data-gidx="2">
+            <div class="b-tile" id="garage-tile-1">
               <img id="garage-img-1" src="" alt="靜止狀態測試裝置" referrerpolicy="no-referrer" loading="lazy">
               <div class="img-fb"><b data-zh="待補車房靜止圖" data-en="Static Rig Slot">待補車房靜止圖</b></div>
               <div class="b-cap" data-zh="靜止狀態（合規驗證實拍）" data-en="Static State">靜止狀態（合規驗證實拍）</div>
             </div>
-            <div class="b-tile" id="garage-tile-2" data-gidx="1">
+            <div class="b-tile" id="garage-tile-2">
               <img id="garage-img-2" src="" alt="運作中測試裝置" referrerpolicy="no-referrer" loading="lazy">
               <div class="img-fb"><b data-zh="待補車房運作圖" data-en="Active Rig Slot">待補車房運作圖</b></div>
               <div class="b-cap" data-zh="運作中（最新實拍 img_0085）" data-en="In Operation (img_0085)">運作中（最新實拍 img_0085）</div>
             </div>
           </div>
         </div>
-        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e6eff6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
-          <span style="font-size:12.5px;font-weight:700;color:var(--ink-mid);" data-zh="原型測試實拍影片：" data-en="Prototype Test Videos:">原型測試實拍影片：</span>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <span style="font-size:12.5px;font-weight:700;color:var(--ink-mid);" data-zh="T1+T2 示範影片：" data-en="T1+T2 Demo Videos:">T1+T2 示範影片：</span>
           <div class="chips">
             <a id="vid-t12-zh" href="https://www.youtube.com/watch?v=2WrXsiDDw3Y" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:6px 12px;font-size:12px;" data-zh="▶ T1+T2 中文版 ↗" data-en="▶ T1+T2 (ZH) ↗">▶ T1+T2 中文版 ↗</a>
             <a id="vid-t12-en" href="https://www.youtube.com/watch?v=YlOiQMSIov4" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:6px 12px;font-size:12px;" data-zh="▶ T1+T2 英文版 ↗" data-en="▶ T1+T2 (EN) ↗">▶ T1+T2 英文版 ↗</a>
@@ -520,11 +520,11 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- Part B: 研發過程 — 十年磨一劍多圖照片牆 (Image 2 Bottom) -->
+    <!-- Part B: 研發過程 — 早期發展影片 + 十年磨一劍多圖照片牆 -->
     <div style="margin-top:44px;padding-top:36px;border-top:1px solid var(--line);" id="gallery">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
         <div>
-          <span class="eyebrow" data-zh="研發過程｜十年磨一劍" data-en="R&amp;D Archive • 10 Years">研發過程｜十年磨一劍</span>
+          <span class="eyebrow" data-zh="研發過程與早期發展｜十年磨一劍" data-en="Early R&amp;D Archive • 10 Years">研發過程與早期發展｜十年磨一劍</span>
           <h2 class="h2" style="margin-bottom:4px;" data-zh="研究團隊十年深耕細作，外行看熱鬧，內行看門道" data-en="Ten Years of Hands-On Prototyping—Built for Those Who Know">研究團隊十年深耕細作，外行看熱鬧，內行看門道</h2>
         </div>
         <div class="chips" id="gal-pages">
@@ -533,19 +533,46 @@ table.tbl tr:last-child td{border-bottom:0;}
         </div>
       </div>
 
-      <div class="note warn" style="margin-top:12px;" data-zh="註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。" data-en="Note: The Tai Po boat-mounted open rig is strictly for HK marine regulation compliance testing—NOT final form. Commercial builds use the fully sealed cylindrical buoy.">註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。</div>
+      <!-- Newly Added Early Development Videos (87o6eX7Leog & nRgVSFTjXfc) -->
+      <div class="early-vids">
+        <div class="evid-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-b" data-zh="早期發展紀錄 #1" data-en="Early R&amp;D #1">早期發展紀錄 #1</span>
+              <strong style="margin-left:6px;font-size:14px;" data-zh="早期原型實測短片（Shorts）" data-en="Early Prototype Clip (Shorts)">早期原型實測短片（Shorts）</strong>
+            </div>
+            <a id="early-vid-1-ext" href="https://youtube.com/shorts/87o6eX7Leog" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
+          </div>
+          <div class="vid-frame">
+            <iframe id="early-vid-1-if" src="https://www.youtube.com/embed/87o6eX7Leog?rel=0" title="Early R&D Clip 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+          </div>
+        </div>
 
-      <!-- Dynamic Bento Multi-Photo Wall rendered from GALLERY_PHOTOS -->
+        <div class="evid-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-g" data-zh="早期發展紀錄 #2" data-en="Early R&amp;D #2">早期發展紀錄 #2</span>
+              <strong style="margin-left:6px;font-size:14px;" data-zh="早期研發測試影片" data-en="Early Development Test Video">早期研發測試影片</strong>
+            </div>
+            <a id="early-vid-2-ext" href="https://youtu.be/nRgVSFTjXfc" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
+          </div>
+          <div class="vid-frame">
+            <iframe id="early-vid-2-if" src="https://www.youtube.com/embed/nRgVSFTjXfc?rel=0" title="Early R&D Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="note warn" style="margin-top:14px;" data-zh="註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。" data-en="Note: The Tai Po boat-mounted open rig is strictly for HK marine regulation compliance testing—NOT final form. Commercial builds use the fully sealed cylindrical buoy.">註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。</div>
+
       <div class="bento" id="bento-grid"></div>
-      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。日後於頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。" data-en="Click any photo to zoom (arrow keys supported). Add URLs in GALLERY_PHOTOS to expand across pages automatically.">點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。日後於頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。</div>
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。" data-en="Click any photo to zoom (arrow keys supported). Add URLs in GALLERY_PHOTOS at the top of the script to expand across pages.">點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。</div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 4. 經濟效益 (Images 1, 3, 6) ==================== -->
+<!-- ==================== 4. 經濟效益 ==================== -->
 <section class="sec sec-soft" id="roi">
   <div class="wrap">
-    <!-- Bold Punchy Header directly from Image 6 -->
     <div class="roi-banner">
       <div class="ey" data-zh="經濟效益｜節能及減少碳排放只是副作用" data-en="ECONOMICS • Energy saving &amp; carbon cuts are just a bonus">經濟效益｜節能及減少碳排放只是副作用</div>
       <h2 class="big-hook" data-zh="本裝置邁向 3 年回本期 ／ 30 厘回報，才是目標！" data-en="Targeting ~3-Year Payback / 30% Annual Return!">本裝置邁向 3 年回本期 ／ 30 厘回報，才是目標！</h2>
@@ -556,9 +583,7 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- PANE 1: 回本期 (Image 3 Table + Break-even Curve Chart + Global Bars) -->
     <div class="roi-pane active" id="pane-payback">
-      <!-- Image 3 Exact European 10kW Reference Card -->
       <div class="card" style="margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <h3 class="h3" style="margin:0;" data-zh="10kW 發電機組回報期實例（歐洲電價基準）" data-en="10kW Unit Payback Example (European Tariff)">10kW 發電機組回報期實例（歐洲電價基準）</h3>
@@ -597,7 +622,6 @@ table.tbl tr:last-child td{border-bottom:0;}
         </div>
       </div>
 
-      <!-- Easy-to-Understand Visual Chart 1: Interactive 0-5 Year Cumulative Cashflow Curve -->
       <div class="g2" style="align-items:stretch;">
         <div class="card">
           <h3 class="h3" style="margin-bottom:4px;" data-zh="圖表 ①｜5 年累計收益與回本點曲線" data-en="Chart 1 | 5-Year Cashflow &amp; Break-Even Curve">圖表 ①｜5 年累計收益與回本點曲線</h3>
@@ -608,7 +632,7 @@ table.tbl tr:last-child td{border-bottom:0;}
             <button type="button" class="chip" data-sc="home" data-zh="住戶 5kW（$1・$15萬）" data-en="Home 5kW ($1 • $150k)">住戶 5kW（$1・$15萬）</button>
             <button type="button" class="chip" data-sc="pier" data-zh="碼頭 3kW（$1・$8萬）" data-en="Pier 3kW ($1 • $80k)">碼頭 3kW（$1・$8萬）</button>
           </div>
-          <div id="cf-svg-wrap" style="background:#f8fbfd;border:1px solid var(--line);border-radius:12px;padding:8px;"></div>
+          <div id="cf-svg-wrap" style="background:var(--svg-bg);border:1px solid var(--line);border-radius:12px;padding:8px;"></div>
           <div class="g2" style="gap:10px;margin-top:12px;">
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-mid);"><span data-zh="電價（HK$/度）" data-en="Tariff (HK$/kWh)">電價（HK$/度）</span><span id="sl-rate-lbl">HK$3.00</span></div>
@@ -623,11 +647,10 @@ table.tbl tr:last-child td{border-bottom:0;}
             <div class="kpi-box hi"><div class="kpi-l" data-zh="預計回本期" data-en="Payback">預計回本期</div><div class="kpi-v" id="cf-pb">1.14 年</div></div>
             <div class="kpi-box"><div class="kpi-l" data-zh="年化毛回報" data-en="Annual Yield">年化毛回報</div><div class="kpi-v" id="cf-yld" style="color:var(--green);">87.6%</div></div>
             <div class="kpi-box"><div class="kpi-l" data-zh="年售電收入" data-en="Annual Rev.">年售電收入</div><div class="kpi-v" id="cf-ann">$26.3萬</div></div>
-            <div class="kpi-box"><div class="kpi-l" data-zh="5 年淨收益" data-en="5-Yr Net">5 年淨收益</div><div class="kpi-v" id="cf-5yr" style="color:var(--green);">+$101萬</div></div>
+            <div class="kpi-box"><div class="kpi-l" data-zh="5 年淨收益" data-en="5-Yr Net">5 年淨收益</div><div class="kpi-v" id="cf-5yr" style="color:var(--green);">+$101.4萬</div></div>
           </div>
         </div>
 
-        <!-- Easy-to-Understand Visual Chart 2: Global 10-Region Payback Bar Chart -->
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
             <h3 class="h3" style="margin:0;" data-zh="圖表 ②｜全球電價回本期一覽（10kW）" data-en="Chart 2 | Global Payback Comparison (10kW)">圖表 ②｜全球電價回本期一覽（10kW）</h3>
@@ -636,14 +659,13 @@ table.tbl tr:last-child td{border-bottom:0;}
               <button type="button" class="chip" id="gb-m-431" data-zh="20年全基建 $43.15萬" data-en="$431.5k 20-Yr">20年全基建 $43.15萬</button>
             </div>
           </div>
-          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;" data-zh="綠色條越短＝回本越快；標示 3 年目標線。" data-en="Shorter bar = faster payback; dashed line marks 3-year target.">綠色條越短＝回本越快；標示 3 年目標線。</div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;" data-zh="綠色條越短＝回本越快；虛線標示 3 年目標線。" data-en="Shorter bar = faster payback; dashed line marks 3-year target.">綠色條越短＝回本越快；虛線標示 3 年目標線。</div>
           <div id="global-bar-wrap"></div>
-          <div class="note" id="gb-note" style="margin-top:10px;border-left-color:var(--blue);background:#f4f9fc;color:var(--ink-mid);"></div>
+          <div class="note" id="gb-note" style="margin-top:10px;border-left-color:var(--blue);background:var(--blue-pale);color:var(--ink-mid);"></div>
         </div>
       </div>
     </div>
 
-    <!-- PANE 2: 5 年複式 (Image 1 & 6: 複式 + Excel V5/V4 + EU $300k/$3) -->
     <div class="roi-pane" id="pane-compound">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -667,11 +689,11 @@ table.tbl tr:last-child td{border-bottom:0;}
 
         <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-mid);">
           <span data-zh="拖曳檢視滾存進程" data-en="Slide to Inspect Growth">拖曳檢視滾存進程</span>
-          <span id="cp-step-lbl">第 21 台（約 5.0 年）</span>
+          <span id="cp-step-lbl">第 21 台（累積 1,823 日）</span>
         </div>
         <input type="range" class="range" id="cp-slider" min="1" max="21" value="21" aria-label="Compounding progress">
 
-        <div id="cp-svg-wrap" style="background:#f8fbfd;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;"></div>
+        <div id="cp-svg-wrap" style="background:var(--svg-bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;"></div>
         <div style="margin-top:10px;">
           <div style="font-size:12px;font-weight:700;color:var(--ink-mid);" data-zh="浮波列陣規模示意（每點＝1 台 10kW 全密封浮波）：" data-en="Visual Fleet Scale (Each dot = 1 × 10kW Buoy):">浮波列陣規模示意（每點＝1 台 10kW 全密封浮波）：</div>
           <div class="buoy-dots" id="cp-dots"></div>
@@ -682,13 +704,12 @@ table.tbl tr:last-child td{border-bottom:0;}
   </div>
 </section>
 
-<!-- ==================== 5. 展望 & 團隊 & 合作 (Image 1: 展望 ── 恆仔做) ==================== -->
+<!-- ==================== 5. 展望 & 團隊 & 合作 ==================== -->
 <section class="sec sec-mint" id="outlook">
   <div class="wrap">
     <span class="eyebrow" data-zh="展望與團隊" data-en="Outlook &amp; Team">展望與團隊</span>
     <h2 class="h2" data-zh="由香港海面出發，走向全球沿岸" data-en="From Hong Kong Waters to Global Coastlines">由香港海面出發，走向全球沿岸</h2>
 
-    <!-- 3-Step Grounded Roadmap -->
     <div class="g3" style="margin-top:18px;margin-bottom:26px;">
       <div class="card">
         <span class="tag tag-b" data-zh="短期・12 個月內" data-en="0–12 Months">短期・12 個月內</span>
@@ -701,7 +722,7 @@ table.tbl tr:last-child td{border-bottom:0;}
         <p style="font-size:13.5px;color:var(--ink-mid);margin:0;" data-zh="推進大功率列陣，鎖定歐盟、美、日、台、韓高電價及島嶼地區；參與日內瓦、紐倫堡、匹茲堡發明展。" data-en="Scale 10kW commercial arrays targeting high-tariff EU, US, Japan, Taiwan &amp; Korea coasts; showcase at Geneva, Nuremberg &amp; Pittsburgh expos.">推進大功率列陣，鎖定歐盟、美、日、台、韓高電價及島嶼地區；參與日內瓦、紐倫堡、匹茲堡發明展。</p>
       </div>
       <div class="card">
-        <span class="tag tag-g" style="background:var(--blue);" data-zh="長遠生態" data-en="Green Ecosystem">長遠生態</span>
+        <span class="tag tag-b" data-zh="長遠生態" data-en="Green Ecosystem">長遠生態</span>
         <h3 class="h3" style="margin-top:8px;" data-zh="沿岸低電費衍生產業" data-en="Coastal Green Spin-Offs">沿岸低電費衍生產業</h3>
         <div class="eco-pills">
           <span class="eco-p" data-zh="退役 EV 電池儲能" data-en="2nd-Life EV Batteries">退役 EV 電池儲能</span>
@@ -714,7 +735,6 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- Compact 3-Member Founding Team -->
     <h3 class="h3" style="margin-bottom:12px;" data-zh="始創團隊" data-en="Founding Team">始創團隊</h3>
     <div class="g3" style="margin-bottom:26px;">
       <div class="team-card">
@@ -743,7 +763,6 @@ table.tbl tr:last-child td{border-bottom:0;}
       </div>
     </div>
 
-    <!-- Concise Contact & Partnership Card -->
     <div class="card g2" id="contact" style="align-items:center;">
       <div>
         <span class="tag tag-g" data-zh="合作洽談" data-en="Partnerships">合作洽談</span>
@@ -774,7 +793,7 @@ table.tbl tr:last-child td{border-bottom:0;}
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;">
     <div style="max-width:680px;">
       <strong style="color:#fff;font-size:14.5px;" data-zh="東榮源創科技有限公司｜變頻式微浪發電系統" data-en="Tung Wing Yuen Chong Tech Ltd. | Frequency Conversion Wave Generator">東榮源創科技有限公司｜變頻式微浪發電系統</strong>
-      <div style="margin-top:4px;font-size:11.5px;color:#a8c3d8;" data-zh="註：經濟效益與回本期數字基於連續額定發電量及參考電價理論估算，實際表現取決於海域浪況、法規及當地最新電價。" data-en="Note: Payback and compounding models assume continuous rated output and reference tariffs; actual performance varies with sea conditions, regulations, and local electricity rates.">註：經濟效益與回本期數字基於連續額定發電量及參考電價理論估算，實際表現取決於海域浪況、法規及當地最新電價。</div>
+      <div style="margin-top:4px;font-size:11.5px;color:#a8c3d8;" data-zh="註：經濟效益與回本期數字基於連續額定發電量及參考電價理論估算，實際表現取決於海域浪況、法規及當地最新電價。支援 ?lang=en 直接開啟英文版，?theme=dark 開啟深色模式。" data-en="Note: Payback and compounding models assume continuous rated output and reference tariffs; actual performance varies with sea conditions and local rates. Supports ?lang=en and ?theme=dark URL parameters.">註：經濟效益與回本期數字基於連續額定發電量及參考電價理論估算，實際表現取決於海域浪況、法規及當地最新電價。支援 ?lang=en 直接開啟英文版，?theme=dark 開啟深色模式。</div>
     </div>
     <div style="font-size:12px;color:#a8c3d8;">© 東榮源創科技有限公司</div>
   </div>
@@ -782,7 +801,6 @@ table.tbl tr:last-child td{border-bottom:0;}
 
 <button type="button" class="top-btn" id="top-btn" aria-label="Top">↑ TOP</button>
 
-<!-- LIGHTBOX WITH PREV / NEXT -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-in">
     <div class="lb-box">
@@ -799,7 +817,7 @@ table.tbl tr:last-child td{border-bottom:0;}
 
 <script>
 // =====================================================================
-// 【集中圖片與影片管理】日後上載新相到 GitHub / WordPress，只需更新呢度！
+// 【集中圖片與影片管理】日後上載新相，只需更新 MEDIA_CONFIG 與 GALLERY_PHOTOS！
 // =====================================================================
 var MEDIA_CONFIG = {
   animZhUrl: "https://youtu.be/J9v4qvymVqs",
@@ -808,19 +826,21 @@ var MEDIA_CONFIG = {
   animEnEmbed: "https://www.youtube.com/embed/Z0Ab0O6Tt5Q?rel=0",
   t12ZhUrl: "https://www.youtube.com/watch?v=2WrXsiDDw3Y",
   t12EnUrl: "https://www.youtube.com/watch?v=YlOiQMSIov4",
+  earlyVid1Url: "https://youtube.com/shorts/87o6eX7Leog",
+  earlyVid1Embed: "https://www.youtube.com/embed/87o6eX7Leog?rel=0",
+  earlyVid2Url: "https://youtu.be/nRgVSFTjXfc",
+  earlyVid2Embed: "https://www.youtube.com/embed/nRgVSFTjXfc?rel=0",
   buoyHeroPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg",
   garageStaticPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg",
   garageActivePhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg",
   founderPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg"
 };
-// 十年磨一劍多圖照片牆（支援 30+ 張相片！只需按格式加入新物件，page:1 放第一頁，page:2 放第二頁）
-// 若圖片放於 GitHub 同一個 repo 的 images/ 資料夾，url 直接寫 "images/photo05.jpg" 即可！
+// 十年磨一劍多圖照片牆（新增圖片網址貼落呢度即自動顯示，支援 page:1 / page:2 / page:3）
 var GALLERY_PHOTOS = [
   {page:1, big:true, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg", zh:"機組圖片（大）｜100% 全密封圓筒浮波實物", en:"Hero Hardware | 100% Sealed Cylindrical Buoy"},
   {page:1, big:true, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg", zh:"海面實測圖片｜最新大埔魚排實海紀錄（船載合規驗證）", en:"Sea Trial | Latest Tai Po Fish Farm Test (Compliance Rig)"},
   {page:1, big:false, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg", zh:"船載合規測試模型實物（非最終商業版）", en:"Boat-Mounted Compliance Rig (Validation Only)"},
   {page:1, big:false, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg", zh:"創辦人袁潤輝工場實拍", en:"Founder Yuen Yun Fai in Workshop"},
-  // ---- 以下為第 2 頁擴充相片位（填上 url 就會自動顯示實拍圖；留空則顯示整齊檔案槽位）----
   {page:2, big:false, url:"", zh:"早期模型 #01｜水力雙渦輪專利原型", en:"Archive #01 | Dual-Turbine Hydro Prototype"},
   {page:2, big:false, url:"", zh:"早期模型 #02｜車房升降模擬測試台", en:"Archive #02 | Garage Elevating Test Rig"},
   {page:2, big:false, url:"", zh:"早期模型 #03｜T1 水池吊裝實測", en:"Archive #03 | T1 Tank Test Prototype"},
@@ -836,8 +856,40 @@ var V5_STEPS = [{"n": 1, "revDay": 480, "revYr": 175200, "cumDays": 500.0}, {"n"
 var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units": 2, "revYr": 345600}, {"year": 3, "units": 4, "revYr": 691200}, {"year": 4, "units": 8, "revYr": 1382400}, {"year": 5, "units": 16, "revYr": 2764800}];
 (function(){
   var lang = 'zh';
+  var theme = 'light';
+  try{
+    var sp = new URLSearchParams(window.location.search || '');
+    if(sp.get('lang') === 'en') lang = 'en';
+    if(sp.get('theme') === 'dark') theme = 'dark';
+    else if(sp.get('theme') !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'light';
+  }catch(e){}
   function q(id){ return document.getElementById(id); }
   function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function fmtShort(val){
+    var sign = val < 0 ? '-' : '';
+    var a = Math.abs(val);
+    if(lang === 'zh'){
+      return sign + '$' + (a >= 10000 ? (a/10000).toFixed(1) + '萬' : fmt(a));
+    }
+    if(a >= 1000000) return sign + '$' + (a/1000000).toFixed(2) + 'M';
+    if(a >= 1000) return sign + '$' + Math.round(a/1000) + 'k';
+    return sign + '$' + fmt(a);
+  }
+  function isDark(){ return theme === 'dark'; }
+  function pal(){
+    return isDark()
+      ? {bg:'#0d2033', bg2:'#10273d', ink:'#eaf4fc', mid:'#b5cde0', muted:'#8aa6be', blue:'#4db8ff', blueFill:'#143552', green:'#2dd49a', greenFill:'#0f362b', grid:'#1c3750', track:'#18334b', barLow:'#3d6f96', zero:'#6485a3', redArea:'rgba(248,113,113,0.22)', greenArea:'rgba(45,212,154,0.24)', redLine:'#f87171', buoyFill:'#f5c418', buoyStroke:'#d9a400', houseBg:'#0f362b'}
+      : {bg:'#f7fbfe', bg2:'#e8f5fd', ink:'#0f2638', mid:'#365066', muted:'#5c758a', blue:'#0b5e9c', blueFill:'#e8f3fb', green:'#128a5f', greenFill:'#d1fae5', grid:'#e6eff6', track:'#edf4f9', barLow:'#7ba6c7', zero:'#94a3b8', redArea:'#fecaca', greenArea:'#a7f3d0', redLine:'#dc2626', buoyFill:'#fff4c4', buoyStroke:'#d9a400', houseBg:'#eef9f4'};
+  }
+  function syncUrl(){
+    try{
+      if(!window.history || !window.history.replaceState || window.location.protocol === 'file:') return;
+      var u = new URL(window.location.href);
+      if(lang === 'en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
+      if(theme === 'dark') u.searchParams.set('theme','dark'); else u.searchParams.delete('theme');
+      window.history.replaceState({}, '', u.toString());
+    }catch(e){}
+  }
   function setImg(elId, url, fbId){
     var img = q(elId);
     if(!img) return;
@@ -853,8 +905,11 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     setImg('team-founder-img', MEDIA_CONFIG.founderPhoto);
     if(q('vid-t12-zh')) q('vid-t12-zh').href = MEDIA_CONFIG.t12ZhUrl;
     if(q('vid-t12-en')) q('vid-t12-en').href = MEDIA_CONFIG.t12EnUrl;
+    if(q('early-vid-1-ext')) q('early-vid-1-ext').href = MEDIA_CONFIG.earlyVid1Url;
+    if(q('early-vid-1-if')) q('early-vid-1-if').src = MEDIA_CONFIG.earlyVid1Embed;
+    if(q('early-vid-2-ext')) q('early-vid-2-ext').href = MEDIA_CONFIG.earlyVid2Url;
+    if(q('early-vid-2-if')) q('early-vid-2-if').src = MEDIA_CONFIG.earlyVid2Embed;
   }
-  // Nav & Progress
   q('menu-btn').addEventListener('click', function(){ q('nav-links').classList.toggle('open'); });
   var navAs = q('nav-links').querySelectorAll('a');
   for(var ni=0;ni<navAs.length;ni++){
@@ -890,16 +945,21 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   function drawSim(){
     if(simActive){
       simT += 0.025;
-      var st = simWave>=1200, act = simWave>=200;
+      var st = simWave>=1200, act = simWave>=200, dk = isDark();
       fw += st ? 0.005 : (act ? 0.024 + (simWave/1500)*0.07 : 0.002);
       var sky = ctx.createLinearGradient(0,0,0,ch*0.65);
-      sky.addColorStop(0, st?'#cbd7e3':'#ddf0fb'); sky.addColorStop(1,'#f9fdff');
+      if(dk){
+        sky.addColorStop(0, st?'#081421':'#0b1f33'); sky.addColorStop(1, '#122c44');
+      } else {
+        sky.addColorStop(0, st?'#cbd7e3':'#ddf0fb'); sky.addColorStop(1,'#f9fdff');
+      }
       ctx.fillStyle = sky; ctx.fillRect(0,0,cw,ch);
       ctx.beginPath(); ctx.moveTo(0,ch);
       for(var x=0;x<=cw;x+=8) ctx.lineTo(x, wY(x,simT));
       ctx.lineTo(cw,ch); ctx.closePath();
       var sea = ctx.createLinearGradient(0,ch*0.5,0,ch);
-      sea.addColorStop(0, st?'#0d4d75':'#1180c2'); sea.addColorStop(1,'#073557');
+      sea.addColorStop(0, dk ? (st?'#0a3654':'#0d5685') : (st?'#0d4d75':'#1180c2'));
+      sea.addColorStop(1, dk ? '#041422' : '#073557');
       ctx.fillStyle = sea; ctx.fill();
       var cx = cw*0.5, cy = wY(cx,simT), sl = Math.atan2(wY(cx+18,simT)-wY(cx-18,simT),36);
       if(simMode==='buoy'){
@@ -912,17 +972,17 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
             var u=((simT*0.45)+p/4)%1;
             var px=(1-u)*(1-u)*cx+2*(1-u)*u*(cx+30)+u*u*(cx+92);
             var py=(1-u)*(1-u)*(cy+sy+28)+2*(1-u)*u*(ch-40)+u*u*(ch-10);
-            ctx.fillStyle='#22e594'; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle='#34d399'; ctx.beginPath(); ctx.arc(px,py,4.2,0,Math.PI*2); ctx.fill();
           }
         }
         ctx.save(); ctx.translate(cx, cy+sy-8); ctx.rotate(sl*(1-sub*0.65));
         ctx.fillStyle='#f5c418'; ctx.strokeStyle='#b78a00'; ctx.lineWidth=2.5;
         ctx.beginPath(); ctx.ellipse(0,0,66,48,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle='#e7f5fe'; ctx.strokeStyle='#0b5e9c'; ctx.lineWidth=2;
+        ctx.fillStyle=dk?'#0d2538':'#e7f5fe'; ctx.strokeStyle='#0b5e9c'; ctx.lineWidth=2;
         ctx.beginPath(); ctx.rect(-38,-18,76,36); ctx.fill(); ctx.stroke();
-        ctx.save(); ctx.translate(-8,0); ctx.rotate(fw); ctx.strokeStyle='#128a5f'; ctx.lineWidth=4.5;
+        ctx.save(); ctx.translate(-8,0); ctx.rotate(fw); ctx.strokeStyle='#2dd49a'; ctx.lineWidth=4.5;
         ctx.beginPath(); ctx.arc(0,0,11,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-11,0); ctx.lineTo(11,0); ctx.stroke(); ctx.restore();
-        ctx.save(); ctx.translate(18,0); ctx.rotate(-fw*1.4); ctx.strokeStyle='#0b5e9c'; ctx.lineWidth=3.5;
+        ctx.save(); ctx.translate(18,0); ctx.rotate(-fw*1.4); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3.5;
         ctx.beginPath(); ctx.arc(0,0,9,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-9,0); ctx.lineTo(9,0); ctx.stroke(); ctx.restore();
         ctx.restore();
       } else {
@@ -970,7 +1030,12 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   q('toggle-anim-btn').addEventListener('click', function(){
     var dr = q('vid-drawer');
     var isOpen = dr.classList.toggle('open');
-    if(isOpen && !animLoaded){ q('anim-iframe').src = MEDIA_CONFIG.animZhEmbed; animLoaded = true; }
+    if(isOpen && !animLoaded){
+      q('anim-iframe').src = lang==='en' ? MEDIA_CONFIG.animEnEmbed : MEDIA_CONFIG.animZhEmbed;
+      q('anim-ext').href = lang==='en' ? MEDIA_CONFIG.animEnUrl : MEDIA_CONFIG.animZhUrl;
+      if(lang==='en'){ q('anim-en').classList.add('on'); q('anim-zh').classList.remove('on'); }
+      animLoaded = true;
+    }
   });
   q('anim-zh').addEventListener('click', function(){
     this.classList.add('on'); q('anim-en').classList.remove('on');
@@ -980,6 +1045,37 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     this.classList.add('on'); q('anim-zh').classList.remove('on');
     q('anim-iframe').src = MEDIA_CONFIG.animEnEmbed; q('anim-ext').href = MEDIA_CONFIG.animEnUrl;
   });
+  function renderFlowSvgs(){
+    var p = pal();
+    q('flow-svg-1').innerHTML = '<svg viewBox="0 0 320 130" aria-label="Ocean waves turning gear">' +
+      '<rect width="320" height="130" fill="'+p.bg2+'"/>' +
+      '<path d="M0 86 Q40 74 80 86 T160 86 T240 86 T320 86 L320 130 L0 130 Z" fill="'+p.blue+'" opacity=".25" class="bob"/>' +
+      '<path d="M18 46 Q42 36 66 46 T114 46" fill="none" stroke="'+p.blue+'" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M18 72 Q42 62 66 72 T114 72" fill="none" stroke="'+p.blue+'" stroke-width="3" stroke-linecap="round"/>' +
+      '<g class="rot-cw"><circle cx="195" cy="65" r="34" fill="'+p.bg+'" stroke="'+p.blue+'" stroke-width="5" stroke-dasharray="10 6"/>' +
+      '<circle cx="195" cy="65" r="24" fill="'+p.blueFill+'" stroke="'+p.blue+'" stroke-width="3"/>' +
+      '<circle cx="195" cy="65" r="8" fill="'+p.blue+'"/>' +
+      '<line x1="171" y1="65" x2="219" y2="65" stroke="'+p.blue+'" stroke-width="3"/><line x1="195" y1="41" x2="195" y2="89" stroke="'+p.blue+'" stroke-width="3"/></g>' +
+      '<text x="160" y="120" text-anchor="middle" fill="'+p.blue+'" font-size="11" font-weight="700">'+(lang==='zh'?'海洋背景・齒輪單向轉動':'Ocean Waves • Gear Rotation')+'</text></svg>';
+    q('flow-svg-2').innerHTML = '<svg viewBox="0 0 320 130" aria-label="Torque regulator rotating shaft">' +
+      '<rect width="320" height="130" fill="'+p.bg+'"/>' +
+      '<path d="M90 36 A32 32 0 0 0 70 86" fill="none" stroke="'+p.green+'" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<polygon points="65,81 76,84 68,94" fill="'+p.green+'"/>' +
+      '<rect x="92" y="48" width="136" height="32" rx="16" fill="#0b5e9c"/>' +
+      '<rect x="108" y="55" width="104" height="6" rx="3" fill="#7dd3fc" class="flow-line"/>' +
+      '<ellipse cx="98" cy="64" rx="10" ry="16" fill="#3b9ad9" stroke="#083f6b" stroke-width="2"/>' +
+      '<path d="M236 42 A28 28 0 0 1 250 86" fill="none" stroke="'+p.blue+'" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<polygon points="256,80 244,83 252,93" fill="'+p.blue+'"/>' +
+      '<text x="160" y="118" text-anchor="middle" fill="'+p.green+'" font-size="11" font-weight="700">'+(lang==='zh'?'轉動軸・吸納儲能調節扭矩':'Shaft • Torque Regulation')+'</text></svg>';
+    q('flow-svg-3').innerHTML = '<svg viewBox="0 0 320 130" aria-label="Flywheel and planetary gear">' +
+      '<rect width="320" height="130" fill="'+p.bg+'"/>' +
+      '<line x1="28" y1="64" x2="215" y2="64" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>' +
+      '<g class="rot-ccw"><ellipse cx="115" cy="64" rx="22" ry="42" fill="'+p.greenFill+'" stroke="'+p.green+'" stroke-width="6"/><circle cx="115" cy="64" r="9" fill="'+p.green+'"/></g>' +
+      '<rect x="200" y="34" width="90" height="60" rx="14" fill="#0b5e9c"/>' +
+      '<circle cx="245" cy="64" r="18" fill="#10b981"/>' +
+      '<path d="M243 52 L236 65 L245 65 L242 77 L255 61 L246 61 Z" fill="#fff7d1"/>' +
+      '<text x="160" y="120" text-anchor="middle" fill="'+p.blue+'" font-size="11" font-weight="700">'+(lang==='zh'?'飛輪二次調節・行星增速驅動發電機':'Flywheel • Planetary Gear → Gen.')+'</text></svg>';
+  }
   function setFlowStep(idx){
     var fcs = document.querySelectorAll('.fcard');
     for(var i=0;i<fcs.length;i++) fcs[i].classList.toggle('active', parseInt(fcs[i].getAttribute('data-fstep'),10)===idx);
@@ -992,42 +1088,42 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   for(var ci=0;ci<cns.length;ci++){ cns[ci].addEventListener('click', function(){ setFlowStep(parseInt(this.getAttribute('data-cstep'),10)); }); }
   var elecMode = 'home';
   function renderElec(){
-    var box = q('elec-svg-box');
+    var box = q('elec-svg-box'), p = pal();
     if(elecMode === 'home'){
       box.innerHTML = '<svg viewBox="0 0 820 132" width="100%">' +
-        '<rect x="14" y="34" width="124" height="64" rx="14" fill="#fff4c4" stroke="#d9a400" stroke-width="2.5"/>' +
+        '<rect x="14" y="34" width="124" height="64" rx="14" fill="'+p.buoyFill+'" stroke="'+p.buoyStroke+'" stroke-width="2.5"/>' +
         '<text x="76" y="70" text-anchor="middle" fill="#132b3e" font-size="12" font-weight="800">'+(lang==='zh'?'微浪發電機':'Wave Gen.')+'</text>' +
-        '<line x1="138" y1="66" x2="188" y2="66" stroke="#0b5e9c" stroke-width="4" class="flow-line"/>' +
-        '<rect x="188" y="34" width="134" height="64" rx="12" fill="#e8f3fb" stroke="#0b5e9c" stroke-width="2.5"/>' +
-        '<text x="255" y="61" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="800">MPPT</text>' +
-        '<text x="255" y="80" text-anchor="middle" fill="#365066" font-size="11" font-weight="700">'+(lang==='zh'?'充電控制器':'Controller')+'</text>' +
-        '<line x1="322" y1="66" x2="372" y2="66" stroke="#128a5f" stroke-width="4" class="flow-line"/>' +
-        '<g><rect x="374" y="36" width="28" height="60" rx="5" fill="#d1fae5" stroke="#128a5f" stroke-width="2"/><rect x="383" y="30" width="10" height="6" fill="#128a5f"/>' +
-        '<rect x="410" y="36" width="28" height="60" rx="5" fill="#d1fae5" stroke="#128a5f" stroke-width="2"/><rect x="419" y="30" width="10" height="6" fill="#128a5f"/>' +
-        '<rect x="446" y="36" width="28" height="60" rx="5" fill="#d1fae5" stroke="#128a5f" stroke-width="2"/><rect x="455" y="30" width="10" height="6" fill="#128a5f"/>' +
-        '<text x="424" y="114" text-anchor="middle" fill="#0e583d" font-size="11.5" font-weight="800">'+(lang==='zh'?'電池組':'Battery Bank')+'</text></g>' +
-        '<line x1="476" y1="66" x2="526" y2="66" stroke="#128a5f" stroke-width="4" class="flow-line"/>' +
-        '<rect x="526" y="34" width="118" height="64" rx="12" fill="#e8f3fb" stroke="#0b5e9c" stroke-width="2.5"/>' +
-        '<text x="585" y="61" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="800">Inverter</text>' +
-        '<text x="585" y="80" text-anchor="middle" fill="#365066" font-size="11" font-weight="700">'+(lang==='zh'?'逆變器':'Inverter')+'</text>' +
-        '<line x1="644" y1="66" x2="692" y2="66" stroke="#128a5f" stroke-width="4" class="flow-line"/>' +
-        '<polygon points="694,64 748,24 802,64 802,102 694,102" fill="#eef9f4" stroke="#128a5f" stroke-width="2.5"/>' +
-        '<rect x="735" y="72" width="26" height="30" fill="#fff" stroke="#128a5f" stroke-width="2"/>' +
+        '<line x1="138" y1="66" x2="188" y2="66" stroke="'+p.blue+'" stroke-width="4" class="flow-line"/>' +
+        '<rect x="188" y="34" width="134" height="64" rx="12" fill="'+p.blueFill+'" stroke="'+p.blue+'" stroke-width="2.5"/>' +
+        '<text x="255" y="61" text-anchor="middle" fill="'+p.blue+'" font-size="12" font-weight="800">MPPT</text>' +
+        '<text x="255" y="80" text-anchor="middle" fill="'+p.mid+'" font-size="11" font-weight="700">'+(lang==='zh'?'充電控制器':'Controller')+'</text>' +
+        '<line x1="322" y1="66" x2="372" y2="66" stroke="'+p.green+'" stroke-width="4" class="flow-line"/>' +
+        '<g><rect x="374" y="36" width="28" height="60" rx="5" fill="'+p.greenFill+'" stroke="'+p.green+'" stroke-width="2"/><rect x="383" y="30" width="10" height="6" fill="'+p.green+'"/>' +
+        '<rect x="410" y="36" width="28" height="60" rx="5" fill="'+p.greenFill+'" stroke="'+p.green+'" stroke-width="2"/><rect x="419" y="30" width="10" height="6" fill="'+p.green+'"/>' +
+        '<rect x="446" y="36" width="28" height="60" rx="5" fill="'+p.greenFill+'" stroke="'+p.green+'" stroke-width="2"/><rect x="455" y="30" width="10" height="6" fill="'+p.green+'"/>' +
+        '<text x="424" y="114" text-anchor="middle" fill="'+p.green+'" font-size="11.5" font-weight="800">'+(lang==='zh'?'電池組':'Battery Bank')+'</text></g>' +
+        '<line x1="476" y1="66" x2="526" y2="66" stroke="'+p.green+'" stroke-width="4" class="flow-line"/>' +
+        '<rect x="526" y="34" width="118" height="64" rx="12" fill="'+p.blueFill+'" stroke="'+p.blue+'" stroke-width="2.5"/>' +
+        '<text x="585" y="61" text-anchor="middle" fill="'+p.blue+'" font-size="12" font-weight="800">Inverter</text>' +
+        '<text x="585" y="80" text-anchor="middle" fill="'+p.mid+'" font-size="11" font-weight="700">'+(lang==='zh'?'逆變器':'Inverter')+'</text>' +
+        '<line x1="644" y1="66" x2="692" y2="66" stroke="'+p.green+'" stroke-width="4" class="flow-line"/>' +
+        '<polygon points="694,64 748,24 802,64 802,102 694,102" fill="'+p.houseBg+'" stroke="'+p.green+'" stroke-width="2.5"/>' +
+        '<rect x="735" y="72" width="26" height="30" fill="'+p.bg+'" stroke="'+p.green+'" stroke-width="2"/>' +
         '<circle cx="748" cy="52" r="9" fill="#fbbf24"/>' +
-        '<text x="748" y="120" text-anchor="middle" fill="#0e583d" font-size="12" font-weight="800">'+(lang==='zh'?'用戶（住宅／碼頭）':'End User')+'</text>' +
+        '<text x="748" y="120" text-anchor="middle" fill="'+p.green+'" font-size="12" font-weight="800">'+(lang==='zh'?'用戶（住宅／碼頭）':'End User')+'</text>' +
         '</svg>';
     } else {
       box.innerHTML = '<svg viewBox="0 0 820 132" width="100%">' +
-        '<rect x="14" y="28" width="184" height="72" rx="14" fill="#fff4c4" stroke="#d9a400" stroke-width="2.5"/>' +
+        '<rect x="14" y="28" width="184" height="72" rx="14" fill="'+p.buoyFill+'" stroke="'+p.buoyStroke+'" stroke-width="2.5"/>' +
         '<text x="106" y="60" text-anchor="middle" fill="#132b3e" font-size="12" font-weight="800">'+(lang==='zh'?'海上浮波列陣':'Offshore Buoy Array')+'</text>' +
-        '<text x="106" y="79" text-anchor="middle" fill="#5c758a" font-size="11">'+(lang==='zh'?'離岸 ≥10m・水深 ≥2m':'≥10m offshore, ≥2m deep')+'</text>' +
-        '<line x1="198" y1="64" x2="252" y2="64" stroke="#0b5e9c" stroke-width="4" class="flow-line"/>' +
-        '<rect x="252" y="28" width="146" height="72" rx="12" fill="#e8f3fb" stroke="#0b5e9c" stroke-width="2.5"/>' +
-        '<text x="325" y="68" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="800">'+(lang==='zh'?'海底輸電電纜':'Subsea Cable')+'</text>' +
-        '<line x1="398" y1="64" x2="452" y2="64" stroke="#128a5f" stroke-width="4" class="flow-line"/>' +
-        '<rect x="452" y="28" width="150" height="72" rx="12" fill="#eef9f4" stroke="#128a5f" stroke-width="2.5"/>' +
-        '<text x="527" y="68" text-anchor="middle" fill="#0e583d" font-size="12" font-weight="800">'+(lang==='zh'?'儲電／配電站':'Storage / Substation')+'</text>' +
-        '<line x1="602" y1="64" x2="656" y2="64" stroke="#128a5f" stroke-width="4" class="flow-line"/>' +
+        '<text x="106" y="79" text-anchor="middle" fill="#475569" font-size="11">'+(lang==='zh'?'離岸 ≥10m・水深 ≥2m':'≥10m offshore, ≥2m deep')+'</text>' +
+        '<line x1="198" y1="64" x2="252" y2="64" stroke="'+p.blue+'" stroke-width="4" class="flow-line"/>' +
+        '<rect x="252" y="28" width="146" height="72" rx="12" fill="'+p.blueFill+'" stroke="'+p.blue+'" stroke-width="2.5"/>' +
+        '<text x="325" y="68" text-anchor="middle" fill="'+p.blue+'" font-size="12" font-weight="800">'+(lang==='zh'?'海底輸電電纜':'Subsea Cable')+'</text>' +
+        '<line x1="398" y1="64" x2="452" y2="64" stroke="'+p.green+'" stroke-width="4" class="flow-line"/>' +
+        '<rect x="452" y="28" width="150" height="72" rx="12" fill="'+p.greenFill+'" stroke="'+p.green+'" stroke-width="2.5"/>' +
+        '<text x="527" y="68" text-anchor="middle" fill="'+p.green+'" font-size="12" font-weight="800">'+(lang==='zh'?'儲電／配電站':'Storage / Substation')+'</text>' +
+        '<line x1="602" y1="64" x2="656" y2="64" stroke="'+p.green+'" stroke-width="4" class="flow-line"/>' +
         '<rect x="656" y="28" width="148" height="72" rx="12" fill="#0b5e9c"/>' +
         '<text x="730" y="68" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">'+(lang==='zh'?'電力公司／直售用戶':'Utility Grid / Direct')+'</text>' +
         '</svg>';
@@ -1048,14 +1144,14 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     var ob = q('hz-ours'), ost = q('hz-ours-st'), obar = q('hz-ours-bar');
     var tb = q('hz-trad'), tst = q('hz-trad-st'), tbar = q('hz-trad-bar');
     if(hz < 38){
-      ob.className='hz-col'; ost.style.color='#5c758a'; ost.textContent = lang==='zh'?'準備啟動':'Standby'; obar.style.width='14%'; obar.style.background='#94a3b8';
-      tb.className='hz-col fail'; tst.style.color='#dc2626'; tst.textContent = lang==='zh'?'未能啟動':'Stalled'; tbar.style.width='0%';
+      ob.className='hz-col'; ost.style.color='var(--ink-muted)'; ost.textContent = lang==='zh'?'準備啟動':'Standby'; obar.style.width='14%'; obar.style.background='#94a3b8';
+      tb.className='hz-col fail'; tst.style.color='var(--red)'; tst.textContent = lang==='zh'?'未能啟動':'Stalled'; tbar.style.width='0%';
     } else if(hz < 45){
-      ob.className='hz-col ok'; ost.style.color='#128a5f'; ost.textContent = lang==='zh'?'運作良好！':'Running Smoothly!'; obar.style.width=(45 + (hz-38)*4)+'%'; obar.style.background='#128a5f';
-      tb.className='hz-col fail'; tst.style.color='#dc2626'; tst.textContent = lang==='zh'?'未能啟動（0 輸出）':'No Output'; tbar.style.width='3%';
+      ob.className='hz-col ok'; ost.style.color='var(--green)'; ost.textContent = lang==='zh'?'運作良好！':'Running Smoothly!'; obar.style.width=(45 + (hz-38)*4)+'%'; obar.style.background='var(--green)';
+      tb.className='hz-col fail'; tst.style.color='var(--red)'; tst.textContent = lang==='zh'?'未能啟動（0 輸出）':'No Output'; tbar.style.width='3%';
     } else {
-      ob.className='hz-col surge'; ost.style.color='#0b5e9c'; ost.textContent = lang==='zh'?'⚡ 共振效應・能量倍增 N 倍！':'⚡ Resonance • N× Surge!'; obar.style.width=Math.min(100, 75 + (hz-45)*2.5)+'%'; obar.style.background='linear-gradient(90deg,#0b5e9c,#10b981)';
-      tb.className='hz-col'; tst.style.color='#b45309'; tst.textContent = lang==='zh'?'低效勉強啟動':'Weak Output'; tbar.style.width=((hz-44)*3.5)+'%'; tbar.style.background='#cbd5e1';
+      ob.className='hz-col surge'; ost.style.color='var(--blue)'; ost.textContent = lang==='zh'?'⚡ 共振效應・能量倍增 N 倍！':'⚡ Resonance • N× Surge!'; obar.style.width=Math.min(100, 75 + (hz-45)*2.5)+'%'; obar.style.background='linear-gradient(90deg,#0b5e9c,#10b981)';
+      tb.className='hz-col'; tst.style.color='var(--amber)'; tst.textContent = lang==='zh'?'低效勉強啟動':'Weak Output'; tbar.style.width=((hz-44)*3.5)+'%'; tbar.style.background='#94a3b8';
     }
   }
   q('hz-slider').addEventListener('input', function(){ updateHz(parseInt(this.value,10)||40); });
@@ -1069,9 +1165,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       updateHz(v);
     });
   }
-  // Bento Photo Wall with Pagination (Page 1 / Page 2)
-  var curGalPage = 1;
-  var realPhotos = [];
+  var curGalPage = 1, realPhotos = [];
   function renderGallery(){
     var grid = q('bento-grid');
     grid.innerHTML = '';
@@ -1092,7 +1186,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       } else {
         var sl = document.createElement('div');
         sl.className = 'b-slot';
-        sl.innerHTML = '<b>'+item[lang]+'</b><span>'+(lang==='zh'?'上載相片後於 GALLERY_PHOTOS 填入網址即顯示':'Add photo URL in GALLERY_PHOTOS to display')+'</span>';
+        sl.innerHTML = '<b>'+item[lang]+'</b><span>'+(lang==='zh'?'貼入相片網址至 GALLERY_PHOTOS 即顯示':'Add photo URL in GALLERY_PHOTOS to display')+'</span>';
         grid.appendChild(sl);
       }
     });
@@ -1116,7 +1210,6 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     q('pane-compound').classList.add('active'); q('pane-payback').classList.remove('active');
     renderCompound();
   });
-  // Chart 1: Interactive 0-5 Year Break-even Cashflow Curve
   var cfState = {kwhDay:240, maintYr:0, price:300000, rate:3.00};
   var scMap = {
     eu10:{kwhDay:240, maintYr:0, price:300000, rate:3.00},
@@ -1125,6 +1218,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     pier:{kwhDay:60, maintYr:3650, price:80000, rate:1.00}
   };
   function renderCashflowChart(){
+    var p = pal();
     var rate = parseFloat(q('sl-rate').value) || 3.0;
     var price = parseInt(q('sl-price').value,10) || 300000;
     q('sl-rate-lbl').textContent = 'HK$' + rate.toFixed(2);
@@ -1136,46 +1230,44 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     var net5 = annNet * 5 - price;
     q('cf-pb').textContent = pbYrs < 30 ? (pbYrs.toFixed(2) + (lang==='zh'?' 年':' yrs')) : '—';
     q('cf-yld').textContent = yld > 0 ? (yld.toFixed(1) + '%') : '—';
-    q('cf-ann').textContent = '$' + (annGross/10000).toFixed(1) + (lang==='zh'?'萬':'0k');
-    q('cf-5yr').textContent = (net5>=0?'+':'') + '$' + (net5/10000).toFixed(1) + (lang==='zh'?'萬':'0k');
-    var W = 520, H = 215, pl = 54, pr = 22, pt = 22, pb = 30;
+    q('cf-ann').textContent = fmtShort(annGross);
+    q('cf-5yr').textContent = (net5>=0?'+':'') + fmtShort(net5);
+    var W = 520, H = 215, pl = 56, pr = 22, pt = 22, pb = 30;
     var pw = W - pl - pr, ph = H - pt - pb;
     var yMin = -price * 1.15;
     var yMax = Math.max(price * 0.8, net5 * 1.15);
     function xOf(yr){ return pl + (yr / 5) * pw; }
     function yOf(val){ return pt + ((yMax - val) / (yMax - yMin)) * ph; }
-    var yZero = yOf(0);
-    var x0 = xOf(0), y0 = yOf(-price), x5 = xOf(5), y5 = yOf(net5);
+    var yZero = yOf(0), x0 = xOf(0), y0 = yOf(-price), x5 = xOf(5), y5 = yOf(net5);
     var svg = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="5-year break-even chart">';
-    svg += '<line x1="'+pl+'" y1="'+yZero.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+yZero.toFixed(1)+'" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>';
-    svg += '<text x="'+(pl-6)+'" y="'+(yZero+4).toFixed(1)+'" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">$0</text>';
+    svg += '<line x1="'+pl+'" y1="'+yZero.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+yZero.toFixed(1)+'" stroke="'+p.zero+'" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    svg += '<text x="'+(pl-6)+'" y="'+(yZero+4).toFixed(1)+'" text-anchor="end" fill="'+p.mid+'" font-size="10.5" font-weight="700">$0</text>';
     for(var yr=0;yr<=5;yr++){
       var gx = xOf(yr);
-      svg += '<line x1="'+gx.toFixed(1)+'" y1="'+pt+'" x2="'+gx.toFixed(1)+'" y2="'+(H-pb)+'" stroke="#e6eff6" stroke-width="1"/>';
-      svg += '<text x="'+gx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#5c758a" font-size="11">'+(lang==='zh'?'第'+yr+'年':'Y'+yr)+'</text>';
+      svg += '<line x1="'+gx.toFixed(1)+'" y1="'+pt+'" x2="'+gx.toFixed(1)+'" y2="'+(H-pb)+'" stroke="'+p.grid+'" stroke-width="1"/>';
+      svg += '<text x="'+gx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="'+p.muted+'" font-size="11">'+(lang==='zh'?'第'+yr+'年':'Y'+yr)+'</text>';
     }
     if(pbYrs <= 5){
       var xB = xOf(pbYrs);
-      svg += '<polygon points="'+x0.toFixed(1)+','+yZero.toFixed(1)+' '+x0.toFixed(1)+','+y0.toFixed(1)+' '+xB.toFixed(1)+','+yZero.toFixed(1)+'" fill="#fecaca" opacity=".55"/>';
-      svg += '<polygon points="'+xB.toFixed(1)+','+yZero.toFixed(1)+' '+x5.toFixed(1)+','+y5.toFixed(1)+' '+x5.toFixed(1)+','+yZero.toFixed(1)+'" fill="#a7f3d0" opacity=".65"/>';
-      svg += '<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+xB.toFixed(1)+'" y2="'+yZero.toFixed(1)+'" stroke="#dc2626" stroke-width="3"/>';
-      svg += '<line x1="'+xB.toFixed(1)+'" y1="'+yZero.toFixed(1)+'" x2="'+x5.toFixed(1)+'" y2="'+y5.toFixed(1)+'" stroke="#128a5f" stroke-width="3.5"/>';
-      svg += '<circle cx="'+xB.toFixed(1)+'" cy="'+yZero.toFixed(1)+'" r="6.5" fill="#128a5f" stroke="#fff" stroke-width="2.5"/>';
+      svg += '<polygon points="'+x0.toFixed(1)+','+yZero.toFixed(1)+' '+x0.toFixed(1)+','+y0.toFixed(1)+' '+xB.toFixed(1)+','+yZero.toFixed(1)+'" fill="'+p.redArea+'" opacity=".65"/>';
+      svg += '<polygon points="'+xB.toFixed(1)+','+yZero.toFixed(1)+' '+x5.toFixed(1)+','+y5.toFixed(1)+' '+x5.toFixed(1)+','+yZero.toFixed(1)+'" fill="'+p.greenArea+'" opacity=".72"/>';
+      svg += '<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+xB.toFixed(1)+'" y2="'+yZero.toFixed(1)+'" stroke="'+p.redLine+'" stroke-width="3"/>';
+      svg += '<line x1="'+xB.toFixed(1)+'" y1="'+yZero.toFixed(1)+'" x2="'+x5.toFixed(1)+'" y2="'+y5.toFixed(1)+'" stroke="'+p.green+'" stroke-width="3.5"/>';
+      svg += '<circle cx="'+xB.toFixed(1)+'" cy="'+yZero.toFixed(1)+'" r="6.5" fill="'+p.green+'" stroke="#fff" stroke-width="2.5"/>';
       var lblX = Math.min(W - pr - 52, Math.max(pl + 46, xB));
       svg += '<rect x="'+(lblX-46).toFixed(1)+'" y="'+(yZero-30).toFixed(1)+'" width="92" height="20" rx="6" fill="#128a5f"/>';
       svg += '<text x="'+lblX.toFixed(1)+'" y="'+(yZero-16).toFixed(1)+'" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">'+(lang==='zh'?pbYrs.toFixed(2)+' 年回本':pbYrs.toFixed(2)+' yr ROI')+'</text>';
     } else {
-      svg += '<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+x5.toFixed(1)+'" y2="'+y5.toFixed(1)+'" stroke="#dc2626" stroke-width="3"/>';
+      svg += '<line x1="'+x0.toFixed(1)+'" y1="'+y0.toFixed(1)+'" x2="'+x5.toFixed(1)+'" y2="'+y5.toFixed(1)+'" stroke="'+p.redLine+'" stroke-width="3"/>';
     }
-    svg += '<text x="'+(pl-6)+'" y="'+(y0+3).toFixed(1)+'" text-anchor="end" fill="#b91c1c" font-size="10">-$'+(price/10000).toFixed(0)+'萬</text>';
+    svg += '<text x="'+(pl-6)+'" y="'+(y0+3).toFixed(1)+'" text-anchor="end" fill="'+p.redLine+'" font-size="10">'+fmtShort(-price)+'</text>';
     svg += '</svg>';
     q('cf-svg-wrap').innerHTML = svg;
   }
   var scBtns = document.querySelectorAll('[data-sc]');
   for(var sci=0;sci<scBtns.length;sci++){
     scBtns[sci].addEventListener('click', function(){
-      var key = this.getAttribute('data-sc');
-      var d = scMap[key];
+      var d = scMap[this.getAttribute('data-sc')];
       cfState.kwhDay = d.kwhDay; cfState.maintYr = d.maintYr;
       q('sl-rate').value = d.rate; q('sl-price').value = d.price;
       for(var j=0;j<scBtns.length;j++) scBtns[j].className='chip';
@@ -1185,24 +1277,21 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   }
   q('sl-rate').addEventListener('input', renderCashflowChart);
   q('sl-price').addEventListener('input', renderCashflowChart);
-  // Chart 2: Global 10-Region Payback Bars
   var gbMode = 'unit300k';
   function renderGlobalBars(){
-    var maxY = 8.2, rowH = 30, topP = 16, h = topP + GLOBAL_RATES.length * rowH + 14;
-    var x0 = 136, barMax = 290;
-    var x3 = x0 + (3.0 / maxY) * barMax;
+    var p = pal(), maxY = 8.2, rowH = 30, topP = 16, h = topP + GLOBAL_RATES.length * rowH + 14;
+    var x0 = 136, barMax = 290, x3 = x0 + (3.0 / maxY) * barMax;
     var svg = '<svg viewBox="0 0 510 '+h+'" width="100%" role="img" aria-label="Global payback bars">';
-    svg += '<line x1="'+x3.toFixed(1)+'" y1="4" x2="'+x3.toFixed(1)+'" y2="'+(h-6)+'" stroke="#128a5f" stroke-width="1.5" stroke-dasharray="4 3"/>';
-    svg += '<text x="'+(x3+4).toFixed(1)+'" y="12" fill="#128a5f" font-size="10" font-weight="800">'+(lang==='zh'?'3 年目標線':'3-Yr Goal')+'</text>';
+    svg += '<line x1="'+x3.toFixed(1)+'" y1="4" x2="'+x3.toFixed(1)+'" y2="'+(h-6)+'" stroke="'+p.green+'" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    svg += '<text x="'+(x3+4).toFixed(1)+'" y="12" fill="'+p.green+'" font-size="10" font-weight="800">'+(lang==='zh'?'3 年目標線':'3-Yr Goal')+'</text>';
     GLOBAL_RATES.forEach(function(r, idx){
       var val = gbMode==='unit300k' ? r.unit300k : r.infraPayback;
-      var y = topP + idx * rowH;
-      var bw = Math.min(barMax, (val / maxY) * barMax);
-      var col = val <= 2.2 ? '#128a5f' : (val <= 3.5 ? '#0f7cc3' : '#7ba6c7');
-      svg += '<text x="'+(x0-8)+'" y="'+(y+17)+'" text-anchor="end" fill="#132b3e" font-size="11.5" font-weight="700">'+(lang==='zh'?r.zh:r.en)+'</text>';
-      svg += '<rect x="'+x0+'" y="'+(y+4)+'" width="'+barMax+'" height="18" rx="5" fill="#edf4f9"/>';
+      var y = topP + idx * rowH, bw = Math.min(barMax, (val / maxY) * barMax);
+      var col = val <= 2.2 ? p.green : (val <= 3.5 ? '#0f7cc3' : p.barLow);
+      svg += '<text x="'+(x0-8)+'" y="'+(y+17)+'" text-anchor="end" fill="'+p.ink+'" font-size="11.5" font-weight="700">'+(lang==='zh'?r.zh:r.en)+'</text>';
+      svg += '<rect x="'+x0+'" y="'+(y+4)+'" width="'+barMax+'" height="18" rx="5" fill="'+p.track+'"/>';
       svg += '<rect x="'+x0+'" y="'+(y+4)+'" width="'+bw.toFixed(1)+'" height="18" rx="5" fill="'+col+'"/>';
-      svg += '<text x="'+(x0+bw+7).toFixed(1)+'" y="'+(y+17)+'" fill="#0d314d" font-size="11.5" font-weight="800">'+val.toFixed(2)+(lang==='zh'?' 年':' yr')+'</text>';
+      svg += '<text x="'+(x0+bw+7).toFixed(1)+'" y="'+(y+17)+'" fill="'+p.ink+'" font-size="11.5" font-weight="800">'+val.toFixed(2)+(lang==='zh'?' 年':' yr')+'</text>';
     });
     svg += '</svg>';
     q('global-bar-wrap').innerHTML = svg;
@@ -1212,10 +1301,9 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   }
   q('gb-m-300').addEventListener('click', function(){ gbMode='unit300k'; this.className='chip on-g'; q('gb-m-431').className='chip'; renderGlobalBars(); });
   q('gb-m-431').addEventListener('click', function(){ gbMode='infraPayback'; this.className='chip on-g'; q('gb-m-300').className='chip'; renderGlobalBars(); });
-  // Pane 2: 5-Year Compounding Chart
   var cpMode = 'v5';
   function renderCompound(){
-    var sl = q('cp-slider'), dots = q('cp-dots');
+    var p = pal(), sl = q('cp-slider'), dots = q('cp-dots');
     dots.innerHTML = '';
     if(cpMode === 'v5'){
       sl.min = 1; sl.max = 21;
@@ -1230,9 +1318,9 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       var svg = '<svg viewBox="0 0 700 175" width="100%">';
       V5_STEPS.forEach(function(it, k){
         var bh = (it.revYr/maxR)*122, x = 22 + k*31.5;
-        var col = k===idx ? '#128a5f' : (k<idx ? '#0f7cc3' : '#cfe2f1');
+        var col = k===idx ? p.green : (k<idx ? '#0f7cc3' : p.track);
         svg += '<rect x="'+x.toFixed(1)+'" y="'+(148-bh).toFixed(1)+'" width="22" height="'+bh.toFixed(1)+'" rx="4" fill="'+col+'"/>';
-        if(it.n===1||it.n===5||it.n===10||it.n===15||it.n===21) svg += '<text x="'+(x+11).toFixed(1)+'" y="166" text-anchor="middle" fill="#365066" font-size="10.5">'+it.n+'</text>';
+        if(it.n===1||it.n===5||it.n===10||it.n===15||it.n===21) svg += '<text x="'+(x+11).toFixed(1)+'" y="166" text-anchor="middle" fill="'+p.mid+'" font-size="10.5">'+it.n+'</text>';
       });
       svg += '</svg>';
       q('cp-svg-wrap').innerHTML = svg;
@@ -1253,10 +1341,10 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       var sve = '<svg viewBox="0 0 700 175" width="100%">';
       EU_COMP_YR.forEach(function(it, k){
         var bh = Math.max(10,(it.revYr/maxE)*118), x = 75 + k*120;
-        var col = k===yi ? '#128a5f' : (k<yi ? '#0f7cc3' : '#cfe2f1');
+        var col = k===yi ? p.green : (k<yi ? '#0f7cc3' : p.track);
         sve += '<rect x="'+x+'" y="'+(144-bh).toFixed(1)+'" width="76" height="'+bh.toFixed(1)+'" rx="6" fill="'+col+'"/>';
-        sve += '<text x="'+(x+38)+'" y="'+(138-bh).toFixed(1)+'" text-anchor="middle" fill="#0d314d" font-size="11.5" font-weight="800">'+it.units+(lang==='zh'?'台':'u')+'</text>';
-        sve += '<text x="'+(x+38)+'" y="164" text-anchor="middle" fill="#365066" font-size="11.5">'+(lang==='zh'?'第'+it.year+'年':'Y'+it.year)+'</text>';
+        sve += '<text x="'+(x+38)+'" y="'+(138-bh).toFixed(1)+'" text-anchor="middle" fill="'+p.ink+'" font-size="11.5" font-weight="800">'+it.units+(lang==='zh'?'台':'u')+'</text>';
+        sve += '<text x="'+(x+38)+'" y="164" text-anchor="middle" fill="'+p.mid+'" font-size="11.5">'+(lang==='zh'?'第'+it.year+'年':'Y'+it.year)+'</text>';
       });
       sve += '</svg>';
       q('cp-svg-wrap').innerHTML = sve;
@@ -1277,10 +1365,10 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       var sv4 = '<svg viewBox="0 0 700 175" width="100%">';
       V4_COMP_YR.forEach(function(it, k){
         var bh = Math.max(12,(it.revYr/max4)*118), x = 75 + k*120;
-        var col = k===vi ? '#128a5f' : (k<vi ? '#0f7cc3' : '#cfe2f1');
+        var col = k===vi ? p.green : (k<vi ? '#0f7cc3' : p.track);
         sv4 += '<rect x="'+x+'" y="'+(144-bh).toFixed(1)+'" width="76" height="'+bh.toFixed(1)+'" rx="6" fill="'+col+'"/>';
-        sv4 += '<text x="'+(x+38)+'" y="'+(138-bh).toFixed(1)+'" text-anchor="middle" fill="#0d314d" font-size="11.5" font-weight="800">'+it.units+(lang==='zh'?'台':'u')+'</text>';
-        sv4 += '<text x="'+(x+38)+'" y="164" text-anchor="middle" fill="#365066" font-size="11.5">'+(lang==='zh'?'第'+it.year+'年':'Y'+it.year)+'</text>';
+        sv4 += '<text x="'+(x+38)+'" y="'+(138-bh).toFixed(1)+'" text-anchor="middle" fill="'+p.ink+'" font-size="11.5" font-weight="800">'+it.units+(lang==='zh'?'台':'u')+'</text>';
+        sv4 += '<text x="'+(x+38)+'" y="164" text-anchor="middle" fill="'+p.mid+'" font-size="11.5">'+(lang==='zh'?'第'+it.year+'年':'Y'+it.year)+'</text>';
       });
       sv4 += '</svg>';
       q('cp-svg-wrap').innerHTML = sv4;
@@ -1327,25 +1415,33 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     if(e.key==='ArrowLeft'){ lbIdx--; showLb(); }
     if(e.key==='ArrowRight'){ lbIdx++; showLb(); }
   });
-  // ---------------- BILINGUAL SWITCH ----------------
-  function applyLang(){
+  // ---------------- THEME + BILINGUAL SYNC ----------------
+  function applyAll(){
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.lang = lang==='zh' ? 'zh-Hant' : 'en';
+    document.title = lang==='zh'
+      ? '變頻式微浪發電系統｜東榮源創科技有限公司'
+      : 'Frequency Conversion Wave Generator | Tung Wing Yuen Chong Tech Ltd.';
+    q('theme-btn').textContent = isDark()
+      ? (lang==='zh'?'☀️ 淺色':'☀️ Light')
+      : (lang==='zh'?'🌙 深色':'🌙 Dark');
+    q('lang-btn').textContent = lang==='zh' ? 'EN' : '繁中';
     var nodes = document.querySelectorAll('[data-zh]');
     for(var i=0;i<nodes.length;i++){
       nodes[i].textContent = nodes[i].getAttribute(lang==='zh'?'data-zh':'data-en');
     }
-    q('svg-f1-lbl').textContent = lang==='zh'?'海洋背景・齒輪單向轉動':'Ocean Waves • Gear Rotation';
-    q('svg-f2-lbl').textContent = lang==='zh'?'轉動軸・吸納儲能調節扭矩':'Shaft • Torque Regulation';
-    q('svg-f3-lbl').textContent = lang==='zh'?'飛輪二次調節・行星增速驅動發電機':'Flywheel • Planetary Gear → Generator';
-    document.documentElement.lang = lang==='zh' ? 'zh-Hant' : 'en';
     updateSimLbl();
+    renderFlowSvgs();
     renderElec();
     updateHz(parseInt(q('hz-slider').value,10)||40);
     renderGallery();
     renderCashflowChart();
     renderGlobalBars();
     renderCompound();
+    syncUrl();
   }
-  q('lang-btn').addEventListener('click', function(){ lang = lang==='zh'?'en':'zh'; applyLang(); });
+  q('lang-btn').addEventListener('click', function(){ lang = lang==='zh'?'en':'zh'; applyAll(); });
+  q('theme-btn').addEventListener('click', function(){ theme = isDark()?'light':'dark'; applyAll(); });
   // ---------------- CONTACT DEMO ----------------
   q('contact-form').addEventListener('submit', function(e){
     e.preventDefault();
@@ -1357,9 +1453,8 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       : ('Thank you, '+(nm||'guest')+'! Static demo only—connect Google Forms or Formspree to receive submissions.');
     this.reset();
   });
-  // INIT
   initMedia();
-  applyLang();
+  applyAll();
   drawSim();
 })();
 </script>
