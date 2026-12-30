@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" id="meta-theme-color" content="#0b5e9c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="微浪發電">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>變頻式微浪發電系統｜東榮源創科技有限公司 Frequency Conversion Wave Generator</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;}
@@ -174,8 +181,29 @@ button,select,input,textarea{font-family:inherit;}
 .elec-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);}
 .vid-drawer{display:none;margin-top:16px;}
 .vid-drawer.open{display:block;}
-.vid-frame{position:relative;padding-top:56.25%;background:#0a1c2d;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
-.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.yt-box{position:relative;display:block;padding-top:56.25%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#0b3b66 0%,#0f628a 55%,#0e6f50 100%);text-decoration:none!important;cursor:pointer;}
+.yt-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s,opacity .25s;}
+.yt-box:hover img{transform:scale(1.04);}
+.yt-box.no-thumb img{display:none;}
+.yt-fb-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.22;pointer-events:none;}
+.yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:62px;height:44px;border-radius:12px;background:rgba(220,38,38,0.92);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.35);transition:transform .2s,background .2s;}
+.yt-box:hover .yt-play{transform:translate(-50%,-50%) scale(1.08);background:#dc2626;}
+.yt-play::after{content:"";display:block;margin-left:4px;border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff;}
+.yt-bar{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(0deg,rgba(6,18,30,0.88) 0%,rgba(6,18,30,0) 100%);color:#fff;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.yt-badge{background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);padding:2px 8px;border-radius:999px;font-size:11px;white-space:nowrap;}
+.btn-install{background:var(--green-bg);border-color:var(--green-bd);color:var(--green);}
+.btn-install:hover{background:#128a5f;border-color:#128a5f;color:#fff;}
+/* PWA INSTALL MODAL */
+.pwa-m{display:none;position:fixed;inset:0;background:rgba(6,16,26,0.78);backdrop-filter:blur(4px);z-index:2100;align-items:center;justify-content:center;padding:18px;}
+.pwa-m.open{display:flex;}
+.pwa-in{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.45);color:var(--ink);max-height:90vh;overflow-y:auto;}
+.pwa-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.pwa-steps{list-style:none;margin:12px 0 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.pwa-steps li{display:flex;gap:11px;align-items:flex-start;background:var(--card-s);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ink-mid);line-height:1.55;}
+.pwa-num{width:24px;height:24px;border-radius:50%;background:#0b5e9c;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.pwa-pane{display:none;}
+.pwa-pane.active{display:block;}
+.pwa-copy-row{display:flex;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);flex-wrap:wrap;}
 /* SECTION 3: TECH ANALYSIS, EARLY VIDEOS & PHOTO WALL */
 .hz-meter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;}
 .hz-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
@@ -185,7 +213,9 @@ button,select,input,textarea{font-family:inherit;}
 .hz-col.fail{border-color:rgba(220,38,38,0.45);background:rgba(220,38,38,0.08);}
 .bar-t{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px;}
 .bar-f{height:100%;border-radius:999px;transition:width .25s,background .25s;}
-.early-vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px;}
+.early-vids{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px;}
+.early-vids-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+.v-hide{display:none!important;}
 .evid-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm);}
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;}
 .b-tile{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--card-s);aspect-ratio:4/3;cursor:zoom-in;}
@@ -252,7 +282,7 @@ table.tbl tr:last-child td{border-bottom:0;}
 .top-btn{position:fixed;right:16px;bottom:16px;z-index:900;border:0;border-radius:999px;background:#0b5e9c;color:#fff;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.3);display:none;}
 .top-btn.show{display:inline-flex;}
 @media(max-width:920px){
-  .hero-grid,.g2,.flow-cards,.early-vids{grid-template-columns:1fr;}
+  .hero-grid,.g2,.flow-cards,.early-vids,.early-vids-3{grid-template-columns:1fr;}
   .g3{grid-template-columns:1fr 1fr;}
   .bento{grid-template-columns:repeat(2,1fr);}
   .b-tile.big{grid-column:span 2;}
@@ -264,6 +294,8 @@ table.tbl tr:last-child td{border-bottom:0;}
   .menu-btn{display:inline-flex;}
   .g3,.hz-bars{grid-template-columns:1fr;}
   .sec{padding:44px 0;}
+  .btn-pill{padding:5px 9px;font-size:11.5px;}
+  .brand span:last-child{font-size:14px;}
 }
 </style>
 </head>
@@ -286,6 +318,7 @@ table.tbl tr:last-child td{border-bottom:0;}
       <a href="#outlook" data-zh="展望" data-en="Outlook">展望</a>
     </nav>
     <div class="nav-act">
+      <button type="button" class="btn-pill btn-install" id="pwa-btn" data-zh="📲 安裝 App" data-en="📲 Install App">📲 安裝 App</button>
       <button type="button" class="btn-pill" id="theme-btn" aria-label="Toggle Dark Mode">🌙 深色</button>
       <button type="button" class="btn-pill" id="lang-btn" aria-label="Toggle Language">EN</button>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
@@ -369,15 +402,15 @@ table.tbl tr:last-child td{border-bottom:0;}
     </div>
 
     <div class="vid-drawer card" id="vid-drawer" style="margin-bottom:20px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <div class="chips">
-          <button type="button" class="chip on" id="anim-zh" data-zh="中文版動畫" data-en="Chinese Animation">中文版動畫</button>
-          <button type="button" class="chip" id="anim-en" data-zh="英文版動畫" data-en="English Animation">英文版動畫</button>
+      <div class="g2" style="gap:14px;">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--blue);margin-bottom:8px;" data-zh="原理動畫（中文版）" data-en="Principle Animation (Chinese)">原理動畫（中文版）</div>
+          <a class="yt-box" id="anim-zh-card" href="https://youtu.be/J9v4qvymVqs" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 觀看中文原理動畫"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/J9v4qvymVqs/hqdefault.jpg" alt="前往 YouTube 觀看中文原理動畫" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="前往 YouTube 觀看中文原理動畫" data-en="Watch Chinese Animation on YouTube">前往 YouTube 觀看中文原理動畫</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
         </div>
-        <a id="anim-ext" href="https://youtu.be/J9v4qvymVqs" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:5px 12px;font-size:12px;" data-zh="YouTube 開啟 ↗" data-en="Open YouTube ↗">YouTube 開啟 ↗</a>
-      </div>
-      <div class="vid-frame">
-        <iframe id="anim-iframe" src="" title="Principle Animation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--blue);margin-bottom:8px;" data-zh="原理動畫（英文版）" data-en="Principle Animation (English)">原理動畫（英文版）</div>
+          <a class="yt-box" id="anim-en-card" href="https://youtu.be/Z0Ab0O6Tt5Q" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 觀看英文原理動畫"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/Z0Ab0O6Tt5Q/hqdefault.jpg" alt="前往 YouTube 觀看英文原理動畫" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="前往 YouTube 觀看英文原理動畫" data-en="Watch English Animation on YouTube">前往 YouTube 觀看英文原理動畫</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
+        </div>
       </div>
     </div>
 
@@ -448,7 +481,7 @@ table.tbl tr:last-child td{border-bottom:0;}
             <span class="tag tag-b" data-zh="測試設定" data-en="Test Setup">測試設定</span>
             <ul style="margin:8px 0 0 0;padding-left:18px;font-size:13px;color:var(--ink-mid);line-height:1.7;">
               <li data-zh="變頻馬達提供測試動力，連接試驗台與機組" data-en="VFD motor drives the test rig">變頻馬達提供測試動力，連接試驗台與機組</li>
-              <li data-zh="每分鐘擺動 40 次、每次擺動 10 度" data-en="40 oscillations/min at 10° swing">每分鐘擺動 40 次、每次擺動 10 度</li>
+              <li data-zh="每分鐘擺動 44 次、擺動角度 10 度" data-en="44 oscillations/min at 10° swing">每分鐘擺動 44 次、擺動角度 10 度</li>
               <li data-zh="模擬海面 2–3 級微風" data-en="Simulates Beaufort 2–3 light breeze">模擬海面 2–3 級微風</li>
             </ul>
           </div>
@@ -491,10 +524,21 @@ table.tbl tr:last-child td{border-bottom:0;}
         </div>
       </div>
 
-      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <h3 class="h3" style="margin:0;font-size:16px;" data-zh="實物測試對照（點擊放大）" data-en="Hardware Test Comparison (Click to Zoom)">實物測試對照（點擊放大）</h3>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 class="h3" style="margin:0;font-size:16px;" data-zh="實測影片：每分鐘擺動 44 次・角度 10°" data-en="Live Test Video: 44/min • 10° Swing">實測影片：每分鐘擺動 44 次・角度 10°</h3>
+              <span class="tag tag-g" data-zh="重點實證" data-en="Key Proof">重點實證</span>
+            </div>
+            <a id="tech-vid-ext" href="https://youtu.be/sDyNt7qZMds" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
+          </div>
+          <a class="yt-box" id="tech-vid-card" href="https://youtu.be/sDyNt7qZMds" target="_blank" rel="noopener noreferrer" aria-label="每分鐘擺動 44 次・角度 10° 實測片"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/sDyNt7qZMds/hqdefault.jpg" alt="每分鐘擺動 44 次・角度 10° 實測片" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="每分鐘擺動 44 次・角度 10° 實測片" data-en="44/min • 10° Swing Live Test">每分鐘擺動 44 次・角度 10° 實測片</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
+        </div>
+
+        <div style="padding-top:12px;border-top:1px solid var(--line-soft);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:13.5px;color:var(--blue);" data-zh="實物測試對照（點擊放大）" data-en="Hardware Comparison (Zoom)">實物測試對照（點擊放大）</strong>
             <div class="chips" id="bench-tabs">
               <button type="button" class="chip on-g" data-bench="early" data-zh="2018–19 早期" data-en="2018–19 Early">2018–19 早期</button>
               <button type="button" class="chip" data-bench="smt" data-zh="2022 三門仔" data-en="2022 Sam Mun Tsai">2022 三門仔</button>
@@ -502,23 +546,16 @@ table.tbl tr:last-child td{border-bottom:0;}
             </div>
           </div>
           <div class="g2" style="gap:10px;">
-            <div class="b-tile" id="garage-tile-1">
+            <div class="b-tile" id="garage-tile-1" style="aspect-ratio:16/10;">
               <img id="garage-img-1" src="" alt="測試實拍 1" referrerpolicy="no-referrer" loading="lazy">
               <div class="img-fb"><b data-zh="相片未能載入" data-en="Image unavailable">相片未能載入</b></div>
               <div class="b-cap" id="garage-cap-1">2018.12｜早期原型研發實拍</div>
             </div>
-            <div class="b-tile" id="garage-tile-2">
+            <div class="b-tile" id="garage-tile-2" style="aspect-ratio:16/10;">
               <img id="garage-img-2" src="" alt="測試實拍 2" referrerpolicy="no-referrer" loading="lazy">
               <div class="img-fb"><b data-zh="相片未能載入" data-en="Image unavailable">相片未能載入</b></div>
               <div class="b-cap" id="garage-cap-2">2019.05｜早期機組測試紀錄</div>
             </div>
-          </div>
-        </div>
-        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
-          <span style="font-size:12.5px;font-weight:700;color:var(--ink-mid);" data-zh="T1+T2 示範影片：" data-en="T1+T2 Demo Videos:">T1+T2 示範影片：</span>
-          <div class="chips">
-            <a id="vid-t12-zh" href="https://www.youtube.com/watch?v=2WrXsiDDw3Y" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:6px 12px;font-size:12px;" data-zh="▶ T1+T2 中文版 ↗" data-en="▶ T1+T2 (ZH) ↗">▶ T1+T2 中文版 ↗</a>
-            <a id="vid-t12-en" href="https://www.youtube.com/watch?v=YlOiQMSIov4" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:6px 12px;font-size:12px;" data-zh="▶ T1+T2 英文版 ↗" data-en="▶ T1+T2 (EN) ↗">▶ T1+T2 英文版 ↗</a>
           </div>
         </div>
       </div>
@@ -539,9 +576,53 @@ table.tbl tr:last-child td{border-bottom:0;}
         </div>
       </div>
 
-      <!-- Embedded Prototype & Early Development Videos (2x2 Grid: T1+T2 ZH/EN + Early Clips) -->
+      <!-- Video Showcase Filter Bar -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;">
+        <h3 class="h3" style="margin:0;font-size:16px;" data-zh="實測與試驗影片檔案" data-en="Prototype &amp; Test Video Archive">實測與試驗影片檔案</h3>
+        <div class="chips" id="vid-filter">
+          <button type="button" class="chip on-g" data-vcat="all" data-zh="全部影片" data-en="All Videos">全部影片</button>
+          <button type="button" class="chip" data-vcat="init" data-zh="初期模型試驗" data-en="Initial Models">初期模型試驗</button>
+          <button type="button" class="chip" data-vcat="t12" data-zh="T1 + T2 示範" data-en="T1 + T2 Demos">T1 + T2 示範</button>
+          <button type="button" class="chip" data-vcat="early" data-zh="早期發展" data-en="Early R&amp;D">早期發展</button>
+        </div>
+      </div>
+
+      <!-- Group A: 初期模型試驗 (3-Column Row) -->
+      <div class="early-vids-3" id="init-videos">
+        <div class="evid-card" data-vtype="init">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-a" data-zh="初期模型試驗 #1" data-en="Initial Trial #1">初期模型試驗 #1</span>
+            </div>
+            <a id="init-vid-1-ext" href="https://youtu.be/Xncyw4ANGKA" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</a>
+          </div>
+          <a class="yt-box" id="init-vid-1-card" href="https://youtu.be/Xncyw4ANGKA" target="_blank" rel="noopener noreferrer" aria-label="初期模型試驗 #1"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/Xncyw4ANGKA/hqdefault.jpg" alt="初期模型試驗 #1" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="初期模型試驗 #1" data-en="Initial Model Trial #1">初期模型試驗 #1</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
+        </div>
+
+        <div class="evid-card" data-vtype="init">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-a" data-zh="初期模型試驗 #2" data-en="Initial Trial #2">初期模型試驗 #2</span>
+            </div>
+            <a id="init-vid-2-ext" href="https://youtube.com/shorts/OIqXmFeIvAw" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</a>
+          </div>
+          <a class="yt-box" id="init-vid-2-card" href="https://youtube.com/shorts/OIqXmFeIvAw" target="_blank" rel="noopener noreferrer" aria-label="初期模型試驗 #2（Shorts）"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/OIqXmFeIvAw/hqdefault.jpg" alt="初期模型試驗 #2（Shorts）" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="初期模型試驗 #2（Shorts）" data-en="Initial Model Trial #2 (Shorts)">初期模型試驗 #2（Shorts）</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
+        </div>
+
+        <div class="evid-card" data-vtype="init">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-a" data-zh="初期模型試驗 #3" data-en="Initial Trial #3">初期模型試驗 #3</span>
+            </div>
+            <a id="init-vid-3-ext" href="https://youtu.be/LCeoQTpz_qU" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</a>
+          </div>
+          <a class="yt-box" id="init-vid-3-card" href="https://youtu.be/LCeoQTpz_qU" target="_blank" rel="noopener noreferrer" aria-label="初期模型試驗 #3"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/LCeoQTpz_qU/hqdefault.jpg" alt="初期模型試驗 #3" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="初期模型試驗 #3" data-en="Initial Model Trial #3">初期模型試驗 #3</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
+        </div>
+      </div>
+
+      <!-- Group B: T1+T2 & 早期發展 (2x2 Grid) -->
       <div class="early-vids" id="demo-videos">
-        <div class="evid-card">
+        <div class="evid-card" data-vtype="t12">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
               <span class="tag tag-b">T1 + T2</span>
@@ -549,12 +630,10 @@ table.tbl tr:last-child td{border-bottom:0;}
             </div>
             <a id="t12-zh-ext" href="https://www.youtube.com/watch?v=2WrXsiDDw3Y" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
           </div>
-          <div class="vid-frame">
-            <iframe id="t12-zh-if" src="https://www.youtube.com/embed/2WrXsiDDw3Y?rel=0" title="T1+T2 Prototype Demo (Chinese)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-          </div>
+          <a class="yt-box" id="t12-zh-card" href="https://www.youtube.com/watch?v=2WrXsiDDw3Y" target="_blank" rel="noopener noreferrer" aria-label="T1 + T2 原型機示範（中文版）"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/2WrXsiDDw3Y/hqdefault.jpg" alt="T1 + T2 原型機示範（中文版）" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="T1 + T2 原型機示範（中文版）" data-en="T1 + T2 Prototype Demo (ZH)">T1 + T2 原型機示範（中文版）</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
         </div>
 
-        <div class="evid-card">
+        <div class="evid-card" data-vtype="t12">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
               <span class="tag tag-b">T1 + T2</span>
@@ -562,12 +641,10 @@ table.tbl tr:last-child td{border-bottom:0;}
             </div>
             <a id="t12-en-ext" href="https://www.youtube.com/watch?v=YlOiQMSIov4" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
           </div>
-          <div class="vid-frame">
-            <iframe id="t12-en-if" src="https://www.youtube.com/embed/YlOiQMSIov4?rel=0" title="T1+T2 Prototype Demo (English)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-          </div>
+          <a class="yt-box" id="t12-en-card" href="https://www.youtube.com/watch?v=YlOiQMSIov4" target="_blank" rel="noopener noreferrer" aria-label="T1 + T2 原型機示範（英文版）"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/YlOiQMSIov4/hqdefault.jpg" alt="T1 + T2 原型機示範（英文版）" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="T1 + T2 原型機示範（英文版）" data-en="T1 + T2 Prototype Demo (EN)">T1 + T2 原型機示範（英文版）</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
         </div>
 
-        <div class="evid-card">
+        <div class="evid-card" data-vtype="early">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
               <span class="tag tag-g" data-zh="早期發展 #1" data-en="Early R&amp;D #1">早期發展 #1</span>
@@ -575,12 +652,10 @@ table.tbl tr:last-child td{border-bottom:0;}
             </div>
             <a id="early-vid-1-ext" href="https://youtube.com/shorts/87o6eX7Leog" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
           </div>
-          <div class="vid-frame">
-            <iframe id="early-vid-1-if" src="https://www.youtube.com/embed/87o6eX7Leog?rel=0" title="Early R&D Clip 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-          </div>
+          <a class="yt-box" id="early-vid-1-card" href="https://youtube.com/shorts/87o6eX7Leog" target="_blank" rel="noopener noreferrer" aria-label="早期發展紀錄 #1（Shorts）"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/87o6eX7Leog/hqdefault.jpg" alt="早期發展紀錄 #1（Shorts）" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="早期發展紀錄 #1（Shorts）" data-en="Early R&D Clip #1 (Shorts)">早期發展紀錄 #1（Shorts）</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
         </div>
 
-        <div class="evid-card">
+        <div class="evid-card" data-vtype="early">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
               <span class="tag tag-g" data-zh="早期發展 #2" data-en="Early R&amp;D #2">早期發展 #2</span>
@@ -588,9 +663,7 @@ table.tbl tr:last-child td{border-bottom:0;}
             </div>
             <a id="early-vid-2-ext" href="https://youtu.be/nRgVSFTjXfc" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
           </div>
-          <div class="vid-frame">
-            <iframe id="early-vid-2-if" src="https://www.youtube.com/embed/nRgVSFTjXfc?rel=0" title="Early R&D Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
-          </div>
+          <a class="yt-box" id="early-vid-2-card" href="https://youtu.be/nRgVSFTjXfc" target="_blank" rel="noopener noreferrer" aria-label="早期發展紀錄 #2"><span class="yt-fb-bg" aria-hidden="true"><svg width="110" height="60" viewBox="0 0 110 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><path d="M8 26c14-14 28-14 42 0s28 14 42 0 10-8 14-4"/><path d="M8 42c14-14 28-14 42 0s28 14 42 0 10-8 14-4" opacity=".65"/></svg></span><img src="https://i.ytimg.com/vi/nRgVSFTjXfc/hqdefault.jpg" alt="早期發展紀錄 #2" referrerpolicy="no-referrer" loading="lazy"><span class="yt-play" aria-hidden="true"></span><span class="yt-bar"><span data-zh="早期發展紀錄 #2" data-en="Early R&D Video #2">早期發展紀錄 #2</span><span class="yt-badge" data-zh="YouTube 觀看 ↗" data-en="Watch ↗">YouTube 觀看 ↗</span></span></a>
         </div>
       </div>
 
@@ -846,6 +919,48 @@ table.tbl tr:last-child td{border-bottom:0;}
     </div>
   </div>
 </div>
+<div class="pwa-m" id="pwa-modal" role="dialog" aria-modal="true" aria-label="Install Web App">
+  <div class="pwa-in">
+    <div class="pwa-head">
+      <div>
+        <span class="tag tag-g" data-zh="手機 Web App 安裝教學" data-en="Install as Mobile Web App">手機 Web App 安裝教學</span>
+        <h3 class="h3" style="margin:6px 0 2px 0;font-size:19px;" data-zh="把網站加到手機主畫面" data-en="Add This Site to Your Home Screen">把網站加到手機主畫面</h3>
+        <div style="font-size:12.5px;color:var(--ink-muted);" data-zh="無需透過 App Store／Google Play，一按即全螢幕開啟。" data-en="No app store needed—launch full-screen right from your home screen.">無需透過 App Store／Google Play，一按即全螢幕開啟。</div>
+      </div>
+      <button type="button" class="btn btn-o" id="pwa-close" style="padding:5px 11px;font-size:12px;" data-zh="關閉 ✕" data-en="Close ✕">關閉 ✕</button>
+    </div>
+
+    <div id="pwa-native-wrap" style="display:none;margin-bottom:14px;">
+      <button type="button" class="btn btn-g" id="pwa-native-btn" style="width:100%;padding:12px;" data-zh="⚡ 一鍵直接安裝到手機主畫面" data-en="⚡ One-Tap Install to Home Screen">⚡ 一鍵直接安裝到手機主畫面</button>
+    </div>
+
+    <div class="chips" style="margin-bottom:12px;">
+      <button type="button" class="chip on-g" id="pwa-tab-ios" data-zh="🍎 iPhone / iPad (Safari)" data-en="🍎 iPhone / iPad (Safari)">🍎 iPhone / iPad (Safari)</button>
+      <button type="button" class="chip" id="pwa-tab-and" data-zh="🤖 Android (Chrome)" data-en="🤖 Android (Chrome)">🤖 Android (Chrome)</button>
+    </div>
+
+    <div class="pwa-pane active" id="pwa-pane-ios">
+      <ol class="pwa-steps">
+        <li><span class="pwa-num">1</span><span data-zh="用 iPhone 內建的 Safari 瀏覽器開啟本網站（如經 WhatsApp、WeChat 或 Facebook 打開，請先點角落選單揀「在 Safari 開啟」）。" data-en="Open this page in Safari (if opened inside WhatsApp/WeChat/Facebook, tap the corner menu and choose Open in Safari first).">用 iPhone 內建的 Safari 瀏覽器開啟本網站（如經 WhatsApp、WeChat 或 Facebook 打開，請先點角落選單揀「在 Safari 開啟」）。</span></li>
+        <li><span class="pwa-num">2</span><span data-zh="點擊 Safari 底部中央的「分享」按鈕（方格加向上箭咀 ⬆️）。" data-en="Tap the Share icon (square with upward arrow ⬆️) at the bottom of Safari.">點擊 Safari 底部中央的「分享」按鈕（方格加向上箭咀 ⬆️）。</span></li>
+        <li><span class="pwa-num">3</span><span data-zh="向上滑動選單，點擊「加入主畫面（Add to Home Screen）」，再按右上角「新增」即完成！" data-en="Scroll down, tap Add to Home Screen, then tap Add in the top-right corner.">向上滑動選單，點擊「加入主畫面（Add to Home Screen）」，再按右上角「新增」即完成！</span></li>
+      </ol>
+    </div>
+
+    <div class="pwa-pane" id="pwa-pane-and">
+      <ol class="pwa-steps">
+        <li><span class="pwa-num">1</span><span data-zh="用 Chrome 瀏覽器開啟本網站（如經 WhatsApp 或 WeChat 打開，請先點右上角「⋮」揀「以 Chrome 開啟」）。" data-en="Open this page in Chrome (if opened in WhatsApp/WeChat, tap ⋮ and choose Open in Chrome first).">用 Chrome 瀏覽器開啟本網站（如經 WhatsApp 或 WeChat 打開，請先點右上角「⋮」揀「以 Chrome 開啟」）。</span></li>
+        <li><span class="pwa-num">2</span><span data-zh="點擊瀏覽器右上角的「⋮」選單按鈕。" data-en="Tap the ⋮ menu button in the top-right corner of Chrome.">點擊瀏覽器右上角的「⋮」選單按鈕。</span></li>
+        <li><span class="pwa-num">3</span><span data-zh="點選「安裝應用程式」或「加到主畫面（Add to Home screen）」，按「安裝／新增」即完成！" data-en="Select Install app or Add to Home screen, then confirm Install / Add.">點選「安裝應用程式」或「加到主畫面（Add to Home screen）」，按「安裝／新增」即完成！</span></li>
+      </ol>
+    </div>
+
+    <div class="pwa-copy-row">
+      <button type="button" class="btn btn-o" id="pwa-copy-btn" style="padding:7px 14px;font-size:12.5px;" data-zh="📋 複製本頁網址（方便貼到 Safari／Chrome）" data-en="📋 Copy Page Link (for Safari / Chrome)">📋 複製本頁網址（方便貼到 Safari／Chrome）</button>
+      <span id="pwa-copy-msg" style="font-size:12px;font-weight:700;color:var(--green);"></span>
+    </div>
+  </div>
+</div>
 
 <script>
 // =====================================================================
@@ -853,17 +968,15 @@ table.tbl tr:last-child td{border-bottom:0;}
 // =====================================================================
 var MEDIA_CONFIG = {
   animZhUrl: "https://youtu.be/J9v4qvymVqs",
-  animZhEmbed: "https://www.youtube.com/embed/J9v4qvymVqs?rel=0",
   animEnUrl: "https://youtu.be/Z0Ab0O6Tt5Q",
-  animEnEmbed: "https://www.youtube.com/embed/Z0Ab0O6Tt5Q?rel=0",
   t12ZhUrl: "https://www.youtube.com/watch?v=2WrXsiDDw3Y",
-  t12ZhEmbed: "https://www.youtube.com/embed/2WrXsiDDw3Y?rel=0",
   t12EnUrl: "https://www.youtube.com/watch?v=YlOiQMSIov4",
-  t12EnEmbed: "https://www.youtube.com/embed/YlOiQMSIov4?rel=0",
+  techVidUrl: "https://youtu.be/sDyNt7qZMds",
+  initVid1Url: "https://youtu.be/Xncyw4ANGKA",
+  initVid2Url: "https://youtube.com/shorts/OIqXmFeIvAw",
+  initVid3Url: "https://youtu.be/LCeoQTpz_qU",
   earlyVid1Url: "https://youtube.com/shorts/87o6eX7Leog",
-  earlyVid1Embed: "https://www.youtube.com/embed/87o6eX7Leog?rel=0",
   earlyVid2Url: "https://youtu.be/nRgVSFTjXfc",
-  earlyVid2Embed: "https://www.youtube.com/embed/nRgVSFTjXfc?rel=0",
   buoyHeroPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg",
   garageStaticPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg",
   garageActivePhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg",
@@ -936,16 +1049,31 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   function initMedia(){
     setImg('hero-buoy-img', MEDIA_CONFIG.buoyHeroPhoto, 'hero-buoy-fb');
     setImg('team-founder-img', MEDIA_CONFIG.founderPhoto);
-    if(q('vid-t12-zh')) q('vid-t12-zh').href = MEDIA_CONFIG.t12ZhUrl;
-    if(q('vid-t12-en')) q('vid-t12-en').href = MEDIA_CONFIG.t12EnUrl;
-    if(q('t12-zh-ext')) q('t12-zh-ext').href = MEDIA_CONFIG.t12ZhUrl;
-    if(q('t12-zh-if')) q('t12-zh-if').src = MEDIA_CONFIG.t12ZhEmbed;
-    if(q('t12-en-ext')) q('t12-en-ext').href = MEDIA_CONFIG.t12EnUrl;
-    if(q('t12-en-if')) q('t12-en-if').src = MEDIA_CONFIG.t12EnEmbed;
-    if(q('early-vid-1-ext')) q('early-vid-1-ext').href = MEDIA_CONFIG.earlyVid1Url;
-    if(q('early-vid-1-if')) q('early-vid-1-if').src = MEDIA_CONFIG.earlyVid1Embed;
-    if(q('early-vid-2-ext')) q('early-vid-2-ext').href = MEDIA_CONFIG.earlyVid2Url;
-    if(q('early-vid-2-if')) q('early-vid-2-if').src = MEDIA_CONFIG.earlyVid2Embed;
+    var vidPairs = [
+      ['anim-zh-card', MEDIA_CONFIG.animZhUrl], ['anim-en-card', MEDIA_CONFIG.animEnUrl],
+      ['tech-vid-ext', MEDIA_CONFIG.techVidUrl], ['tech-vid-card', MEDIA_CONFIG.techVidUrl],
+      ['init-vid-1-ext', MEDIA_CONFIG.initVid1Url], ['init-vid-1-card', MEDIA_CONFIG.initVid1Url],
+      ['init-vid-2-ext', MEDIA_CONFIG.initVid2Url], ['init-vid-2-card', MEDIA_CONFIG.initVid2Url],
+      ['init-vid-3-ext', MEDIA_CONFIG.initVid3Url], ['init-vid-3-card', MEDIA_CONFIG.initVid3Url],
+      ['t12-zh-ext', MEDIA_CONFIG.t12ZhUrl], ['t12-zh-card', MEDIA_CONFIG.t12ZhUrl],
+      ['t12-en-ext', MEDIA_CONFIG.t12EnUrl], ['t12-en-card', MEDIA_CONFIG.t12EnUrl],
+      ['early-vid-1-ext', MEDIA_CONFIG.earlyVid1Url], ['early-vid-1-card', MEDIA_CONFIG.earlyVid1Url],
+      ['early-vid-2-ext', MEDIA_CONFIG.earlyVid2Url], ['early-vid-2-card', MEDIA_CONFIG.earlyVid2Url]
+    ];
+    for(var vi=0;vi<vidPairs.length;vi++){
+      var vel = q(vidPairs[vi][0]);
+      if(vel) vel.href = vidPairs[vi][1];
+    }
+    var ytBoxes = document.querySelectorAll('.yt-box');
+    for(var yi=0;yi<ytBoxes.length;yi++){
+      (function(box){
+        var im = box.querySelector('img');
+        if(!im) return;
+        im.onerror = function(){ box.classList.add('no-thumb'); };
+        im.onload = function(){ if(im.naturalWidth <= 120) box.classList.add('no-thumb'); };
+        if(im.complete && im.naturalWidth <= 120) box.classList.add('no-thumb');
+      })(ytBoxes[yi]);
+    }
   }
   q('menu-btn').addEventListener('click', function(){ q('nav-links').classList.toggle('open'); });
   var navAs = q('nav-links').querySelectorAll('a');
@@ -1063,24 +1191,8 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   }
   window.addEventListener('resize', resizeSim);
   // ---------------- SECTION 2: FLOWCHART + ANIMATION + ELECTRICAL CHAIN ----------------
-  var animLoaded = false;
   q('toggle-anim-btn').addEventListener('click', function(){
-    var dr = q('vid-drawer');
-    var isOpen = dr.classList.toggle('open');
-    if(isOpen && !animLoaded){
-      q('anim-iframe').src = lang==='en' ? MEDIA_CONFIG.animEnEmbed : MEDIA_CONFIG.animZhEmbed;
-      q('anim-ext').href = lang==='en' ? MEDIA_CONFIG.animEnUrl : MEDIA_CONFIG.animZhUrl;
-      if(lang==='en'){ q('anim-en').classList.add('on'); q('anim-zh').classList.remove('on'); }
-      animLoaded = true;
-    }
-  });
-  q('anim-zh').addEventListener('click', function(){
-    this.classList.add('on'); q('anim-en').classList.remove('on');
-    q('anim-iframe').src = MEDIA_CONFIG.animZhEmbed; q('anim-ext').href = MEDIA_CONFIG.animZhUrl;
-  });
-  q('anim-en').addEventListener('click', function(){
-    this.classList.add('on'); q('anim-zh').classList.remove('on');
-    q('anim-iframe').src = MEDIA_CONFIG.animEnEmbed; q('anim-ext').href = MEDIA_CONFIG.animEnUrl;
+    q('vid-drawer').classList.toggle('open');
   });
   function renderFlowSvgs(){
     var p = pal();
@@ -1245,6 +1357,25 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       for(var j=0;j<gpBtns.length;j++) gpBtns[j].classList.remove('on');
       this.classList.add('on');
       renderGallery();
+    });
+  }
+  var vfBtns = document.querySelectorAll('[data-vcat]');
+  function filterVids(cat){
+    var initRow = q('init-videos'), demoRow = q('demo-videos');
+    if(initRow) initRow.classList.toggle('v-hide', cat !== 'all' && cat !== 'init');
+    if(demoRow) demoRow.classList.toggle('v-hide', cat === 'init');
+    var vcards = document.querySelectorAll('[data-vtype]');
+    for(var i=0;i<vcards.length;i++){
+      var vt = vcards[i].getAttribute('data-vtype');
+      vcards[i].classList.toggle('v-hide', cat !== 'all' && vt !== cat);
+    }
+  }
+  for(var vfi=0;vfi<vfBtns.length;vfi++){
+    vfBtns[vfi].addEventListener('click', function(){
+      var cat = this.getAttribute('data-vcat');
+      for(var j=0;j<vfBtns.length;j++) vfBtns[j].className='chip';
+      this.className='chip on-g';
+      filterVids(cat);
     });
   }
   // ---------------- SECTION 4: ECONOMIC BENEFIT CHARTS ----------------
@@ -1471,6 +1602,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   // ---------------- THEME + BILINGUAL SYNC ----------------
   function applyAll(){
     document.documentElement.setAttribute('data-theme', theme);
+    if(q('meta-theme-color')) q('meta-theme-color').setAttribute('content', isDark()?'#07131f':'#0b5e9c');
     document.documentElement.lang = lang==='zh' ? 'zh-Hant' : 'en';
     document.title = lang==='zh'
       ? '變頻式微浪發電系統｜東榮源創科技有限公司'
@@ -1506,6 +1638,67 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       ? ('多謝 '+(nm||'閣下')+'！此為靜態示範表單，未傳送資料；正式上線可串接 Google 表單或 Formspree。')
       : ('Thank you, '+(nm||'guest')+'! Static demo only—connect Google Forms or Formspree to receive submissions.');
     this.reset();
+  });
+  // ---------------- PWA INSTALL GUIDE & MANIFEST ----------------
+  var deferredPrompt = null;
+  var APP_ICON_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAMEElEQVR42u3dyXYbxxUG4L/7eBWLALd+ljxFQMbOcRLbiWVrCmdK4iRKHABwFkWRspMotmMninlCwE/hZ8kWxMJbZNEYegS6ph7/XvhYsNAudH/nVtWtyXr/k7dAD/6rBwBW4JPhZSHsWwB63m+5/poVcavIu43KYAmVwYq4lVwZon5O4G6WYhmsiIKJlGHic7Amv1axMtjUQz3yZbBgUw/1SOtxIhD1UI+kHh8g6qEe0dc6AkQ91COsB+jZ1EM90npcvTDqoR5xPYMqjHqoR0oPAJt6qEdaT1gvjHqoJ7YedyKReqhHWI+3F0Y91COoByFjYdRDPbH1wD+UQT3UI6LHC4h6qEdQjwsQ9VCPuB53IpF6qEcipdyzqYd6pPUgYkYi9VBP3NdqUw/1SOsJdOOph3pEXitCprRSD/XE1gP/YCr1UI+IHnimtFIP9QjqcQ2mUg/1iOsZdOOph3qk9CAwI5F6qEdAD8IXFlIP9cTT40skUg/1iOmxEJzSSj3UE1tPYEor9VCPiB54BlOph3oE9cA7oYx6qEdMDwIrU6mHegT0+PJA1EM9YnqAqIWF1EM9MfTACl1YSD3UE08Pwqe0Ug/1xNODkBmJ1EM9sfUg3spU6qGeyJ9jUw/1SOvBpJWp1EM9E36OTT3UI61nmEikHuqR0YOJZ2VQD/WMf6TvUU/ww+7FOiKuykKdetxlsN7//JJ6JroJkbRYpx4foJLqEXITJmm/tHoQelYG9Qhd3fOt0uoBek4EKqOe7sUatF6Vpb2y6XGqsNfU47t++fmDqP/0q1//L4ahsugZAKKeSW7iS6os7ZZHzzCRWHY9v/z8gZCeMV/pvtwuj55+I5p6pNs9od+9PdsuiR5YsKlHse0cbaj4egTPyijaSIUGPXHvU1A9EDgro3D5Hl16ou52e/a88HoQ96wM6pE2VGg9iHVWBmsu1bqssHow+ayMwulJ/CqyHkw4K6OIY+zmwk/o/W9PXxRYz9izMhh7TESjYulB5FkZ1EM98cpgF1tPwvVXdC1WTD0IW5nK2GPgKqieYB6ocLPis1mXFUWPLw9U+DUV1KO/DDb1UI/yWRnUQz2yZbCph3pUymBTT0p9sSLoCeaBirsSmXoM6AF0nZWRVT39lciDa/yaCl2X7/9SXd0uqh7oOSuDsaeUscfVCyvFHhpZakoXRQ9Uz8rIg57KYqK1mL/+erxdYD1QOisjv/v3MPZo0gP5szLyrMdcEIq4c2H1QPKsjLzpGe3AYtJQ8J7Vx9vF1gOZszLyGXtMGyqnHvGzMgq1b6E2QyWsuYZlsMujx7t/jzZDoXeoPn5WBj0QOCujELFHu6GS60HcszIKVHNVlnZDHYgyivpKqfRYgHXn3lmZ2j39vcNcO7CEXNI7lJVND0aAyrfb93hDElcJ9QA96869szLvFT/aQ0OJznZJ+lw+PRh3VkY5ThqoLu9Qj7QeANad+6cZ1CO3fXNlcV9lv+bAOvaJbkqU7wnVAysEUHbPqYjLSHm/5jGSij07TFRPMAKlo6d7sV6Zb6rTCfbYuy+3q8u7QnomPAfq8f7ZDSg1PTB8DQxRj2Y9bkC5PKdCkNEO9ejVA/QcQLk/p0JM0soO9WjR40Sgk8T0dF+n6cZr6EV59HT2T6a3Vk3oAWDdeXBSNj1hhgqop1P3vNnprRXteoCohYVF1+PtqxdfT9RrVdQDyxOBSqTHm9p5XhI9089W9OoBRofu6teTcTejUHSy45JU3NgDaNcD9JwIVF49gWi0nVM9nfpxnB84/WxZox4nAmVOT2Wx3j3fDE6DjzNDo7q8ozLAfnuy6xrkKpqesCaRkh6nF3asUY+WwKN4onYooOrKC/Gx0mLqGQUhZT0uQMnqqSw0uq82vJ/Udc3QGJbt9vS5nJ6BoWcZ1yMXePqAdOhB6MrUBGJP99VGZaFhVM8w0xOWM4xXnR3vFUOPr93T2TvTpQfBlanS7Z7K3IHgC+o5m/cY0uN86OiRCD8jQ/mPPZ29M7eh6e0lXXqAnnXn4bGufA8ssUGu/u5PxvT4vnh7qjT5sPpkK781lwOos3emVw8sOIDMjrGHt3hEEqPqekY9tZMdX2P59nhXxFBqeuS7WkND+mqu4SO1tc/vqcw3J7d4UtIDb95ZSA+A26P97OtxpZtHdAzpgffYbw16+kQChpw4lLoe5xMnW+jN98Q3VM947OnsnXpaPFr7XMFHak09PNKrZ/jXuhcR1VaqetxfEQo/ITXa041s1lyjFo9hPV5ABlbkDJs+GdQz6GfpMGRGj0qjR2+2MPqRDgEZW8/VfbWRWT39zPXxnpKhtQ3tejS0lxPRA/SsqYdHuVsNqFFPSNpQ4oWtrevS06kfQe1KUg8Aa+rRIfUMa41+P0tRkpSeTkMfnaT0hAIqrx5PX136La6vdZoH0+tr8cugmU6CemD5AZVdj6IhRw+SvVLUA7GzMsqhB+hVn2xWn24iD1e6etxVGPW4/o67n39YzwedNPQAPQcQ9YTrcT68PWxkjM6K3nnN0nqcCHRAPWP0DOJQIzN0kB09LkDUg8mjpJ2DRtp0sqVnACh7etobH9Ua1+2Nj+I/4trBu/bax7WDd6bXVHQOmonS2VrRvhpQlx4A1tRfDjKip73xoSiaSEyH79pPP64d/lu7nlHyxjyj/mLkDOtxA0pTT3vjQ3Ovoc/IzMxUJ2eoPfdjaB27dj2weg6g1PQYpeNhdPQv7XpG0UgfoOmtVRN7aBjS40SgZip62psJ0YlgZGpmaqdxqEAHhvTczD2YvfxKu54AoET0/JQGHS+jHwzpGX4oNLw1oGNEz83cA+dfZi/faNfjBWRez0+bv81OOq52/IMhPaotdwN6wgxp0IPR7hyG9WSKTr/T9/iPA0al0KM99rgikEk90nRqzR/b678T6m21n/5eNhp9XyQ9Y+jMXr7RqAfAe+b0aIk6tYP/xHlz0nQG0egTADMn3+ddz9ioozn29PtDU3NN7XoU6dSaP04ow9g3136ihGnm5J951HMzdz/mD5y9utKlB5ZvfyBNen5T/6+coQEdqIxzOX319pM/yOlprX7aN5QTPfHphCNQ0APAmpprZCH2uOhA4yipHCMAM6ffZV+PNJ1BEFLVEwSUgh4vHZgYY3c6XGqMsqhn9vXXooZc9ZcGPT5ASfe5AnRgdIaGAqNv8x57Zq+ubh490q7HDSjRbGGteZ3W/B6nwyXD6OzbLOhRrrZ06nF6YY0kx7lqzWvhrIGB+T3tVRVG6ei5mVeno1mPE4HqyczQqDWus3ZGTmv1U1lG3ySpRxMdA3oAa2q+rl1Pv80xMFRrXLvulrkzcuQZvfzGtB59dIzoQQCQkZmpWdbj/JzWymczp9+1Vj6TYvQPE3pu5u9J0rm80ptrHqMHlgdQ8WfFj/k5cnq8jPToUaDzRvtIxXg97ghUaj2j6kyR0flblTfXkqWTlh6g5wCiHs+3Wit/UmTUWrw7c/73OI+0NX9v5uKvKnRS1IPxZ2WUUw+sfsqntazEqLX4Bcxfgzli6ehxqrB96hlThtbyn5HJyzW9MDU9LkDUM7YMmWJkYmaqnJ4BIOqJV4bW0udZopO+HgDW1MI+9QiVIRVGhtZUKOoBekNA1CNWhtbS3aToGFnPpUUPrH4Eoh7JMrQW7xqmgyzrwfCsDOqRK8PM+Vsn3zPK+iiief2V889c6HHaQHvUo3GGRmvhi5lXf2stfCmC5uubufsOHfFHmqaeACDqQcqrAfOlB55dWqmHesTLYFMP9UjrAXo29VCPtB4ANvVQj6VQBpt6qEelDDb1UI+2szKoh3pEy2BTD/WolMGmHupRKYNNPdSjUgabeqhHpQw29VCPShls6qEe+TK48kDUQz3Ceka9MOqhHgk9CJmRSD3UE1sP/GNh1EM9Inq8gKiHegT1uABRD/WI6xkAoh7qkdLjTiRSD/UI64noxlMP9cTT4yQSqYd6JPUgdEor9VBPTD1BQNRDPQJ64B9MpR7qEdHjBkQ91COsx9ULox7qEdeD/mAq9VCPlB4EZiRSD/UI6AnrhVEP9cTW41uZSj3UI6bH2wujHuoR1BMYC6Me6hHRA8+UVuqhHkE9CEwoox7qEdAD74Qy6qEeMT0A/g9yc6oV6dj+zwAAAABJRU5ErkJggg==";
+  try{
+    if(window.Blob && window.URL && window.URL.createObjectURL){
+      var mf = {
+        name: "變頻式微浪發電系統｜東榮源創科技",
+        short_name: "微浪發電",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#0b5e9c",
+        theme_color: "#0b5e9c",
+        icons: [{src: APP_ICON_URI, sizes: "192x192", type: "image/png", purpose: "any maskable"}]
+      };
+      var ml = document.createElement('link');
+      ml.rel = 'manifest';
+      ml.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], {type:'application/manifest+json'}));
+      document.head.appendChild(ml);
+    }
+  }catch(e){}
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if(q('pwa-native-wrap')) q('pwa-native-wrap').style.display = 'block';
+  });
+  function setPwaTab(os){
+    var isIos = os === 'ios';
+    q('pwa-tab-ios').className = isIos ? 'chip on-g' : 'chip';
+    q('pwa-tab-and').className = isIos ? 'chip' : 'chip on-g';
+    q('pwa-pane-ios').classList.toggle('active', isIos);
+    q('pwa-pane-and').classList.toggle('active', !isIos);
+  }
+  q('pwa-btn').addEventListener('click', function(){
+    var ua = navigator.userAgent || '';
+    setPwaTab(/Android/i.test(ua) ? 'and' : 'ios');
+    q('pwa-copy-msg').textContent = '';
+    q('pwa-modal').classList.add('open');
+  });
+  q('pwa-tab-ios').addEventListener('click', function(){ setPwaTab('ios'); });
+  q('pwa-tab-and').addEventListener('click', function(){ setPwaTab('and'); });
+  q('pwa-close').addEventListener('click', function(){ q('pwa-modal').classList.remove('open'); });
+  q('pwa-modal').addEventListener('click', function(e){ if(e.target === this) this.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') q('pwa-modal').classList.remove('open'); });
+  q('pwa-native-btn').addEventListener('click', function(){
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){
+      deferredPrompt = null;
+      q('pwa-native-wrap').style.display = 'none';
+      q('pwa-modal').classList.remove('open');
+    });
+  });
+  q('pwa-copy-btn').addEventListener('click', function(){
+    var urlStr = window.location.href;
+    var okMsg = lang==='zh' ? '✓ 已複製網址！' : '✓ Link copied!';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(urlStr).then(function(){ q('pwa-copy-msg').textContent = okMsg; }).catch(function(){ q('pwa-copy-msg').textContent = urlStr; });
+    } else {
+      q('pwa-copy-msg').textContent = urlStr;
+    }
   });
   initMedia();
   applyAll();
