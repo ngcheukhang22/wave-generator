@@ -493,20 +493,24 @@ table.tbl tr:last-child td{border-bottom:0;}
 
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 class="h3" style="margin:0;font-size:16px;" data-zh="車房模擬裝置測試對照" data-en="Workshop Test Rig Comparison">車房模擬裝置測試對照</h3>
-            <span class="tag tag-b" data-zh="傳統 / 微浪裝置測試" data-en="Bench Test">傳統 / 微浪裝置測試</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 class="h3" style="margin:0;font-size:16px;" data-zh="實物測試對照（點擊放大）" data-en="Hardware Test Comparison (Click to Zoom)">實物測試對照（點擊放大）</h3>
+            <div class="chips" id="bench-tabs">
+              <button type="button" class="chip on-g" data-bench="early" data-zh="2018–19 早期" data-en="2018–19 Early">2018–19 早期</button>
+              <button type="button" class="chip" data-bench="smt" data-zh="2022 三門仔" data-en="2022 Sam Mun Tsai">2022 三門仔</button>
+              <button type="button" class="chip" data-bench="latest" data-zh="合規與最新" data-en="Compliance &amp; Latest">合規與最新</button>
+            </div>
           </div>
           <div class="g2" style="gap:10px;">
             <div class="b-tile" id="garage-tile-1">
-              <img id="garage-img-1" src="" alt="靜止狀態測試裝置" referrerpolicy="no-referrer" loading="lazy">
-              <div class="img-fb"><b data-zh="待補車房靜止圖" data-en="Static Rig Slot">待補車房靜止圖</b></div>
-              <div class="b-cap" data-zh="靜止狀態（合規驗證實拍）" data-en="Static State">靜止狀態（合規驗證實拍）</div>
+              <img id="garage-img-1" src="" alt="測試實拍 1" referrerpolicy="no-referrer" loading="lazy">
+              <div class="img-fb"><b data-zh="相片未能載入" data-en="Image unavailable">相片未能載入</b></div>
+              <div class="b-cap" id="garage-cap-1">2018.12｜早期原型研發實拍</div>
             </div>
             <div class="b-tile" id="garage-tile-2">
-              <img id="garage-img-2" src="" alt="運作中測試裝置" referrerpolicy="no-referrer" loading="lazy">
-              <div class="img-fb"><b data-zh="待補車房運作圖" data-en="Active Rig Slot">待補車房運作圖</b></div>
-              <div class="b-cap" data-zh="運作中（最新實拍 img_0085）" data-en="In Operation (img_0085)">運作中（最新實拍 img_0085）</div>
+              <img id="garage-img-2" src="" alt="測試實拍 2" referrerpolicy="no-referrer" loading="lazy">
+              <div class="img-fb"><b data-zh="相片未能載入" data-en="Image unavailable">相片未能載入</b></div>
+              <div class="b-cap" id="garage-cap-2">2019.05｜早期機組測試紀錄</div>
             </div>
           </div>
         </div>
@@ -528,8 +532,10 @@ table.tbl tr:last-child td{border-bottom:0;}
           <h2 class="h2" style="margin-bottom:4px;" data-zh="研究團隊十年深耕細作，外行看熱鬧，內行看門道" data-en="Ten Years of Hands-On Prototyping—Built for Those Who Know">研究團隊十年深耕細作，外行看熱鬧，內行看門道</h2>
         </div>
         <div class="chips" id="gal-pages">
-          <button type="button" class="chip on" data-gpage="1" data-zh="第 1 頁：核心機組與海面實測" data-en="Page 1: Core &amp; Sea Tests">第 1 頁：核心機組與海面實測</button>
-          <button type="button" class="chip" data-gpage="2" data-zh="第 2 頁：更多十年原型檔案（擴充頁）" data-en="Page 2: 10-Yr Archive Slots">第 2 頁：更多十年原型檔案（擴充頁）</button>
+          <button type="button" class="chip on" data-gcat="all" data-zh="全部實拍（11 張）" data-en="All Photos (11)">全部實拍（11 張）</button>
+          <button type="button" class="chip" data-gcat="early" data-zh="2018–20 早期（3 張）" data-en="2018–20 Early (3)">2018–20 早期（3 張）</button>
+          <button type="button" class="chip" data-gcat="smt" data-zh="2022–23 三門仔（5 張）" data-en="2022–23 Sam Mun Tsai (5)">2022–23 三門仔（5 張）</button>
+          <button type="button" class="chip" data-gcat="latest" data-zh="密封浮波與最新（3 張）" data-en="Sealed Buoy &amp; Latest (3)">密封浮波與最新（3 張）</button>
         </div>
       </div>
 
@@ -565,7 +571,7 @@ table.tbl tr:last-child td{border-bottom:0;}
       <div class="note warn" style="margin-top:14px;" data-zh="註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。" data-en="Note: The Tai Po boat-mounted open rig is strictly for HK marine regulation compliance testing—NOT final form. Commercial builds use the fully sealed cylindrical buoy.">註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。</div>
 
       <div class="bento" id="bento-grid"></div>
-      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。" data-en="Click any photo to zoom (arrow keys supported). Add URLs in GALLERY_PHOTOS at the top of the script to expand across pages.">點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。</div>
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換全部 11 張實拍）。日後於頂部 GALLERY_PHOTOS 貼入新網址即可無限擴充。" data-en="Click any photo to browse all 11 real shots full-screen (arrow keys supported). Add more URLs in GALLERY_PHOTOS anytime.">點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。</div>
     </div>
   </div>
 </section>
@@ -835,21 +841,22 @@ var MEDIA_CONFIG = {
   garageActivePhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg",
   founderPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg"
 };
-// 十年磨一劍多圖照片牆（新增圖片網址貼落呢度即自動顯示，支援 page:1 / page:2 / page:3）
-var GALLERY_PHOTOS = [
-  {page:1, big:true, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg", zh:"機組圖片（大）｜100% 全密封圓筒浮波實物", en:"Hero Hardware | 100% Sealed Cylindrical Buoy"},
-  {page:1, big:true, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg", zh:"海面實測圖片｜最新大埔魚排實海紀錄（船載合規驗證）", en:"Sea Trial | Latest Tai Po Fish Farm Test (Compliance Rig)"},
-  {page:1, big:false, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg", zh:"船載合規測試模型實物（非最終商業版）", en:"Boat-Mounted Compliance Rig (Validation Only)"},
-  {page:1, big:false, url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg", zh:"創辦人袁潤輝工場實拍", en:"Founder Yuen Yun Fai in Workshop"},
-  {page:2, big:false, url:"", zh:"早期模型 #01｜水力雙渦輪專利原型", en:"Archive #01 | Dual-Turbine Hydro Prototype"},
-  {page:2, big:false, url:"", zh:"早期模型 #02｜車房升降模擬測試台", en:"Archive #02 | Garage Elevating Test Rig"},
-  {page:2, big:false, url:"", zh:"早期模型 #03｜T1 水池吊裝實測", en:"Archive #03 | T1 Tank Test Prototype"},
-  {page:2, big:false, url:"", zh:"早期模型 #04｜T2 透明結構內部傳動", en:"Archive #04 | T2 Transparent Drive Unit"},
-  {page:2, big:false, url:"", zh:"機件特寫 #05｜飛輪與行星增速器", en:"Hardware #05 | Flywheel & Planetary Gear"},
-  {page:2, big:false, url:"", zh:"機件特寫 #06｜18 / 36 極低速發電機", en:"Hardware #06 | 18/36-Pole Low-RPM Generator"},
-  {page:2, big:false, url:"", zh:"實海特寫 #07｜大埔魚排垂直彈簧軸", en:"Sea Rig #07 | Tai Po Vertical Spring Shafts"},
-  {page:2, big:false, url:"", zh:"實海特寫 #08｜船尾鏈條傳動與飛輪", en:"Sea Rig #08 | Stern Chain Drive & Flywheel"}
-];
+// 十年磨一劍多圖照片牆（全部 11 張實拍；日後再加相只要多貼一行即可）
+var GALLERY_PHOTOS = [{"cat": "latest", "big": true, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg", "zh": "2023.01｜100% 全密封圓筒浮波實物（商業目標形態）", "en": "2023.01 | 100% Sealed Cylindrical Buoy (Target Form)"}, {"cat": "latest", "big": true, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg", "zh": "最新實拍｜大埔魚排實海紀錄（船載合規驗證）", "en": "Latest | Tai Po Fish Farm Sea Test (Compliance Rig)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002053.jpg", "zh": "2022.03｜三門仔測試實拍（一）", "en": "2022.03 | Sam Mun Tsai Trial (1)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002131_1.jpg", "zh": "2022.03｜三門仔測試實拍（二）", "en": "2022.03 | Sam Mun Tsai Trial (2)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg", "zh": "2022.03｜三門仔船載合規測試模型", "en": "2022.03 | Sam Mun Tsai Boat Validation Rig"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221119_180028.jpg", "zh": "2022.11｜三門仔實海測試紀錄", "en": "2022.11 | Sam Mun Tsai Sea Trial"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221204_170326.jpg", "zh": "2022.12｜三門仔階段測試實拍", "en": "2022.12 | Sam Mun Tsai Field Test"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20181212_164011.jpg", "zh": "2018.12｜早期原型研發實拍", "en": "2018.12 | Early Prototype R&D"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20190503_173943.jpg", "zh": "2019.05｜早期機組測試紀錄", "en": "2019.05 | Early Unit Test Log"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img-20190723-wa0008.jpg", "zh": "2019.07｜早期研發測試實拍", "en": "2019.07 | Early Testing Photo"}, {"cat": "latest", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg", "zh": "創辦人袁潤輝工作實拍", "en": "Founder Yuen Yun Fai at Work"}];
+var BENCH_PAIRS = {
+  early: [
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20181212_164011.jpg", zh:"2018.12｜早期原型研發實拍", en:"2018.12 | Early Prototype"},
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20190503_173943.jpg", zh:"2019.05｜早期機組測試紀錄", en:"2019.05 | Early Unit Test"}
+  ],
+  smt: [
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221119_180028.jpg", zh:"2022.11｜三門仔實海測試", en:"2022.11 | Sam Mun Tsai Sea Trial"},
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221204_170326.jpg", zh:"2022.12｜三門仔階段實拍", en:"2022.12 | Sam Mun Tsai Test"}
+  ],
+  latest: [
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg", zh:"船載合規測試模型（三門仔）", en:"Boat Compliance Rig"},
+    {url:"https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg", zh:"最新大埔魚排實拍（img_0085）", en:"Latest Tai Po Photo (img_0085)"}
+  ]
+};
 var GLOBAL_RATES = [{"id": "eu_r", "zh": "歐洲參考（$3.00）", "en": "Europe Ref ($3.00)", "tariff": 3.0, "infraPayback": 1.64, "unit300k": 1.14}, {"id": "de_r", "zh": "德國（民用）", "en": "Germany (Res.)", "tariff": 2.6832, "infraPayback": 1.83, "unit300k": 1.28}, {"id": "es_r", "zh": "西班牙（民用）", "en": "Spain (Res.)", "tariff": 2.28, "infraPayback": 2.16, "unit300k": 1.5}, {"id": "uk_r", "zh": "英國（民用）", "en": "UK (Res.)", "tariff": 1.57, "infraPayback": 3.13, "unit300k": 2.18}, {"id": "gr_r", "zh": "希臘（民用）", "en": "Greece (Res.)", "tariff": 1.56, "infraPayback": 3.15, "unit300k": 2.2}, {"id": "cl_r", "zh": "智利（民用）", "en": "Chile (Res.)", "tariff": 1.55, "infraPayback": 3.17, "unit300k": 2.21}, {"id": "fr_r", "zh": "法國（民用）", "en": "France (Res.)", "tariff": 1.47, "infraPayback": 3.35, "unit300k": 2.33}, {"id": "hk_r", "zh": "香港／美國（民用）", "en": "HK / USA (Res.)", "tariff": 1.0, "infraPayback": 4.92, "unit300k": 3.42}, {"id": "kr_r", "zh": "韓國（民用）", "en": "South Korea (Res.)", "tariff": 0.85, "infraPayback": 5.79, "unit300k": 4.03}, {"id": "cn_r", "zh": "中國內地（民用）", "en": "China (Res.)", "tariff": 0.65, "infraPayback": 7.57, "unit300k": 5.27}];
 var EU_COMP_YR = [{"year": 1, "units": 1, "revYr": 262800, "cash": 262800}, {"year": 2, "units": 3, "revYr": 788400, "cash": 225840}, {"year": 3, "units": 8, "revYr": 2102400, "cash": 78720}, {"year": 4, "units": 19, "revYr": 4993200, "cash": 31680}, {"year": 5, "units": 45, "revYr": 11826000, "cash": 39360}];
 var V5_STEPS = [{"n": 1, "revDay": 480, "revYr": 175200, "cumDays": 500.0}, {"n": 2, "revDay": 960, "revYr": 350400, "cumDays": 750.0}, {"n": 3, "revDay": 1440, "revYr": 525600, "cumDays": 916.7}, {"n": 4, "revDay": 1920, "revYr": 700800, "cumDays": 1041.7}, {"n": 5, "revDay": 2400, "revYr": 876000, "cumDays": 1141.7}, {"n": 6, "revDay": 2880, "revYr": 1051200, "cumDays": 1225.0}, {"n": 7, "revDay": 3360, "revYr": 1226400, "cumDays": 1296.4}, {"n": 8, "revDay": 3840, "revYr": 1401600, "cumDays": 1358.9}, {"n": 9, "revDay": 4320, "revYr": 1576800, "cumDays": 1414.5}, {"n": 10, "revDay": 4800, "revYr": 1752000, "cumDays": 1464.5}, {"n": 11, "revDay": 5280, "revYr": 1927200, "cumDays": 1509.9}, {"n": 12, "revDay": 5760, "revYr": 2102400, "cumDays": 1551.6}, {"n": 13, "revDay": 6240, "revYr": 2277600, "cumDays": 1590.1}, {"n": 14, "revDay": 6720, "revYr": 2452800, "cumDays": 1625.8}, {"n": 15, "revDay": 7200, "revYr": 2628000, "cumDays": 1659.1}, {"n": 16, "revDay": 7680, "revYr": 2803200, "cumDays": 1690.4}, {"n": 17, "revDay": 8160, "revYr": 2978400, "cumDays": 1719.8}, {"n": 18, "revDay": 8640, "revYr": 3153600, "cumDays": 1747.6}, {"n": 19, "revDay": 9120, "revYr": 3328800, "cumDays": 1773.9}, {"n": 20, "revDay": 9600, "revYr": 3504000, "cumDays": 1798.9}, {"n": 21, "revDay": 10080, "revYr": 3679200, "cumDays": 1822.7}];
@@ -900,8 +907,6 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
   }
   function initMedia(){
     setImg('hero-buoy-img', MEDIA_CONFIG.buoyHeroPhoto, 'hero-buoy-fb');
-    setImg('garage-img-1', MEDIA_CONFIG.garageStaticPhoto);
-    setImg('garage-img-2', MEDIA_CONFIG.garageActivePhoto);
     setImg('team-founder-img', MEDIA_CONFIG.founderPhoto);
     if(q('vid-t12-zh')) q('vid-t12-zh').href = MEDIA_CONFIG.t12ZhUrl;
     if(q('vid-t12-en')) q('vid-t12-en').href = MEDIA_CONFIG.t12EnUrl;
@@ -1165,39 +1170,50 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       updateHz(v);
     });
   }
-  var curGalPage = 1, realPhotos = [];
+  var curBench = 'early';
+  function renderBench(){
+    var pair = BENCH_PAIRS[curBench] || BENCH_PAIRS.early;
+    setImg('garage-img-1', pair[0].url);
+    setImg('garage-img-2', pair[1].url);
+    q('garage-cap-1').textContent = pair[0][lang];
+    q('garage-cap-2').textContent = pair[1][lang];
+  }
+  var bTabs = document.querySelectorAll('[data-bench]');
+  for(var bi=0;bi<bTabs.length;bi++){
+    bTabs[bi].addEventListener('click', function(){
+      curBench = this.getAttribute('data-bench');
+      for(var j=0;j<bTabs.length;j++) bTabs[j].className='chip';
+      this.className='chip on-g';
+      renderBench();
+    });
+  }
+  var curGalCat = 'all', realPhotos = [];
   function renderGallery(){
     var grid = q('bento-grid');
     grid.innerHTML = '';
     realPhotos = GALLERY_PHOTOS.filter(function(p){ return !!p.url; });
-    var items = GALLERY_PHOTOS.filter(function(p){ return p.page === curGalPage; });
+    var items = curGalCat === 'all' ? realPhotos : realPhotos.filter(function(p){ return p.cat === curGalCat; });
     items.forEach(function(item){
-      if(item.url){
-        var rIdx = realPhotos.indexOf(item);
-        var d = document.createElement('div');
-        d.className = 'b-tile' + (item.big ? ' big' : '');
-        d.innerHTML = '<img src="'+item.url+'" alt="'+(item[lang])+'" referrerpolicy="no-referrer" loading="lazy">' +
-          '<div class="img-fb"><b>'+(lang==='zh'?'相片未能載入':'Image unavailable')+'</b><a href="'+item.url+'" target="_blank" rel="noopener noreferrer">'+(lang==='zh'?'開啟原圖 ↗':'Open ↗')+'</a></div>' +
-          '<div class="b-cap">'+item[lang]+'</div>';
-        var im = d.querySelector('img');
-        im.onerror = function(){ d.classList.add('is-err'); };
-        d.addEventListener('click', function(){ openLbByIndex(rIdx); });
-        grid.appendChild(d);
-      } else {
-        var sl = document.createElement('div');
-        sl.className = 'b-slot';
-        sl.innerHTML = '<b>'+item[lang]+'</b><span>'+(lang==='zh'?'貼入相片網址至 GALLERY_PHOTOS 即顯示':'Add photo URL in GALLERY_PHOTOS to display')+'</span>';
-        grid.appendChild(sl);
-      }
+      var rIdx = realPhotos.indexOf(item);
+      var d = document.createElement('div');
+      d.className = 'b-tile' + (curGalCat === 'all' && item.big ? ' big' : '');
+      d.innerHTML = '<img src="'+item.url+'" alt="'+(item[lang])+'" referrerpolicy="no-referrer" loading="lazy">' +
+        '<div class="img-fb"><b>'+(lang==='zh'?'相片未能載入':'Image unavailable')+'</b><a href="'+item.url+'" target="_blank" rel="noopener noreferrer">'+(lang==='zh'?'開啟原圖 ↗':'Open ↗')+'</a></div>' +
+        '<div class="b-cap">'+item[lang]+'</div>';
+      var im = d.querySelector('img');
+      im.onerror = function(){ d.classList.add('is-err'); };
+      d.addEventListener('click', function(){ openLbByIndex(rIdx); });
+      grid.appendChild(d);
     });
   }
-  var gpBtns = document.querySelectorAll('[data-gpage]');
+  var gpBtns = document.querySelectorAll('[data-gcat]');
   for(var gpi=0;gpi<gpBtns.length;gpi++){
     gpBtns[gpi].addEventListener('click', function(){
-      curGalPage = parseInt(this.getAttribute('data-gpage'),10);
+      curGalCat = this.getAttribute('data-gcat');
       for(var j=0;j<gpBtns.length;j++) gpBtns[j].classList.remove('on');
       this.classList.add('on');
-      renderGallery();
+      renderBench();
+    renderGallery();
     });
   }
   // ---------------- SECTION 4: ECONOMIC BENEFIT CHARTS ----------------
@@ -1400,11 +1416,17 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     q('lb-cap').textContent = (lbIdx+1) + ' / ' + realPhotos.length + ' — ' + it[lang];
   }
   function openLbByIndex(i){ lbIdx = i || 0; showLb(); q('lb').classList.add('open'); }
-  q('hero-photo-frame').addEventListener('click', function(){ openLbByIndex(0); });
-  q('hero-zoom-btn').addEventListener('click', function(){ openLbByIndex(0); });
-  q('garage-tile-1').addEventListener('click', function(){ openLbByIndex(2); });
-  q('garage-tile-2').addEventListener('click', function(){ openLbByIndex(1); });
-  q('team-founder-img').addEventListener('click', function(){ openLbByIndex(3); });
+  function openLbByUrl(url){
+    for(var i=0;i<realPhotos.length;i++){
+      if(realPhotos[i].url === url){ openLbByIndex(i); return; }
+    }
+    openLbByIndex(0);
+  }
+  q('hero-photo-frame').addEventListener('click', function(){ openLbByUrl(MEDIA_CONFIG.buoyHeroPhoto); });
+  q('hero-zoom-btn').addEventListener('click', function(){ openLbByUrl(MEDIA_CONFIG.buoyHeroPhoto); });
+  q('garage-tile-1').addEventListener('click', function(){ openLbByUrl((BENCH_PAIRS[curBench]||BENCH_PAIRS.early)[0].url); });
+  q('garage-tile-2').addEventListener('click', function(){ openLbByUrl((BENCH_PAIRS[curBench]||BENCH_PAIRS.early)[1].url); });
+  q('team-founder-img').addEventListener('click', function(){ openLbByUrl(MEDIA_CONFIG.founderPhoto); });
   q('lb-prev').addEventListener('click', function(){ lbIdx--; showLb(); });
   q('lb-next').addEventListener('click', function(){ lbIdx++; showLb(); });
   q('lb-close').addEventListener('click', function(){ q('lb').classList.remove('open'); });
