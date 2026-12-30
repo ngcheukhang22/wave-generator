@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>變頻式微浪發電系統｜東榮源創科技有限公司 Frequency Conversion Wave Generator</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;}
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f3f8fc;
+  --bg-mint:#eef9f4;
+  --bg-warn:#fff8eb;
+  --ink:#132b3e;
+  --ink-mid:#375166;
+  --ink-muted:#5a7387;
+  --line:#d5e4f0;
+  --blue:#0b5e9c;
+  --blue-bright:#0f7cc3;
+  --blue-pale:#e8f3fb;
+  --green:#138a60;
+  --green-bright:#10b981;
+  --amber:#b45309;
+  --amber-border:#d97706;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(11,94,156,0.07);
+  --shadow-sm:0 4px 14px rgba(11,94,156,0.05);
+}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.72;font-size:15.5px;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:var(--blue);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button,select,input,textarea{font-family:inherit;}
+.fc-wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+.fc-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--blue),var(--green-bright));z-index:1200;transition:width .1s linear;}
+.fc-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.fc-nav-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.fc-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap;}
+.fc-brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.fc-nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.fc-nav-links a{font-size:13px;font-weight:600;color:var(--ink-mid);padding:5px 4px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+.fc-nav-links a:hover{color:var(--blue);border-bottom-color:var(--blue);text-decoration:none;}
+.fc-nav-actions{display:flex;align-items:center;gap:8px;}
+.fc-btn-lang{border:1px solid #b8d3e8;background:var(--blue-pale);color:var(--blue);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;}
+.fc-btn-lang:hover{background:#d7eaf8;}
+.fc-menu-toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 10px;border-radius:8px;font-size:14px;cursor:pointer;}
+.fc-sec{padding:64px 0;}
+.fc-sec-soft{background:var(--bg-soft);border-top:1px solid #e4eef6;border-bottom:1px solid #e4eef6;}
+.fc-sec-mint{background:linear-gradient(180deg,#f2fbf7 0%,#f7fcfa 100%);border-top:1px solid #d5eee3;border-bottom:1px solid #d5eee3;}
+.fc-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--green);background:#e6f7f0;border:1px solid #b8e6d2;padding:4px 12px;border-radius:999px;margin-bottom:14px;}
+.fc-h1{font-size:clamp(28px,4vw,42px);line-height:1.25;margin:0 0 16px 0;font-weight:800;color:#0d2c44;letter-spacing:-.01em;}
+.fc-h2{font-size:clamp(23px,2.8vw,31px);line-height:1.3;margin:0 0 12px 0;font-weight:800;color:#0f3452;}
+.fc-h3{font-size:18px;line-height:1.35;margin:0 0 8px 0;font-weight:700;color:var(--blue);}
+.fc-lead{font-size:16px;color:var(--ink-mid);max-width:740px;margin:0 0 24px 0;}
+.fc-essay{font-size:15.5px;color:#233e54;line-height:1.88;margin:0 0 14px 0;}
+.fc-pullquote{margin:20px 0;padding:16px 20px;border-left:4px solid var(--blue);background:#f7fbfe;border-radius:0 12px 12px 0;font-size:16px;color:#143a58;font-weight:600;line-height:1.7;}
+.fc-hero{padding:44px 0 56px 0;background:radial-gradient(circle at 85% 15%,#e5f4fc 0%,#ffffff 48%);}
+.fc-hero-grid{display:grid;grid-template-columns:1fr 1.18fr;gap:30px;align-items:start;}
+.fc-hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 22px 0;}
+.fc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all .2s;}
+.fc-btn-primary{background:var(--blue);color:#fff;}
+.fc-btn-primary:hover{background:#094a7c;text-decoration:none;}
+.fc-btn-eco{background:var(--green);color:#fff;}
+.fc-btn-eco:hover{background:#0e6f4c;text-decoration:none;}
+.fc-btn-outline{background:#fff;border-color:#b8d3e8;color:var(--blue);}
+.fc-btn-outline:hover{background:var(--blue-pale);text-decoration:none;}
+.fc-kpi-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px;}
+.fc-kpi-mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow-sm);}
+.fc-kpi-mini b{display:block;font-size:18px;color:var(--blue);font-weight:800;}
+.fc-kpi-mini span{font-size:12px;color:var(--ink-muted);}
+.fc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.fc-card-soft{background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:16px;}
+.fc-sim-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.fc-mode-btn{border:1.5px solid var(--line);background:#f7fbfe;color:var(--ink-mid);padding:9px 11px;border-radius:11px;cursor:pointer;text-align:left;transition:all .2s;}
+.fc-mode-btn strong{display:block;font-size:12.5px;color:var(--ink);}
+.fc-mode-btn span{display:block;font-size:11px;color:var(--ink-muted);margin-top:2px;}
+.fc-mode-btn.is-buoy{border-color:var(--green);background:#ebf9f3;}
+.fc-mode-btn.is-buoy strong{color:#0d6a47;}
+.fc-mode-btn.is-boat{border-color:var(--amber-border);background:var(--bg-warn);}
+.fc-mode-btn.is-boat strong{color:#9a4d04;}
+.fc-canvas-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid #c9ddec;background:#e4f2fb;}
+.fc-canvas-box canvas{display:block;width:100%;height:300px;}
+.fc-note{margin-top:10px;padding:10px 13px;border-radius:10px;font-size:12.5px;border-left:4px solid var(--green);background:var(--bg-mint);color:#13543b;line-height:1.55;}
+.fc-note.is-warn{border-left-color:var(--amber-border);background:var(--bg-warn);color:#8a4703;}
+.fc-ctrl{margin-top:12px;padding:12px 14px;border-radius:12px;background:#f4f9fc;border:1px solid #dceaf4;}
+.fc-ctrl-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:#173d5a;margin-bottom:4px;}
+.fc-range{width:100%;accent-color:var(--blue);cursor:pointer;margin:4px 0 8px 0;}
+.fc-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.fc-chip{border:1px solid #bdd7ec;background:#fff;color:var(--blue);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .18s;}
+.fc-chip:hover{background:var(--blue-pale);}
+.fc-chip.is-on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.fc-chip.is-storm.is-on{background:var(--amber);border-color:var(--amber);color:#fff;}
+.fc-chip.is-eco.is-on{background:var(--green);border-color:var(--green);color:#fff;}
+.fc-gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.fc-gauge{background:#f8fbfd;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;}
+.fc-gauge-l{font-size:10.5px;color:var(--ink-muted);}
+.fc-gauge-v{font-size:15.5px;font-weight:800;color:var(--blue);margin-top:2px;}
+.fc-gauge-v.is-green{color:var(--green);}
+.fc-gauge-v.is-amber{color:var(--amber);}
+.fc-bar-track{height:6px;background:#dceaf4;border-radius:999px;overflow:hidden;margin-top:5px;}
+.fc-bar-fill{height:100%;width:35%;background:linear-gradient(90deg,var(--blue),var(--green-bright));transition:width .2s;}
+.fc-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.fc-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.fc-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.fc-stat-big{font-size:28px;font-weight:800;color:var(--blue);line-height:1.15;}
+.fc-stat-sub{font-size:12.5px;color:var(--ink-muted);margin-top:4px;}
+.fc-cmp-stage{position:relative;width:100%;min-height:310px;border-radius:14px;overflow:hidden;border:1px solid #c9ddec;user-select:none;-webkit-user-select:none;touch-action:none;margin-top:12px;}
+.fc-cmp-layer{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:center;}
+.fc-cmp-left{background:linear-gradient(135deg,#eef2f6 0%,#dde5ee 100%);color:#334155;}
+.fc-cmp-right{background:linear-gradient(135deg,#e9f8f2 0%,#e5f3fc 100%);color:#0f3a4a;clip-path:inset(0 0 0 50%);}
+.fc-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-bottom:8px;width:fit-content;}
+.fc-tag-old{background:#cbd5e1;color:#334155;}
+.fc-tag-new{background:var(--green);color:#fff;}
+.fc-tag-warn{background:#f59e0b;color:#fff;}
+.fc-list{list-style:none;margin:0;padding:0;font-size:13.5px;}
+.fc-list li{margin-bottom:7px;padding-left:20px;position:relative;}
+.fc-list-old li::before{content:"✕";position:absolute;left:0;color:#b91c1c;font-weight:800;}
+.fc-list-new li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+.fc-cmp-rcol{text-align:right;}
+.fc-cmp-rcol .fc-tag{margin-left:auto;}
+.fc-cmp-rcol .fc-list li{padding-left:0;padding-right:20px;}
+.fc-cmp-rcol .fc-list li::before{left:auto;right:0;}
+.fc-cmp-handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--blue);transform:translateX(-50%);pointer-events:none;}
+.fc-cmp-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:3px solid #fff;box-shadow:0 4px 12px rgba(11,94,156,.35);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+.fc-video-frame{position:relative;padding-top:56.25%;background:#0e2538;border-radius:14px;overflow:hidden;border:1px solid var(--line);}
+.fc-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.fc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.fc-step-btn{border:1.5px solid var(--line);background:#f7fbfe;color:var(--ink-mid);border-radius:12px;padding:10px;text-align:left;cursor:pointer;transition:all .2s;}
+.fc-step-btn b{display:block;font-size:11px;color:var(--blue);margin-bottom:2px;}
+.fc-step-btn span{font-size:12.5px;font-weight:700;color:var(--ink);}
+.fc-step-btn.is-active{border-color:var(--blue);background:var(--blue-pale);box-shadow:var(--shadow-sm);}
+.fc-step-btn.is-active b{color:var(--green);}
+.fc-svg-box{background:linear-gradient(180deg,#f2f8fd 0%,#fbfdff 100%);border:1px solid #d4e5f2;border-radius:14px;padding:10px;overflow:hidden;}
+.fc-svg-box svg{display:block;width:100%;height:auto;}
+@keyframes fcSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes fcSpinRev{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
+@keyframes fcRock{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+@keyframes fcFlow{from{stroke-dashoffset:28;}to{stroke-dashoffset:0;}}
+.fc-rot-cw{transform-box:view-box;transform-origin:495px 150px;animation:fcSpin 4s linear infinite;}
+.fc-rot-ccw{transform-box:view-box;transform-origin:330px 150px;animation:fcSpinRev 3.2s linear infinite;}
+.fc-rock{transform-box:view-box;transform-origin:155px 155px;animation:fcRock 2.6s ease-in-out infinite;}
+.fc-flow{stroke-dasharray:8 6;animation:fcFlow 1s linear infinite;}
+.fc-paused .fc-rot-cw,.fc-paused .fc-rot-ccw,.fc-paused .fc-rock,.fc-paused .fc-flow{animation-play-state:paused;}
+.fc-node{opacity:.42;transition:opacity .25s,filter .25s;}
+.fc-node.is-hi{opacity:1;filter:drop-shadow(0 0 8px rgba(19,138,96,.42));}
+.fc-warn-banner{background:var(--bg-warn);border:1.5px solid var(--amber-border);border-left:6px solid var(--amber-border);border-radius:14px;padding:16px 20px;color:#78350f;margin-bottom:22px;}
+.fc-warn-banner h3{margin:0 0 6px 0;color:#92400e;font-size:16px;}
+.fc-warn-banner p{margin:0;font-size:14px;line-height:1.7;}
+.fc-photo-frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e9f1f7;aspect-ratio:4/3;cursor:zoom-in;}
+.fc-photo-frame img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.fc-photo-frame:hover img{transform:scale(1.03);}
+.fc-photo-fallback{display:none;position:absolute;inset:0;padding:18px;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#f3f7fa;color:var(--ink-mid);font-size:13px;}
+.fc-photo-frame.is-err img{display:none;}
+.fc-photo-frame.is-err .fc-photo-fallback{display:flex;}
+.fc-3d-stage{perspective:1100px;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px;}
+.fc-3d-card{transform-style:preserve-3d;transition:transform .12s ease-out;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);}
+.fc-3d-card.is-warn-card{border-color:#f0b254;background:linear-gradient(180deg,#fffcf5 0%,#fff 100%);}
+.fc-3d-card.is-ok-card{border-color:#6ed0a8;background:linear-gradient(180deg,#f2fcf7 0%,#fff 100%);}
+.fc-hotspot-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.fc-hs{font-size:11.5px;padding:4px 9px;border-radius:999px;background:#eef5fb;color:var(--blue);font-weight:700;border:1px solid #cce0f0;}
+.fc-hs.is-warn{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+.fc-hs.is-ok{background:#d1fae5;color:#065f46;border-color:#6ee7b7;}
+.fc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px;}
+.fc-tab-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink-mid);padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s;}
+.fc-tab-btn.is-active{background:var(--blue);border-color:var(--blue);color:#fff;}
+.fc-tab-pane{display:none;}
+.fc-tab-pane.is-active{display:block;}
+.fc-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;}
+table.fc-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+table.fc-tbl th,table.fc-tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid #e6eff6;white-space:nowrap;}
+table.fc-tbl th{background:#f2f7fc;color:#0f3452;font-weight:700;}
+table.fc-tbl tr:last-child td{border-bottom:0;}
+table.fc-tbl tr.is-total td{background:#eaf4fc;font-weight:800;color:var(--blue);}
+.fc-field{margin-bottom:12px;}
+.fc-field label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#173d5a;margin-bottom:4px;}
+.fc-field select,.fc-field input[type="text"],.fc-field input[type="email"],.fc-field textarea{width:100%;padding:9px 11px;border:1px solid #bdd7ec;border-radius:10px;background:#fff;color:var(--ink);font-size:13.5px;}
+.fc-roi-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fc-rkpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.fc-rkpi.is-big{grid-column:span 2;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;border:none;}
+.fc-rkpi-l{font-size:11.5px;color:var(--ink-muted);}
+.fc-rkpi.is-big .fc-rkpi-l{color:#dff7ed;}
+.fc-rkpi-v{font-size:20px;font-weight:800;color:var(--blue);margin-top:2px;}
+.fc-rkpi.is-big .fc-rkpi-v{font-size:30px;color:#fff;}
+.fc-chart-bar-row{cursor:pointer;transition:opacity .15s;}
+.fc-chart-bar-row:hover{opacity:.88;}
+.fc-ind-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;transition:border-color .2s,box-shadow .2s;}
+.fc-ind-card:hover,.fc-ind-card.is-open{border-color:var(--green);box-shadow:var(--shadow-sm);}
+.fc-ind-body{display:none;margin-top:8px;font-size:13px;color:var(--ink-mid);border-top:1px dashed #d5e4f0;padding-top:8px;}
+.fc-ind-card.is-open .fc-ind-body{display:block;}
+.fc-founder-grid{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start;}
+.fc-founder-photo{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:4/5;background:#e8f2f9;cursor:zoom-in;}
+.fc-founder-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.fc-tl-item{border-left:3px solid #bfd7ea;padding:0 0 18px 20px;position:relative;cursor:pointer;}
+.fc-tl-item::before{content:"";position:absolute;left:-8px;top:4px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--blue);}
+.fc-tl-item.is-active{border-left-color:var(--green);}
+.fc-tl-item.is-active::before{background:var(--green);border-color:var(--green);}
+.fc-tl-detail{display:none;margin-top:6px;font-size:13.5px;color:var(--ink-mid);background:#f7fbfe;border:1px solid var(--line);border-radius:10px;padding:10px 13px;}
+.fc-tl-item.is-active .fc-tl-detail{display:block;}
+.fc-road-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px;}
+.fc-road-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px;}
+.fc-road-step b{display:block;color:var(--blue);font-size:12.5px;margin-bottom:4px;}
+.fc-road-ab{margin-top:6px;font-size:10.5px;color:var(--ink-muted);background:#f4f9fc;border-radius:6px;padding:4px;}
+.fc-acc-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;overflow:hidden;}
+.fc-acc-btn{width:100%;text-align:left;background:#fff;border:0;padding:12px 15px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.fc-acc-btn:hover{background:#f7fbfe;}
+.fc-acc-body{display:none;padding:0 15px 13px 15px;font-size:13px;color:var(--ink-mid);border-top:1px solid #eef4f8;}
+.fc-acc-item.is-open .fc-acc-body{display:block;}
+.fc-lightbox{display:none;position:fixed;inset:0;background:rgba(10,25,38,0.88);z-index:2000;align-items:center;justify-content:center;padding:20px;}
+.fc-lightbox.is-open{display:flex;}
+.fc-lb-inner{max-width:920px;width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.fc-lb-imgbox{background:#0b1c2c;max-height:70vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.fc-lb-imgbox img{max-height:70vh;width:auto;max-width:100%;object-fit:contain;}
+.fc-lb-bar{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--ink);}
+.fc-lb-close{border:1px solid var(--line);background:#f4f9fc;color:var(--ink);padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:700;}
+.fc-footer{background:#0e2a40;color:#d6e5f2;padding:34px 0;font-size:13px;line-height:1.75;}
+.fc-footer a{color:#7ee2ba;}
+.fc-top-btn{position:fixed;right:18px;bottom:18px;z-index:900;border:0;border-radius:999px;background:var(--blue);color:#fff;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(11,94,156,.3);display:none;}
+.fc-top-btn.is-show{display:inline-flex;}
+@media(max-width:920px){
+  .fc-hero-grid,.fc-grid-2,.fc-founder-grid,.fc-3d-stage{grid-template-columns:1fr;}
+  .fc-grid-3{grid-template-columns:1fr 1fr;}
+  .fc-grid-4{grid-template-columns:1fr 1fr;}
+  .fc-road-grid{grid-template-columns:repeat(3,1fr);}
+  .fc-founder-photo{max-width:340px;}
+}
+@media(max-width:680px){
+  .fc-nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;flex-direction:column;align-items:flex-start;gap:8px;}
+  .fc-nav-links.is-open{display:flex;}
+  .fc-menu-toggle{display:inline-flex;}
+  .fc-sim-modes,.fc-steps,.fc-grid-3,.fc-grid-4,.fc-road-grid,.fc-gauges{grid-template-columns:1fr 1fr;}
+  .fc-sim-modes,.fc-grid-3{grid-template-columns:1fr;}
+  .fc-cmp-stage{min-height:370px;}
+  .fc-cmp-rcol{text-align:left;}
+  .fc-cmp-rcol .fc-tag{margin-left:0;}
+  .fc-cmp-rcol .fc-list li{padding-left:20px;padding-right:0;}
+  .fc-cmp-rcol .fc-list li::before{left:0;right:auto;}
+  .fc-sec{padding:44px 0;}
+}
+</style>
+</head>
+<body>
+<div class="fc-progress" id="fc-progress"></div>
+
+<header class="fc-nav">
+  <div class="fc-nav-in">
+    <a class="fc-brand" href="#top" style="text-decoration:none;">
+      <span class="fc-brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1"/><path d="M2 17c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1" opacity=".6"/></svg>
+      </span>
+      <span data-zh="變頻式微浪發電" data-en="FC Wave Generator">變頻式微浪發電</span>
+    </a>
+    <nav class="fc-nav-links" id="fc-nav-links" aria-label="Primary Navigation">
+      <a href="#problem" data-zh="緣起與痛點" data-en="Problem">緣起與痛點</a>
+      <a href="#how" data-zh="原理與動畫" data-en="How It Works">原理與動畫</a>
+      <a href="#forms" data-zh="雙形態實物" data-en="Two Forms">雙形態實物</a>
+      <a href="#archive" data-zh="實海檔案" data-en="Field Archive">實海檔案</a>
+      <a href="#roi" data-zh="數據試算" data-en="ROI &amp; Data">數據試算</a>
+      <a href="#grid" data-zh="電網與衍生" data-en="Grid &amp; Eco">電網與衍生</a>
+      <a href="#founder" data-zh="創辦人" data-en="Inventor">創辦人</a>
+      <a href="#contact" data-zh="合作" data-en="Contact">合作</a>
+    </nav>
+    <div class="fc-nav-actions">
+      <button type="button" class="fc-btn-lang" id="fc-lang-btn">繁中 / EN</button>
+      <button type="button" class="fc-menu-toggle" id="fc-menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- SECTION 1: HERO + 60FPS SIMULATOR -->
+<section class="fc-hero">
+  <div class="fc-wrap fc-hero-grid">
+    <div>
+      <span class="fc-eyebrow" data-zh="香港沿岸・十年手作・微浪實驗" data-en="Hong Kong Coast • A Decade of Craft • Micro-Wave R&amp;D">香港沿岸・十年手作・微浪實驗</span>
+      <h1 class="fc-h1" data-zh="不與海浪角力，只用二十厘米起伏換取平穩電力" data-en="Not Fighting the Sea—Turning 20cm Ripples into Steady Power">不與海浪角力，只用二十厘米起伏換取平穩電力</h1>
+      <p class="fc-essay" data-zh="談起再生能源，人們總先想到山脊上的巨型風葉，或是鋪滿天台的太陽能板；卻很少低頭留意碼頭樁腳旁，那些日夜拍打、連腳踝也未必浸沒的細浪。東榮源創科技有限公司創辦人袁潤輝沒有嘗試征服巨浪——十多年來，他在工場、水池與大埔魚排之間反覆敲打、拆解過逾十款原型機，把不規則的微浪，安靜地收進一具「間接驅動」的全密封浮波之中。" data-en="When people picture renewables, they look up at wind turbines or rooftop solar—rarely down at the quiet ripples tapping beside a pier. Rather than wrestling open-ocean swells, Yuen Yun Fai of Tung Wing Yuen Chong Tech spent over a decade between workshop benches, wave tanks, and fish farms, building and dismantling more than ten prototypes to fold gentle ripples inside an indirect-drive, fully sealed buoy.">談起再生能源，人們總先想到山脊上的巨型風葉，或是鋪滿天台的太陽能板；卻很少低頭留意碼頭樁腳旁，那些日夜拍打、連腳踝也未必浸沒的細浪。東榮源創科技有限公司創辦人袁潤輝沒有嘗試征服巨浪——十多年來，他在工場、水池與大埔魚排之間反覆敲打、拆解過逾十款原型機，把不規則的微浪，安靜地收進一具「間接驅動」的全密封浮波之中。</p>
+      <div class="fc-hero-ctas">
+        <a href="#how" class="fc-btn fc-btn-primary" data-zh="觀看中英原理動畫" data-en="Watch Principle Animation">觀看中英原理動畫</a>
+        <a href="#roi" class="fc-btn fc-btn-eco" data-zh="試算回本期與數據" data-en="Explore ROI &amp; Data">試算回本期與數據</a>
+        <a href="#forms" class="fc-btn fc-btn-outline" data-zh="比較船載與密封浮波" data-en="Compare Two Forms">比較船載與密封浮波</a>
+      </div>
+      <div class="fc-kpi-strip">
+        <div class="fc-kpi-mini"><b>200 mm / 10°</b><span data-zh="起動浪幅高度與擺角（湖泊微浪適用）" data-en="Activation height &amp; tilt (lakes &amp; light waves)">起動浪幅高度與擺角（湖泊微浪適用）</span></div>
+        <div class="fc-kpi-mini"><b data-zh="間接驅動" data-en="Indirect Drive">間接驅動</b><span data-zh="經變頻與儲能推動發電機，隔絕反推阻力" data-en="Buffered storage drive isolates load drag">經變頻與儲能推動發電機，隔絕反推阻力</span></div>
+        <div class="fc-kpi-mini"><b data-zh="全密封設計" data-en="Fully Sealed">全密封設計</b><span data-zh="目標圓形／圓筒浮波，無金屬零件外露" data-en="Target cylindrical buoy, zero exposed metal">目標圓形／圓筒浮波，無金屬零件外露</span></div>
+        <div class="fc-kpi-mini"><b>20 億 kW</b><span data-zh="報告引述全球可利用波浪能（約發電量 2 倍）" data-en="Global exploitable wave energy (~2× world output)">報告引述全球可利用波浪能（約發電量 2 倍）</span></div>
+      </div>
+    </div>
+
+    <div class="fc-card" aria-label="Interactive wave generator simulator">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div>
+          <h2 class="fc-h3" style="margin:0;font-size:16.5px;" data-zh="雙形態微浪即時模擬器" data-en="Live Dual-Form Wave Simulator">雙形態微浪即時模擬器</h2>
+          <div style="font-size:12px;color:var(--ink-muted);" data-zh="拉動浪高與節奏，比較商業密封浮波與大埔魚排船載驗證模型。" data-en="Adjust wave height &amp; rhythm to test sealed buoy vs Tai Po boat rig.">拉動浪高與節奏，比較商業密封浮波與大埔魚排船載驗證模型。</div>
+        </div>
+        <button type="button" class="fc-chip" id="fc-sim-pause" data-zh="暫停" data-en="Pause">暫停</button>
+      </div>
+
+      <div class="fc-sim-modes">
+        <button type="button" class="fc-mode-btn is-buoy" id="fc-sim-buoy">
+          <strong data-zh="✅ 商業目標：圓形／圓筒密封浮波" data-en="✅ Target: Sealed Cylindrical Buoy">✅ 商業目標：圓形／圓筒密封浮波</strong>
+          <span data-zh="全天候密封防腐・內置飛輪與保護系統" data-en="All-weather sealed • Anti-corrosion &amp; storm safe">全天候密封防腐・內置飛輪與保護系統</span>
+        </button>
+        <button type="button" class="fc-mode-btn" id="fc-sim-boat">
+          <strong data-zh="⚠️ 大埔魚排：船載合規測試模型" data-en="⚠️ Tai Po: Boat Validation Rig">⚠️ 大埔魚排：船載合規測試模型</strong>
+          <span data-zh="配合海事法例驗證可行性・非最終形態" data-en="Marine law compliance test • NOT final form">配合海事法例驗證可行性・非最終形態</span>
+        </button>
+      </div>
+
+      <div class="fc-canvas-box">
+        <canvas id="fc-sim-canvas"></canvas>
+      </div>
+      <div class="fc-note" id="fc-sim-note"></div>
+
+      <div class="fc-ctrl">
+        <div class="fc-ctrl-row">
+          <span data-zh="波浪幅度（浪高 mm）" data-en="Wave Amplitude (mm)">波浪幅度（浪高 mm）</span>
+          <span id="fc-sim-wave-lbl">220 mm</span>
+        </div>
+        <input type="range" class="fc-range" id="fc-sim-wave" min="100" max="1500" step="10" value="220" aria-label="Wave height">
+        <div class="fc-chips" style="margin-bottom:8px;">
+          <button type="button" class="fc-chip is-on" data-wave="200" data-zh="200mm 微浪起動" data-en="200mm Activation">200mm 微浪起動</button>
+          <button type="button" class="fc-chip" data-wave="800" data-zh="800mm 沿海湧浪" data-en="800mm Coastal Swell">800mm 沿海湧浪</button>
+          <button type="button" class="fc-chip is-storm" data-wave="1400" data-zh="1400mm 颱風保護" data-en="1400mm Typhoon Mode">1400mm 颱風保護</button>
+        </div>
+        <div class="fc-chips">
+          <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;" data-zh="海浪節奏：" data-en="Rhythm:">海浪節奏：</span>
+          <button type="button" class="fc-chip is-eco" data-speed="0.7" data-zh="平緩湖浪" data-en="Calm Lake">平緩湖浪</button>
+          <button type="button" class="fc-chip is-eco is-on" data-speed="1.0" data-zh="一般近岸" data-en="Near-Shore">一般近岸</button>
+          <button type="button" class="fc-chip is-eco" data-speed="1.5" data-zh="急促湧浪" data-en="Brisk Swell">急促湧浪</button>
+        </div>
+      </div>
+
+      <div class="fc-gauges">
+        <div class="fc-gauge"><div class="fc-gauge-l" data-zh="當前浪高" data-en="Wave Height">當前浪高</div><div class="fc-gauge-v" id="fc-g-h">220 mm</div></div>
+        <div class="fc-gauge"><div class="fc-gauge-l" data-zh="機體擺角" data-en="Pitch Angle">機體擺角</div><div class="fc-gauge-v" id="fc-g-a">10.4°</div></div>
+        <div class="fc-gauge"><div class="fc-gauge-l" data-zh="輸出頻率狀態" data-en="Regulated State">輸出頻率狀態</div><div class="fc-gauge-v is-green" id="fc-g-f">50.0 Hz</div></div>
+        <div class="fc-gauge"><div class="fc-gauge-l" data-zh="示意相對負載" data-en="Relative Load">示意相對負載</div><div class="fc-gauge-v" id="fc-g-p">27%</div><div class="fc-bar-track"><div class="fc-bar-fill" id="fc-g-bar"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: PROBLEM, LITERATURE & DRAG COMPARISON SLIDER -->
+<section class="fc-sec fc-sec-soft" id="problem">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="市場缺口與文獻脈絡" data-en="Market Gap &amp; Context">市場缺口與文獻脈絡</span>
+    <h2 class="fc-h2" data-zh="大海明明藏著最大的能量，為何百年來總是功虧一簣？" data-en="The Ocean Holds Vast Energy—Why Have Traditional Designs Struggled?">大海明明藏著最大的能量，為何百年來總是功虧一簣？</h2>
+    <div class="fc-grid-2" style="align-items:start;">
+      <div>
+        <p class="fc-essay" data-zh="在不少海岸線旁，海面像一面永不休止的鼓，風把動能渡給海水，水波在淺灘與防波堤間反覆推進。據世界能源委員會（引述自項目參考文獻《海洋波浪能國際專利分析》）估計，全球可利用波浪能達 20 億 kW，約相當於全球發電總量的 2 倍；中國沿岸理論儲量亦約有 7,000 萬 kW（能流密度約 2–7 kW/m）。" data-en="Along countless coastlines, wind hands energy continuously to water. According to World Energy Council figures cited in our reference patent report, exploitable global wave energy reaches 2 billion kW—roughly twice current global electricity generation—with China's coastal theoretical reserve estimated around 70 million kW (2–7 kW/m).">在不少海岸線旁，海面像一面永不休止的鼓，風把動能渡給海水，水波在淺灘與防波堤間反覆推進。據世界能源委員會（引述自項目參考文獻《海洋波浪能國際專利分析》）估計，全球可利用波浪能達 20 億 kW，約相當於全球發電總量的 2 倍；中國沿岸理論儲量亦約有 7,000 萬 kW（能流密度約 2–7 kW/m）。</p>
+        <p class="fc-essay" data-zh="可是，海浪並非穩定的水喉。它扭矩大、行程小，波幅與頻率時刻變臉。傳統波浪發電機大多走「直接驅動」的老路：經過幾級轉換與增速便直接接上發電機。一旦發電機帶載，反作用阻力便倒推整具浮體，令浮體跟不上波浪的節奏；能量密度上不去，最後只能把機器愈做愈大，換來高昂造價、金屬銹蝕與維修困難。" data-en="Yet ocean waves are not a steady tap. They carry high torque, short stroke, and erratic rhythm. Most conventional converters rely on direct drive: as soon as the generator takes load, drag pushes back against the float and breaks its rhythm with the sea. With low energy density, builders compensate with sheer mass—driving up cost, corrosion, and maintenance.">可是，海浪並非穩定的水喉。它扭矩大、行程小，波幅與頻率時刻變臉。傳統波浪發電機大多走「直接驅動」的老路：經過幾級轉換與增速便直接接上發電機。一旦發電機帶載，反作用阻力便倒推整具浮體，令浮體跟不上波浪的節奏；能量密度上不去，最後只能把機器愈做愈大，換來高昂造價、金屬銹蝕與維修困難。</p>
+        <div class="fc-pullquote" data-zh="「系統的誕生源自仿生學——不是迫大海遷就機器，而是讓機器安靜地迎合自然，把被忽略的輕微起伏，逐一收起、整理、放大。」" data-en="“Born from biomimicry: instead of forcing the sea to fit the machine, we shape the machine to move with the sea—gathering and amplifying the gentle energy others overlook.”">「系統的誕生源自仿生學——不是迫大海遷就機器，而是讓機器安靜地迎合自然，把被忽略的輕微起伏，逐一收起、整理、放大。」</div>
+      </div>
+
+      <div>
+        <div class="fc-grid-2" style="gap:12px;margin-bottom:14px;">
+          <div class="fc-card-soft"><div class="fc-stat-big">30–70</div><div class="fc-stat-sub" data-zh="kW/m 太平洋與大西洋東岸（南北緯 30–60°）能流密度，局部可達 100 kW/m" data-en="kW/m flux along eastern Pacific/Atlantic coasts (up to 100 kW/m locally)">kW/m 太平洋與大西洋東岸（南北緯 30–60°）能流密度，局部可達 100 kW/m</div></div>
+          <div class="fc-card-soft"><div class="fc-stat-big">3,035</div><div class="fc-stat-sub" data-zh="1974–2010 年 8 月參考報告收錄專利樣本（中國 602 件、國際 2,433 件）" data-en="Patents tracked 1974–Aug 2010 in ref. report (602 China, 2,433 intl.)">1974–2010 年 8 月參考報告收錄專利樣本（中國 602 件、國際 2,433 件）</div></div>
+        </div>
+        <h3 class="fc-h3" style="font-size:15px;" data-zh="傳統商業研究四大波浪能裝置（點擊展開比較）" data-en="4 Conventional Wave Converter Types (Click to Expand)">傳統商業研究四大波浪能裝置（點擊展開比較）</h3>
+        <div id="fc-trad-acc">
+          <div class="fc-acc-item is-open">
+            <button type="button" class="fc-acc-btn"><span data-zh="1. 振盪水柱式（OWC）｜代表：英國 LIMPET 500kW、汕尾 100kW" data-en="1. Oscillating Water Column (OWC) | LIMPET 500kW, Shanwei 100kW">1. 振盪水柱式（OWC）｜代表：英國 LIMPET 500kW、汕尾 100kW</span><span>＋</span></button>
+            <div class="fc-acc-body" data-zh="以水下開口氣室內的升降空氣推動葉輪。優點是渦輪不直接浸水、可靠性較高；缺點是轉換效率偏低，氣室壓力與海域選址難題仍待突破。" data-en="Wave motion compresses air inside a chamber to spin a turbine. Keeps moving parts out of seawater, but suffers lower efficiency and strict siting constraints.">以水下開口氣室內的升降空氣推動葉輪。優點是渦輪不直接浸水、可靠性較高；缺點是轉換效率偏低，氣室壓力與海域選址難題仍待突破。</div>
+          </div>
+          <div class="fc-acc-item">
+            <button type="button" class="fc-acc-btn"><span data-zh="2. 擺式裝置（Pendulum）｜代表：中國 30kW 沿岸固定式" data-en="2. Oscillating Pendulum | China 30kW Shore-Fixed">2. 擺式裝置（Pendulum）｜代表：中國 30kW 沿岸固定式</span><span>＋</span></button>
+            <div class="fc-acc-body" data-zh="波浪推擺體往復擺動再驅動液壓馬達。優點是可配合相位控制、吸收效率較高；缺點是水下液壓與機械維護難度較大。" data-en="Wave-driven pendulum powers hydraulics. High absorption efficiency with phase control, yet mechanically demanding to maintain offshore.">波浪推擺體往復擺動再驅動液壓馬達。優點是可配合相位控制、吸收效率較高；缺點是水下液壓與機械維護難度較大。</div>
+          </div>
+          <div class="fc-acc-item">
+            <button type="button" class="fc-acc-btn"><span data-zh="3. 振盪浮子式（Point Absorber / Raft）｜代表：英國 Pelamis、中國 50kW" data-en="3. Oscillating Buoy / Raft | Pelamis, China 50kW">3. 振盪浮子式（Point Absorber / Raft）｜代表：英國 Pelamis、中國 50kW</span><span>＋</span></button>
+            <div class="fc-acc-body" data-zh="利用浮子起伏經連桿或液壓驅動岸上發電機。屬傳統三級直接轉換思路，負載反推易影響浮子跟隨波浪的節奏。" data-en="Surface float drivesshore-linked linkages or hydraulics. Under direct-drive conversion, generator drag opposes float motion and lowers energy density.">利用浮子起伏經連桿或液壓驅動岸上發電機。屬傳統三級直接轉換思路，負載反推易影響浮子跟隨波浪的節奏。</div>
+          </div>
+          <div class="fc-acc-item">
+            <button type="button" class="fc-acc-btn"><span data-zh="4. 收縮波道式（Tapered Channel）｜代表：挪威 350kW、Wave Dragon" data-en="4. Tapered Channel / Overtopping | Norway 350kW, Wave Dragon">4. 收縮波道式（Tapered Channel）｜代表：挪威 350kW、Wave Dragon</span><span>＋</span></button>
+            <div class="fc-acc-body" data-zh="把浪的動能抬升成聚波水庫勢能再推動水輪。幾乎無活動部件、輸出穩定；但對海岸地形要求極嚴，難以廣泛複製。" data-en="Channels waves into an elevated reservoir feeding a hydro turbine. Stable with few moving parts, but highly terrain-dependent and hard to scale widely.">把浪的動能抬升成聚波水庫勢能再推動水輪。幾乎無活動部件、輸出穩定；但對海岸地形要求極嚴，難以廣泛複製。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drag Comparison Slider -->
+    <div class="fc-card" style="margin-top:26px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 class="fc-h3" style="margin:0;" data-zh="左右拖曳對比：傳統「直接驅動」vs 本系統「間接驅動」" data-en="Drag to Compare: Direct-Drive vs Indirect-Drive">左右拖曳對比：傳統「直接驅動」vs 本系統「間接驅動」</h3>
+          <div style="font-size:13px;color:var(--ink-muted);" data-zh="拖動中央藍桿或下方滑條，直接對比兩套設計思維的分別。" data-en="Drag the divider or slider bar below to compare both architectures.">拖動中央藍桿或下方滑條，直接對比兩套設計思維的分別。</div>
+        </div>
+      </div>
+      <div class="fc-cmp-stage" id="fc-cmp-stage">
+        <div class="fc-cmp-layer fc-cmp-left">
+          <div class="fc-grid-2" style="align-items:center;">
+            <div>
+              <span class="fc-tag fc-tag-old" data-zh="傳統波浪發電機（直接驅動）" data-en="Conventional (Direct-Drive)">傳統波浪發電機（直接驅動）</span>
+              <h4 style="font-size:19px;margin:0 0 10px 0;" data-zh="依賴大浪・體積龐大・易受海蝕" data-en="Heavy, Wave-Hungry &amp; Corrosive">依賴大浪・體積龐大・易受海蝕</h4>
+              <ul class="fc-list fc-list-old">
+                <li data-zh="需第二、三級轉換及增速，負載阻力反推浮體" data-en="Multi-stage gearing lets generator drag stall float rhythm">需第二、三級轉換及增速，負載阻力反推浮體</li>
+                <li data-zh="難以掌握「扭矩大、行程小、波頻不穩」特性" data-en="Struggles with high torque, short stroke &amp; uneven rhythm">難以掌握「扭矩大、行程小、波頻不穩」特性</li>
+                <li data-zh="能量密度偏低，須加大體積作功率補償" data-en="Low energy density forces massive structures">能量密度偏低，須加大體積作功率補償</li>
+                <li data-zh="金屬零件易銹蝕、受區域與極端天氣限制" data-en="Metal corrosion, site limits &amp; frequent upkeep">金屬零件易銹蝕、受區域與極端天氣限制</li>
+              </ul>
+            </div>
+            <div></div>
+          </div>
+        </div>
+        <div class="fc-cmp-layer fc-cmp-right" id="fc-cmp-right">
+          <div class="fc-grid-2" style="align-items:center;">
+            <div></div>
+            <div class="fc-cmp-rcol">
+              <span class="fc-tag fc-tag-new" data-zh="變頻式微浪發電（間接驅動）" data-en="FC Wave Generator (Indirect)">變頻式微浪發電（間接驅動）</span>
+              <h4 style="font-size:19px;margin:0 0 10px 0;" data-zh="200mm 微浪起動・全密封防腐" data-en="200mm Activation &amp; Fully Sealed">200mm 微浪起動・全密封防腐</h4>
+              <ul class="fc-list fc-list-new">
+                <li data-zh="海浪啟動變頻機構，經儲能裝置均勻推動發電機" data-en="Waves drive converter &amp; storage before generator">海浪啟動變頻機構，經儲能裝置均勻推動發電機</li>
+                <li data-zh="10° 傾角／0.2m（200mm）浪幅即可起動" data-en="Starts at just 10° tilt or 0.2m (200mm) wave height">10° 傾角／0.2m（200mm）浪幅即可起動</li>
+                <li data-zh="全天候密封式圓筒浮波，無金屬零件外露" data-en="All-weather sealed hull with no exposed metal">全天候密封式圓筒浮波，無金屬零件外露</li>
+                <li data-zh="機組、安裝與保養成本相對低，具颱風保護" data-en="Lower build/install/service cost with storm protection">機組、安裝與保養成本相對低，具颱風保護</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="fc-cmp-handle" id="fc-cmp-handle"><div class="fc-cmp-knob">⇄</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--ink-muted);font-weight:700;">
+        <span data-zh="傳統直驅" data-en="Direct-Drive">傳統直驅</span>
+        <input type="range" class="fc-range" style="flex:1;margin:0;" id="fc-cmp-range" min="5" max="95" value="50" aria-label="Comparison slider">
+        <span data-zh="間接驅動" data-en="Indirect-Drive">間接驅動</span>
+      </div>
+    </div>
+
+    <!-- 6 Application Characteristics -->
+    <div class="fc-grid-3" style="margin-top:22px;">
+      <div class="fc-card-soft"><b style="color:var(--blue);" data-zh="01｜湖泊微浪亦可用" data-en="01 | Lakes &amp; Light Waves">01｜湖泊微浪亦可用</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="不局限於外海巨浪，可放置於湖泊或微浪水域。" data-en="Can be deployed in lakes and calm coastal waters with light waves.">不局限於外海巨浪，可放置於湖泊或微浪水域。</div></div>
+      <div class="fc-card-soft"><b style="color:var(--blue);" data-zh="02｜10° / 200mm 起動" data-en="02 | 10° / 200mm Start">02｜10° / 200mm 起動</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="只需約十度擺幅或 200mm 浪幅高度即可起動。" data-en="Activates at roughly 10° pitch or 200mm wave amplitude.">只需約十度擺幅或 200mm 浪幅高度即可起動。</div></div>
+      <div class="fc-card-soft"><b style="color:var(--blue);" data-zh="03｜內置颱風保護" data-en="03 | Storm Protection">03｜內置颱風保護</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="遇上颱風或巨浪時自動啟動極端天氣保護系統。" data-en="Built-in extreme weather protection activates during typhoons or giant waves.">遇上颱風或巨浪時自動啟動極端天氣保護系統。</div></div>
+      <div class="fc-card-soft"><b style="color:var(--green);" data-zh="04｜全天候密封設計" data-en="04 | All-Weather Sealed">04｜全天候密封設計</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="商業形態全密封包裹，無金屬零件外露受海蝕。" data-en="Commercial hull is sealed all-weather with no exposed metal parts.">商業形態全密封包裹，無金屬零件外露受海蝕。</div></div>
+      <div class="fc-card-soft"><b style="color:var(--green);" data-zh="05｜漂浮免打樁" data-en="05 | Floating, No Piling">05｜漂浮免打樁</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="漂浮式放置，無需固定樁柱，不佔用寶貴陸地空間。" data-en="Floats without heavy supporting shafts, freeing up land space.">漂浮式放置，無需固定樁柱，不佔用寶貴陸地空間。</div></div>
+      <div class="fc-card-soft"><b style="color:var(--green);" data-zh="06｜近岸縮短輸電" data-en="06 | Shorter Transmission">06｜近岸縮短輸電</b><div style="font-size:13px;color:var(--ink-mid);margin-top:4px;" data-zh="可設於碼頭與沙灘等沿海位置，縮短輸電與配電距離。" data-en="Placed near piers and beaches, shortening power transmission and distribution.">可設於碼頭與沙灘等沿海位置，縮短輸電與配電距離。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: HOW IT WORKS + BILINGUAL PRINCIPLE ANIMATION VIDEOS -->
+<section class="fc-sec" id="how">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="核心原理與中英動畫" data-en="Core Mechanism &amp; Animations">核心原理與中英動畫</span>
+    <h2 class="fc-h2" data-zh="先把它存下來，再溫柔地放出去：「間接驅動」四步曲" data-en="Buffer First, Release Smoothly: The 4-Step Indirect Drive">先把它存下來，再溫柔地放出去：「間接驅動」四步曲</h2>
+    <p class="fc-lead" data-zh="與其用長篇術語解釋，不如先看一段原理動畫，再親手點擊下方剖面圖的每個環節。每一個部件的存在，都是為了讓海浪繼續做自己擅長的事，而發電機只管平穩轉動。" data-en="Start with the animated walkthrough in Chinese or English, then click through the interactive cutaway below to see how every internal mechanism isolates wave irregularity from steady generation.">與其用長篇術語解釋，不如先看一段原理動畫，再親手點擊下方剖面圖的每個環節。每一個部件的存在，都是為了讓海浪繼續做自己擅長的事，而發電機只管平穩轉動。</p>
+
+    <!-- Bilingual Animation Video Switcher -->
+    <div class="fc-card" style="margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="fc-chips">
+          <button type="button" class="fc-chip is-on" id="fc-vid-zh" data-zh="▶ 原理動畫（中文版）" data-en="▶ Animation (Chinese)">▶ 原理動畫（中文版）</button>
+          <button type="button" class="fc-chip" id="fc-vid-en" data-zh="▶ 原理動畫（英文版）" data-en="▶ Animation (English)">▶ 原理動畫（英文版）</button>
+        </div>
+        <a id="fc-vid-ext" href="https://youtu.be/J9v4qvymVqs" target="_blank" rel="noopener noreferrer" class="fc-btn fc-btn-outline" style="padding:6px 13px;font-size:12px;" data-zh="若畫面無法內嵌，按此直接於 YouTube 觀看 ↗" data-en="Open directly on YouTube if embed is restricted ↗">若畫面無法內嵌，按此直接於 YouTube 觀看 ↗</a>
+      </div>
+      <div class="fc-video-frame">
+        <iframe id="fc-anim-iframe" src="https://www.youtube.com/embed/J9v4qvymVqs?rel=0" title="FCWG Principle Animation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:8px;" data-zh="小貼士：若你直接在電腦以本機檔案打開網頁，瀏覽器有時會限制 YouTube 內嵌播放；放上 Google 協作平台後通常可正常播放，亦可隨時按右上按鈕跳至 YouTube 觀看。" data-en="Tip: Local file previews sometimes restrict YouTube embeds; hosting on Google Sites normally plays inline, or use the direct YouTube button above.">小貼士：若你直接在電腦以本機檔案打開網頁，瀏覽器有時會限制 YouTube 內嵌播放；放上 Google 協作平台後通常可正常播放，亦可隨時按右上按鈕跳至 YouTube 觀看。</div>
+    </div>
+
+    <!-- Interactive 4-Step SVG Cutaway -->
+    <div class="fc-card" id="fc-how-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 class="fc-h3" style="margin:0;" data-zh="互動式機械剖面圖（點擊步驟高亮運轉）" data-en="Interactive Cross-Section (Click Steps to Highlight)">互動式機械剖面圖（點擊步驟高亮運轉）</h3>
+        <button type="button" class="fc-chip is-eco is-on" id="fc-how-auto" data-zh="自動輪播：開" data-en="Auto Play: ON">自動輪播：開</button>
+      </div>
+      <div class="fc-steps">
+        <button type="button" class="fc-step-btn is-active" data-step="0"><b>STEP 1</b><span data-zh="動力增強系統" data-en="Power Boosting">動力增強系統</span></button>
+        <button type="button" class="fc-step-btn" data-step="1"><b>STEP 2</b><span data-zh="機械變頻技術" data-en="Freq. Conversion">機械變頻技術</span></button>
+        <button type="button" class="fc-step-btn" data-step="2"><b>STEP 3</b><span data-zh="重心轉移與儲能" data-en="CoG &amp; Storage">重心轉移與儲能</span></button>
+        <button type="button" class="fc-step-btn" data-step="3"><b>STEP 4</b><span data-zh="低速發電機輸出" data-en="Low-RPM Output">低速發電機輸出</span></button>
+      </div>
+      <div class="fc-svg-box" id="fc-how-svgwrap">
+        <svg viewBox="0 0 820 270" role="img" aria-label="Indirect drive wave generator cutaway diagram">
+          <rect x="20" y="20" width="780" height="230" rx="115" fill="#fff7d1" stroke="#e0ad00" stroke-width="5"/>
+          <rect x="40" y="40" width="740" height="190" rx="95" fill="#f7fbfe" stroke="#9ec5e3" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="410" y="59" text-anchor="middle" fill="#0b5e9c" font-size="11.5" font-weight="700" id="fc-svg-shell">全天候密封浮波外殼（無金屬零件外露）</text>
+          <line x1="215" y1="150" x2="290" y2="150" stroke="#0b5e9c" stroke-width="4" class="fc-flow"/>
+          <line x1="375" y1="150" x2="445" y2="150" stroke="#138a60" stroke-width="4" class="fc-flow"/>
+          <line x1="548" y1="150" x2="620" y2="150" stroke="#138a60" stroke-width="4" class="fc-flow"/>
+          <g class="fc-node is-hi" id="fc-hn-0">
+            <g class="fc-rock">
+              <path d="M85 182 Q155 205 225 182" fill="none" stroke="#0f7cc3" stroke-width="6" stroke-linecap="round"/>
+              <rect x="108" y="122" width="94" height="52" rx="10" fill="#0f7cc3"/>
+              <line x1="155" y1="90" x2="155" y2="124" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="155" cy="148" r="10" fill="#ffd94a"/>
+            </g>
+            <text x="155" y="216" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="700">1. 200mm / 10°</text>
+          </g>
+          <g class="fc-node" id="fc-hn-1">
+            <g class="fc-rot-ccw">
+              <circle cx="330" cy="150" r="42" fill="#e6f2fb" stroke="#0b5e9c" stroke-width="5"/>
+              <line x1="292" y1="150" x2="368" y2="150" stroke="#0b5e9c" stroke-width="4"/>
+              <line x1="330" y1="112" x2="330" y2="188" stroke="#0b5e9c" stroke-width="4"/>
+              <circle cx="330" cy="150" r="12" fill="#0b5e9c"/>
+            </g>
+            <text x="330" y="216" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="700" id="fc-svg-s2">2. 變頻調控</text>
+          </g>
+          <g class="fc-node" id="fc-hn-2">
+            <path d="M446 105 L460 112 L446 120 L460 128 L446 136 L460 144" fill="none" stroke="#dc2626" stroke-width="4"/>
+            <g class="fc-rot-cw">
+              <circle cx="495" cy="150" r="45" fill="#ecfaf4" stroke="#138a60" stroke-width="9"/>
+              <circle cx="495" cy="150" r="15" fill="#138a60"/>
+              <line x1="454" y1="150" x2="536" y2="150" stroke="#0d6a47" stroke-width="4"/>
+              <line x1="495" y1="109" x2="495" y2="191" stroke="#0d6a47" stroke-width="4"/>
+            </g>
+            <text x="495" y="216" text-anchor="middle" fill="#0d6a47" font-size="12" font-weight="700" id="fc-svg-s3">3. 彈簧飛輪儲能</text>
+          </g>
+          <g class="fc-node" id="fc-hn-3">
+            <rect x="620" y="106" width="114" height="88" rx="14" fill="#0b5e9c"/>
+            <circle cx="677" cy="150" r="24" fill="#10b981"/>
+            <path d="M674 134 L665 152 L676 152 L672 167 L689 147 L678 147 Z" fill="#fff7d1"/>
+            <line x1="734" y1="150" x2="778" y2="150" stroke="#10b981" stroke-width="6" class="fc-flow"/>
+            <text x="677" y="216" text-anchor="middle" fill="#0b5e9c" font-size="12" font-weight="700" id="fc-svg-s4">4. 18/36極發電機</text>
+          </g>
+        </svg>
+      </div>
+      <div class="fc-note" style="margin-top:14px;border-left-color:var(--blue);background:#f4f9fc;color:var(--ink);">
+        <h4 id="fc-ex-t" style="margin:0 0 5px 0;font-size:15.5px;color:var(--blue);"></h4>
+        <p id="fc-ex-d" style="margin:0 0 8px 0;font-size:13.5px;color:var(--ink-mid);"></p>
+        <span id="fc-ex-a" style="display:inline-block;background:#e6f7f0;color:#0d6a47;border:1px solid #b4e8d2;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;"></span>
+      </div>
+
+      <div class="fc-grid-4" style="margin-top:16px;">
+        <div class="fc-card-soft"><b style="font-size:12.5px;color:var(--blue);" data-zh="升降測試台" data-en="Elevating Test Rig">升降測試台</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="模擬起伏高度與周期" data-en="Simulates heave &amp; cycles">模擬起伏高度與周期</div></div>
+        <div class="fc-card-soft"><b style="font-size:12.5px;color:var(--blue);" data-zh="2kW 變頻馬達＋扭矩儀" data-en="2kW Motor &amp; Torque Meter">2kW 變頻馬達＋扭矩儀</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="校驗力矩與轉速輸出" data-en="Measures torque &amp; RPM">校驗力矩與轉速輸出</div></div>
+        <div class="fc-card-soft"><b style="font-size:12.5px;color:var(--blue);" data-zh="1kW（18/36 極）發電機" data-en="1kW 18/36-Pole Gen.">1kW（18/36 極）發電機</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="另備 30–150W 微型發電機" data-en="Plus 30–150W mini units">另備 30–150W 微型發電機</div></div>
+        <div class="fc-card-soft"><b style="font-size:12.5px;color:var(--blue);" data-zh="功率評估儀表" data-en="Output Test Gear">功率評估儀表</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="電流表、電壓表、可變電阻" data-en="Ammeter, voltmeter, load">電流表、電壓表、可變電阻</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: DUAL FORM REAL PHOTOS + 3D PERSPECTIVE INSPECTOR -->
+<section class="fc-sec fc-sec-soft" id="forms">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="形態對照與合規說明" data-en="Real Hardware &amp; Compliance">形態對照與合規說明</span>
+    <h2 class="fc-h2" data-zh="為什麼這一套，現在偏偏要架在一艘紅船上？" data-en="Why Is the Latest Test Rig Sitting on a Boat—Not Inside a Buoy?">為什麼這一套，現在偏偏要架在一艘紅船上？</h2>
+
+    <div class="fc-warn-banner">
+      <h3 data-zh="⚠️ 先說清楚：船載開架模型，從來不是我們最終想賣的產品" data-en="⚠️ To Be Clear: The Boat-Mounted Open Frame Is NOT Our Final Commercial Product">⚠️ 先說清楚：船載開架模型，從來不是我們最終想賣的產品</h3>
+      <p data-zh="大埔魚排見到的船載高架機組（鍍鋅鋼框、白色帆布頂棚、垂直彈簧軸與鏈條傳動），是為了符合現行香港海事法例要求而製作的臨時可行性驗證模型，證明機組隨浪起伏可以運作。但海洋從不客氣——任何金屬零件露天暴露於海水與鹽霧之下，時間久了必然生鏽侵蝕。真正的商業目標形態，是將整個發電機組收進右邊那種圓形／圓筒形全密封浮波（浮筒）之內，全天候密封防護，才稱得上長久耐用。" data-en="The boat-mounted frame seen at Tai Po Fish Farm exists strictly to comply with current Hong Kong marine regulations while proving feasibility on real water. The sea is unforgiving—exposed steel, springs, and chains corrode under salt spray. Our true commercial target is the circular/cylindrical fully sealed buoy shown on the right, keeping every mechanical part sealed against weather and seawater.">大埔魚排見到的船載高架機組（鍍鋅鋼框、白色帆布頂棚、垂直彈簧軸與鏈條傳動），是為了符合現行香港海事法例要求而製作的臨時可行性驗證模型，證明機組隨浪起伏可以運作。但海洋從不客氣——任何金屬零件露天暴露於海水與鹽霧之下，時間久了必然生鏽侵蝕。真正的商業目標形態，是將整個發電機組收進右邊那種圓形／圓筒形全密封浮波（浮筒）之內，全天候密封防護，才稱得上長久耐用。</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div class="fc-chips">
+        <button type="button" class="fc-chip is-on" id="fc-form-view-photo" data-zh="真實實物相片對照" data-en="Real Hardware Photos">真實實物相片對照</button>
+        <button type="button" class="fc-chip" id="fc-form-view-3d" data-zh="互動 3D 結構透視" data-en="Interactive 3D Perspective">互動 3D 結構透視</button>
+      </div>
+      <div id="fc-3d-ctrl-wrap" style="display:none;align-items:center;gap:8px;font-size:12px;color:var(--ink-mid);font-weight:700;">
+        <span data-zh="旋轉視角" data-en="Rotate Angle">旋轉視角</span>
+        <input type="range" id="fc-3d-yaw" min="-30" max="30" value="0" style="width:150px;accent-color:var(--blue);cursor:pointer;" aria-label="3D rotation angle">
+        <span id="fc-3d-deg">0°</span>
+      </div>
+    </div>
+
+    <!-- Real Photo Comparison -->
+    <div id="fc-panel-photo" class="fc-grid-2">
+      <div class="fc-card" style="border-color:#f0b254;background:#fffdf8;">
+        <span class="fc-tag fc-tag-warn" data-zh="過渡驗證模型｜非最終商業形態" data-en="Validation Model | NOT Final Form">過渡驗證模型｜非最終商業形態</span>
+        <h3 class="fc-h3" style="color:#9a4d04;" data-zh="船載合規測試模型實物（大埔魚排）" data-en="Boat-Mounted Compliance Prototype">船載合規測試模型實物（大埔魚排）</h3>
+        <div class="fc-photo-frame" data-lb="boat">
+          <img id="fc-img-boat-main" src="" alt="船載合規測試模型實物" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入實物圖片" data-en="Image could not load">未能載入實物圖片</b><a id="fc-fb-boat" href="#" target="_blank" rel="noopener noreferrer" data-zh="按此直接開啟原圖 ↗" data-en="Open image URL directly ↗">按此直接開啟原圖 ↗</a></div>
+        </div>
+        <div class="fc-chips" style="margin-top:10px;">
+          <button type="button" class="fc-chip is-storm is-on" id="fc-boat-pic-1" data-zh="船載模型實物（舊拍）" data-en="Boat Rig (Photo A)">船載模型實物（舊拍）</button>
+          <button type="button" class="fc-chip is-storm" id="fc-boat-pic-2" data-zh="最新實圖（img_0085）" data-en="Latest Photo (img_0085)">最新實圖（img_0085）</button>
+        </div>
+        <p style="font-size:13px;color:#78350f;margin:10px 0 0 0;" data-zh="點擊相片放大檢視。露天金屬機架與傳動部件只作符合海事法例之可行性測試，長期暴露於海上易受海水與鹽霧侵蝕。" data-en="Click photo to enlarge. Exposed steel frame and drive parts exist only for legal compliance testing and would corrode at sea if left unsealed.">點擊相片放大檢視。露天金屬機架與傳動部件只作符合海事法例之可行性測試，長期暴露於海上易受海水與鹽霧侵蝕。</p>
+      </div>
+
+      <div class="fc-card" style="border-color:#6ed0a8;background:#f8fefb;">
+        <span class="fc-tag fc-tag-new" data-zh="最終目標｜100% 全天候密封保護" data-en="Target Form | All-Weather Sealed">最終目標｜100% 全天候密封保護</span>
+        <h3 class="fc-h3" style="color:#0d6a47;" data-zh="圓形／圓筒形全密封浮波實物" data-en="Circular / Cylindrical Sealed Buoy">圓形／圓筒形全密封浮波實物</h3>
+        <div class="fc-photo-frame" data-lb="buoy">
+          <img id="fc-img-buoy-main" src="" alt="圓形／圓筒形全密封浮波實物" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入實物圖片" data-en="Image could not load">未能載入實物圖片</b><a id="fc-fb-buoy" href="#" target="_blank" rel="noopener noreferrer" data-zh="按此直接開啟原圖 ↗" data-en="Open image URL directly ↗">按此直接開啟原圖 ↗</a></div>
+        </div>
+        <div class="fc-hotspot-list">
+          <span class="fc-hs is-ok" data-zh="全天候密封外殼" data-en="Sealed Hull">全天候密封外殼</span>
+          <span class="fc-hs is-ok" data-zh="無金屬零件外露" data-en="Zero Exposed Metal">無金屬零件外露</span>
+          <span class="fc-hs is-ok" data-zh="防海水及鹽霧侵蝕" data-en="Anti-Corrosion">防海水及鹽霧侵蝕</span>
+          <span class="fc-hs is-ok" data-zh="內置颱風保護" data-en="Storm Protection">內置颱風保護</span>
+        </div>
+        <p style="font-size:13px;color:#14563d;margin:10px 0 0 0;" data-zh="點擊相片放大檢視。把核心變頻機構、飛輪與發電機完整封裝於密封浮波或浮筒內，才是應對海上鹽霧與惡劣天氣的正解。" data-en="Click photo to enlarge. Enclosing the frequency converter, flywheel, and generator inside a sealed buoy/cylinder is the proper defense against marine corrosion.">點擊相片放大檢視。把核心變頻機構、飛輪與發電機完整封裝於密封浮波或浮筒內，才是應對海上鹽霧與惡劣天氣的正解。</p>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Perspective Comparison -->
+    <div id="fc-panel-3d" style="display:none;">
+      <div class="fc-3d-stage">
+        <div class="fc-3d-card is-warn-card" id="fc-3d-left">
+          <span class="fc-tag fc-tag-warn" data-zh="大埔魚排船載驗證（非最終版）" data-en="Tai Po Boat Validation (NOT Final)">大埔魚排船載驗證（非最終版）</span>
+          <svg viewBox="0 0 420 230" width="100%" aria-label="Boat mounted validation schematic">
+            <rect x="0" y="0" width="420" height="230" rx="12" fill="#f7f9fb"/>
+            <path d="M0 175 Q70 165 140 175 T280 175 T420 175 L420 230 L0 230 Z" fill="#b7d7ec"/>
+            <polygon points="55,155 365,148 345,186 72,188" fill="#c82333" stroke="#7f1d1d" stroke-width="2"/>
+            <rect x="135" y="60" width="8" height="94" fill="#94a3b8" stroke="#475569"/>
+            <rect x="188" y="60" width="8" height="94" fill="#94a3b8" stroke="#475569"/>
+            <rect x="242" y="60" width="8" height="94" fill="#94a3b8" stroke="#475569"/>
+            <rect x="295" y="60" width="8" height="94" fill="#94a3b8" stroke="#475569"/>
+            <rect x="128" y="102" width="182" height="7" fill="#64748b"/>
+            <path d="M120 62 Q218 46 318 62 L316 70 Q218 55 122 70 Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.5"/>
+            <line x1="165" y1="68" x2="165" y2="145" stroke="#334155" stroke-width="3"/>
+            <line x1="218" y1="68" x2="218" y2="145" stroke="#334155" stroke-width="3"/>
+            <circle cx="272" cy="138" r="14" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+            <circle cx="66" cy="166" r="9" fill="#1f2937"/><circle cx="358" cy="160" r="8" fill="#1f2937"/>
+            <text x="210" y="212" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700" id="fc-3d-lbl-l">⚠️ 露天金屬構件・僅作海事法例合規測試</text>
+          </svg>
+          <div class="fc-hotspot-list">
+            <span class="fc-hs is-warn" data-zh="鍍鋅鋼開架" data-en="Open Steel Frame">鍍鋅鋼開架</span>
+            <span class="fc-hs is-warn" data-zh="垂直彈簧軸外露" data-en="Exposed Spring Shafts">垂直彈簧軸外露</span>
+            <span class="fc-hs is-warn" data-zh="鏈條傳動易鏽蝕" data-en="Corrosion-Prone Chains">鏈條傳動易鏽蝕</span>
+          </div>
+        </div>
+        <div class="fc-3d-card is-ok-card" id="fc-3d-right">
+          <span class="fc-tag fc-tag-new" data-zh="目標商業形態（全密封浮波／浮筒）" data-en="Target Commercial Sealed Buoy">目標商業形態（全密封浮波／浮筒）</span>
+          <svg viewBox="0 0 420 230" width="100%" aria-label="Sealed cylindrical buoy schematic">
+            <rect x="0" y="0" width="420" height="230" rx="12" fill="#eef9f5"/>
+            <path d="M0 155 Q70 144 140 155 T280 155 T420 155 L420 230 L0 230 Z" fill="#1282c4" opacity=".88"/>
+            <ellipse cx="210" cy="128" rx="95" ry="74" fill="#f5c418" stroke="#b78a00" stroke-width="3"/>
+            <ellipse cx="210" cy="96" rx="76" ry="26" fill="#ffdf5c" opacity=".85"/>
+            <rect x="148" y="96" width="124" height="62" rx="18" fill="#e8f5fe" stroke="#0b5e9c" stroke-width="2.5"/>
+            <path d="M166 106 L176 113 L166 120 L176 127 L166 134 L176 141" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+            <circle cx="210" cy="127" r="19" fill="none" stroke="#138a60" stroke-width="6"/>
+            <circle cx="248" cy="128" r="14" fill="#0b5e9c"/>
+            <path d="M210 202 Q235 215 290 222" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6 4"/>
+            <text x="210" y="218" text-anchor="middle" fill="#e6fffa" font-size="11.5" font-weight="700" id="fc-3d-lbl-r">✓ 全密封防腐浮殼・無金屬外露</text>
+          </svg>
+          <div class="fc-hotspot-list">
+            <span class="fc-hs is-ok" data-zh="密封防腐外殼" data-en="Sealed Hull">密封防腐外殼</span>
+            <span class="fc-hs is-ok" data-zh="內置飛輪與變頻" data-en="Internal Flywheel">內置飛輪與變頻</span>
+            <span class="fc-hs is-ok" data-zh="海底電纜輸出" data-en="Subsea Cable">海底電纜輸出</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: FIELD ARCHIVE, LATEST PHOTOS & DEMO VIDEOS -->
+<section class="fc-sec" id="archive">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="實海檔案與影像紀錄" data-en="Field Archive &amp; Video Logs">實海檔案與影像紀錄</span>
+    <h2 class="fc-h2" data-zh="沒有剪輯特效的海邊紀錄：相片、實測片段與 T1–T3 樣機" data-en="Unfiltered Coastal Records: Photos, Sea Tests &amp; T1–T3 Demos">沒有剪輯特效的海邊紀錄：相片、實測片段與 T1–T3 樣機</h2>
+    <p class="fc-lead" data-zh="以下為最新上傳的實物相片，以及早期 T1、T2、T3 樣機於水池與海灘實測的 YouTube 紀錄。點擊任何相片即可全螢幕放大檢視。" data-en="Latest hardware photos alongside archived T1, T2, and T3 tank and beach test videos on YouTube. Click any photo to enlarge.">以下為最新上傳的實物相片，以及早期 T1、T2、T3 樣機於水池與海灘實測的 YouTube 紀錄。點擊任何相片即可全螢幕放大檢視。</p>
+
+    <div class="fc-grid-4">
+      <div class="fc-card" style="padding:12px;">
+        <div class="fc-photo-frame" data-lb="latest">
+          <img id="fc-arch-latest" src="" alt="最新實測圖片 img_0085" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入最新圖片" data-en="Image unavailable">未能載入最新圖片</b><a id="fc-fb-latest" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟原圖 ↗" data-en="Open URL ↗">開啟原圖 ↗</a></div>
+        </div>
+        <span class="fc-tag fc-tag-new" style="margin-top:10px;" data-zh="最新圖" data-en="Latest">最新圖</span>
+        <div style="font-size:13px;font-weight:700;" data-zh="最新實拍紀錄（img_0085）" data-en="Latest Field Photo (img_0085)">最新實拍紀錄（img_0085）</div>
+      </div>
+
+      <div class="fc-card" style="padding:12px;">
+        <div class="fc-photo-frame" data-lb="buoy">
+          <img id="fc-arch-buoy" src="" alt="圓形／圓筒形全密封浮波實物" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入浮波實物圖" data-en="Image unavailable">未能載入浮波實物圖</b><a id="fc-fb-buoy2" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟原圖 ↗" data-en="Open URL ↗">開啟原圖 ↗</a></div>
+        </div>
+        <span class="fc-tag fc-tag-new" style="margin-top:10px;background:var(--blue);" data-zh="商業目標形態" data-en="Target Buoy">商業目標形態</span>
+        <div style="font-size:13px;font-weight:700;" data-zh="圓形／圓筒形全密封浮波實物" data-en="Sealed Cylindrical Buoy Hardware">圓形／圓筒形全密封浮波實物</div>
+      </div>
+
+      <div class="fc-card" style="padding:12px;">
+        <div class="fc-photo-frame" data-lb="boat">
+          <img id="fc-arch-boat" src="" alt="船載合規測試模型實物" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入船載模型圖" data-en="Image unavailable">未能載入船載模型圖</b><a id="fc-fb-boat2" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟原圖 ↗" data-en="Open URL ↗">開啟原圖 ↗</a></div>
+        </div>
+        <span class="fc-tag fc-tag-warn" style="margin-top:10px;" data-zh="合規測試・非最終版" data-en="Compliance Test">合規測試・非最終版</span>
+        <div style="font-size:13px;font-weight:700;" data-zh="船載合規測試模型實物" data-en="Boat-Mounted Validation Rig">船載合規測試模型實物</div>
+      </div>
+
+      <div class="fc-card" style="padding:12px;">
+        <div class="fc-photo-frame" data-lb="founder">
+          <img id="fc-arch-founder" src="" alt="袁潤輝工作照" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback"><b data-zh="未能載入工作照" data-en="Image unavailable">未能載入工作照</b><a id="fc-fb-founder2" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟原圖 ↗" data-en="Open URL ↗">開啟原圖 ↗</a></div>
+        </div>
+        <span class="fc-tag" style="margin-top:10px;background:var(--blue-pale);color:var(--blue);" data-zh="創辦人" data-en="Founder">創辦人</span>
+        <div style="font-size:13px;font-weight:700;" data-zh="袁潤輝先生工作實拍" data-en="Yuen Yun Fai at Work">袁潤輝先生工作實拍</div>
+      </div>
+    </div>
+
+    <div class="fc-grid-4" style="margin-top:16px;">
+      <div class="fc-card-soft">
+        <b style="color:var(--blue);font-size:13.5px;" data-zh="T1 + T2 樣機示範（中文）" data-en="T1 + T2 Demo (Chinese)">T1 + T2 樣機示範（中文）</b>
+        <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 10px 0;" data-zh="水池測試原型 T1 及透明結構測試版 T2 運作示範。" data-en="Tank test prototype T1 and transparent test rig T2.">水池測試原型 T1 及透明結構測試版 T2 運作示範。</p>
+        <a href="https://www.youtube.com/watch?v=2WrXsiDDw3Y&t=4s" target="_blank" rel="noopener noreferrer" class="fc-btn fc-btn-outline" style="padding:6px 12px;font-size:12px;" data-zh="觀看影片 ↗" data-en="Watch ↗">觀看影片 ↗</a>
+      </div>
+      <div class="fc-card-soft">
+        <b style="color:var(--blue);font-size:13.5px;" data-zh="T1 + T2 樣機示範（英文）" data-en="T1 + T2 Demo (English)">T1 + T2 樣機示範（英文）</b>
+        <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 10px 0;" data-zh="英文解說版本，方便海外投資與技術伙伴審閱。" data-en="English-narrated T1 &amp; T2 demonstration.">英文解說版本，方便海外投資與技術伙伴審閱。</p>
+        <a href="https://www.youtube.com/watch?v=YlOiQMSIov4&t=3s" target="_blank" rel="noopener noreferrer" class="fc-btn fc-btn-outline" style="padding:6px 12px;font-size:12px;" data-zh="觀看影片 ↗" data-en="Watch ↗">觀看影片 ↗</a>
+      </div>
+      <div class="fc-card-soft">
+        <b style="color:var(--blue);font-size:13.5px;" data-zh="T3 雙浮體海灘夜測（英文）" data-en="T3 Beach Night Test (EN)">T3 雙浮體海灘夜測（英文）</b>
+        <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 10px 0;" data-zh="黃色流線雙浮體 T3 於海邊夜間實測及點燈紀錄。" data-en="Yellow catamaran-style T3 night test on the beach.">黃色流線雙浮體 T3 於海邊夜間實測及點燈紀錄。</p>
+        <a href="https://www.youtube.com/watch?v=Em9n66PLlc4&t=12s" target="_blank" rel="noopener noreferrer" class="fc-btn fc-btn-outline" style="padding:6px 12px;font-size:12px;" data-zh="觀看影片 ↗" data-en="Watch ↗">觀看影片 ↗</a>
+      </div>
+      <div class="fc-card-soft" style="border-color:#f0b254;background:#fffbf2;">
+        <b style="color:#9a4d04;font-size:13.5px;" data-zh="大埔魚排船載實拍（11 秒）" data-en="Tai Po Sea Clip (11s)">大埔魚排船載實拍（11 秒）</b>
+        <p style="font-size:12.5px;color:#78350f;margin:6px 0 10px 0;" data-zh="原檔 IMG_0073.mov：紅艇連高架模型停泊於平靜魚排隨微浪輕擺。可上載 YouTube 後填入頂部 MEDIA_CONFIG。" data-en="IMG_0073.mov: moored red boat rig swaying gently at Tai Po fish farm. Paste YouTube URL in MEDIA_CONFIG when uploaded.">原檔 IMG_0073.mov：紅艇連高架模型停泊於平靜魚排隨微浪輕擺。可上載 YouTube 後填入頂部 MEDIA_CONFIG。</p>
+        <span class="fc-tag fc-tag-warn" style="margin:0;" id="fc-taipo-vid-slot" data-zh="待綁定影片連結" data-en="Link Slot Ready">待綁定影片連結</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: APPLICATIONS, ROI CALCULATOR, GLOBAL TARIFF CHART & 5-YR COMPOUNDING -->
+<section class="fc-sec fc-sec-soft" id="roi">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="數據透明試算（引用項目附件）" data-en="Transparent Data &amp; ROI Suite">數據透明試算（引用項目附件）</span>
+    <h2 class="fc-h2" data-zh="談理想，更要算清帳目：三大應用、全球電價與五年推演" data-en="Idealism Meets Arithmetic: 3 Cases, Global Tariffs &amp; 5-Year Model">談理想，更要算清帳目：三大應用、全球電價與五年推演</h2>
+    <p class="fc-lead" data-zh="所有數字均直接對應你提供的《應用模式三個例子 V1.pdf》、《82 盈利模式經營海上發電場 V2.xlsx》及《74／75 全球產品出售雙贏方案數據表》。假設與理論前提已如實標明，供潛在客戶與投資者自行調校。" data-en="Every figure pulls directly from your uploaded application PDF and Excel V2/V4/V5 sheets, with theoretical assumptions stated openly so partners and investors can stress-test scenarios.">所有數字均直接對應你提供的《應用模式三個例子 V1.pdf》、《82 盈利模式經營海上發電場 V2.xlsx》及《74／75 全球產品出售雙贏方案數據表》。假設與理論前提已如實標明，供潛在客戶與投資者自行調校。</p>
+
+    <div class="fc-tabs">
+      <button type="button" class="fc-tab-btn is-active" data-rtab="cases" data-zh="① 單機應用與回本期計算機" data-en="① Unit Cases &amp; Payback">① 單機應用與回本期計算機</button>
+      <button type="button" class="fc-tab-btn" data-rtab="global" data-zh="② 20 年發電場與全球電價圖" data-en="② 20-Yr Farm &amp; Global Rates">② 20 年發電場與全球電價圖</button>
+      <button type="button" class="fc-tab-btn" data-rtab="compound" data-zh="③ 5 年複式再投資推演（V5／V4）" data-en="③ 5-Yr Compounding (V5/V4)">③ 5 年複式再投資推演（V5／V4）</button>
+    </div>
+
+    <!-- TAB 1: 3 CASES + CALCULATOR -->
+    <div class="fc-tab-pane is-active" id="fc-rtab-cases">
+      <div class="fc-grid-3" style="margin-bottom:16px;">
+        <button type="button" class="fc-card fc-case-btn" data-case="pier" style="text-align:left;cursor:pointer;border:2px solid var(--green);background:#f2fcf7;">
+          <b style="color:#0d6a47;font-size:14px;" data-zh="例 1｜碼頭公共照明" data-en="Case 1 | Pier Lighting">例 1｜碼頭公共照明</b>
+          <div style="font-size:12.5px;color:var(--ink-mid);margin-top:4px;" data-zh="3kW × 1 台｜HK$80,000｜20 支 300W 燈 × 10h = 60 kWh/日" data-en="1 × 3kW | HK$80k | 20×300W × 10h = 60 kWh/d">3kW × 1 台｜HK$80,000｜20 支 300W 燈 × 10h = 60 kWh/日</div>
+          <div style="font-size:15px;font-weight:800;color:var(--blue);margin-top:6px;" data-zh="約 1,600 日（4.38 年）" data-en="~1,600 days (4.38 yrs)">約 1,600 日（4.38 年）</div>
+        </button>
+        <button type="button" class="fc-card fc-case-btn" data-case="hotel" style="text-align:left;cursor:pointer;border:2px solid var(--line);">
+          <b style="color:var(--blue);font-size:14px;" data-zh="例 2｜渡假酒店列陣" data-en="Case 2 | Resort Hotel Array">例 2｜渡假酒店列陣</b>
+          <div style="font-size:12.5px;color:var(--ink-mid);margin-top:4px;" data-zh="10kW × 17 台｜HK$340 萬｜100 房＋設施 = 4,000 kWh/日" data-en="17 × 10kW | HK$3.4M | 100 rooms + fac. = 4,000 kWh/d">10kW × 17 台｜HK$340 萬｜100 房＋設施 = 4,000 kWh/日</div>
+          <div style="font-size:15px;font-weight:800;color:var(--blue);margin-top:6px;" data-zh="約 869 日（2.38 年）" data-en="~869 days (2.38 yrs)">約 869 日（2.38 年）</div>
+        </button>
+        <button type="button" class="fc-card fc-case-btn" data-case="home" style="text-align:left;cursor:pointer;border:2px solid var(--line);">
+          <b style="color:var(--blue);font-size:14px;" data-zh="例 3｜沿海住戶＋電動車" data-en="Case 3 | Coastal Home + EV">例 3｜沿海住戶＋電動車</b>
+          <div style="font-size:12.5px;color:var(--ink-mid);margin-top:4px;" data-zh="5kW × 1 台｜HK$150,000｜4 人＋EV = 110 kWh/日" data-en="1 × 5kW | HK$150k | 4 ppl + EV = 110 kWh/d">5kW × 1 台｜HK$150,000｜4 人＋EV = 110 kWh/日</div>
+          <div style="font-size:15px;font-weight:800;color:var(--blue);margin-top:6px;" data-zh="約 1,363–1,364 日（3.74 年）" data-en="~1,364 days (3.74 yrs)">約 1,363–1,364 日（3.74 年）</div>
+        </button>
+      </div>
+
+      <div class="fc-card">
+        <div class="fc-grid-2">
+          <div>
+            <div class="fc-field">
+              <label><span data-zh="機組規格" data-en="Generator Class">機組規格</span><span id="fc-r-lbl-spec">3 kW</span></label>
+              <select id="fc-r-spec">
+                <option value="3" data-zh="3 kW（參考單價 HK$80,000／額定日產 72 kWh）" data-en="3 kW (HK$80,000 / 72 kWh/d rated)">3 kW（參考單價 HK$80,000／額定日產 72 kWh）</option>
+                <option value="5" data-zh="5 kW（參考單價 HK$150,000／額定日產 120 kWh）" data-en="5 kW (HK$150,000 / 120 kWh/d rated)">5 kW（參考單價 HK$150,000／額定日產 120 kWh）</option>
+                <option value="10" data-zh="10 kW（參考單價 HK$200,000／額定日產 240 kWh）" data-en="10 kW (HK$200,000 / 240 kWh/d rated)">10 kW（參考單價 HK$200,000／額定日產 240 kWh）</option>
+              </select>
+            </div>
+            <div class="fc-field">
+              <label><span data-zh="機組數量" data-en="Units">機組數量</span><span id="fc-r-lbl-qty">1 台</span></label>
+              <input type="range" class="fc-range" id="fc-r-qty" min="1" max="30" value="1">
+            </div>
+            <div class="fc-field">
+              <label><span data-zh="快速套用參考地區電價（Excel 82）" data-en="Reference Tariff Preset (Excel 82)">快速套用參考地區電價（Excel 82）</span></label>
+              <select id="fc-r-region"></select>
+            </div>
+            <div class="fc-field">
+              <label><span data-zh="自訂電費單價（HK$/kWh）" data-en="Custom Tariff (HK$/kWh)">自訂電費單價（HK$/kWh）</span><span id="fc-r-lbl-rate">HK$1.00</span></label>
+              <input type="range" class="fc-range" id="fc-r-rate" min="0.50" max="3.20" step="0.01" value="1.00">
+            </div>
+            <div class="fc-note" id="fc-r-desc" style="border-left-color:var(--blue);background:#f4f9fc;color:var(--ink-mid);"></div>
+          </div>
+
+          <div>
+            <div class="fc-roi-kpis">
+              <div class="fc-rkpi is-big"><div class="fc-rkpi-l" data-zh="預計回本期（單機購置模式估算）" data-en="Estimated Payback (Unit Purchase)">預計回本期（單機購置模式估算）</div><div class="fc-rkpi-v" id="fc-r-yrs">4.38 年</div></div>
+              <div class="fc-rkpi"><div class="fc-rkpi-l" data-zh="採購總金額" data-en="Total Hardware Cost">採購總金額</div><div class="fc-rkpi-v" id="fc-r-cap">HK$80,000</div></div>
+              <div class="fc-rkpi"><div class="fc-rkpi-l" data-zh="每日理論發電量" data-en="Rated Daily Output">每日理論發電量</div><div class="fc-rkpi-v" id="fc-r-kwh">72 kWh</div></div>
+              <div class="fc-rkpi"><div class="fc-rkpi-l" data-zh="每年淨效益（扣保養）" data-en="Annual Net (after maint.)">每年淨效益（扣保養）</div><div class="fc-rkpi-v" id="fc-r-yrnet">HK$18,250</div></div>
+              <div class="fc-rkpi"><div class="fc-rkpi-l" data-zh="預計回本日數" data-en="Est. Payback Days">預計回本日數</div><div class="fc-rkpi-v" id="fc-r-days">1,600 日</div></div>
+            </div>
+            <div style="margin-top:12px;background:#f7fbfe;border:1px solid var(--line);border-radius:12px;padding:10px;" id="fc-case-svg"></div>
+          </div>
+        </div>
+        <div class="fc-note is-warn" style="margin-top:14px;" data-zh="計算假設說明：應用例 PDF 按每度電 HK$1、每台年保養 HK$3,650（HK$10/日）及額定連續發電量計算（其中例 3 沿海住戶精確為 1,363.6 日／3.74 年，原 PDF 取整列為 1,363 日／3.73 年）。實際產電及回本期會隨海域浪況、儲能損耗與當地電價浮動。" data-en="Assumptions: PDF cases assume HK$1/kWh, HK$3,650/yr maintenance (HK$10/d) per unit, and continuous rated output (Case 3 exact math is 1,363.6 days / 3.74 yrs vs 1,363 d / 3.73 yrs rounded in PDF). Real-world output varies with sea conditions and tariffs.">計算假設說明：應用例 PDF 按每度電 HK$1、每台年保養 HK$3,650（HK$10/日）及額定連續發電量計算（其中例 3 沿海住戶精確為 1,363.6 日／3.74 年，原 PDF 取整列為 1,363 日／3.73 年）。實際產電及回本期會隨海域浪況、儲能損耗與當地電價浮動。</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: GLOBAL 20-YR FARM INFRASTRUCTURE & CHART (EXCEL 82) -->
+    <div class="fc-tab-pane" id="fc-rtab-global">
+      <div class="fc-card" style="margin-bottom:16px;">
+        <h3 class="fc-h3" data-zh="10kW 級發電場 20 年基礎設施與保養一覽表（港元／萬）" data-en="10kW Offshore Farm 20-Year Infrastructure Cost (HK$10,000)">10kW 級發電場 20 年基礎設施與保養一覽表（港元／萬）</h3>
+        <div class="fc-table-wrap">
+          <table class="fc-tbl">
+            <thead>
+              <tr>
+                <th data-zh="項目" data-en="Component">項目</th>
+                <th data-zh="壽命（年）" data-en="Life (yrs)">壽命（年）</th>
+                <th data-zh="首 10 年保養" data-en="Yrs 1–10 Maint.">首 10 年保養</th>
+                <th data-zh="次 10 年保養" data-en="Yrs 11–20 Maint.">次 10 年保養</th>
+                <th data-zh="價格" data-en="Price">價格</th>
+                <th data-zh="安裝費" data-en="Install">安裝費</th>
+                <th data-zh="20 年總數" data-en="20-Yr Total">20 年總數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-zh="海浪發電機" data-en="Wave Generator">海浪發電機</td><td>20</td><td>3.65</td><td>7.30</td><td>20.00</td><td>2.00</td><td>32.95</td></tr>
+              <tr><td data-zh="電纜" data-en="Subsea Cable">電纜</td><td>20</td><td>0</td><td>0</td><td>2.00</td><td>1.00</td><td>3.00</td></tr>
+              <tr><td data-zh="蓄電池（更換一次）" data-en="Battery (×2 sets)">蓄電池（更換一次）</td><td>10</td><td>0.30</td><td>0.30</td><td>4.00 (2+2)</td><td>0</td><td>4.60</td></tr>
+              <tr><td data-zh="控制器（更換一次）" data-en="Controller (×2 sets)">控制器（更換一次）</td><td>10</td><td>0.30</td><td>0.30</td><td>2.00 (1+1)</td><td>0</td><td>2.60</td></tr>
+              <tr class="is-total"><td colspan="6" data-zh="10kW 級發電場 20 年基礎設施及保養總額" data-en="Total 20-Yr Infrastructure &amp; Maintenance (HK$)">10kW 級發電場 20 年基礎設施及保養總額</td><td>43.15 萬（HK$431,500）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fc-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 class="fc-h3" style="margin:0;" data-zh="全球 10 地區回本期橫條圖（點擊國家查看 20 年詳細帳目）" data-en="Global 10-Market Payback Chart (Click Bar for 20-Yr Detail)">全球 10 地區回本期橫條圖（點擊國家查看 20 年詳細帳目）</h3>
+            <div style="font-size:12px;color:var(--ink-muted);" data-zh="越短越快回本；歷史參考電價兌換自 Excel 82（資料來源註記：國際能源網／GlobalPetrolPrices）。" data-en="Shorter bar = faster payback. Historical HK$/kWh reference figures from Excel 82.">越短越快回本；歷史參考電價兌換自 Excel 82（資料來源註記：國際能源網／GlobalPetrolPrices）。</div>
+          </div>
+          <div class="fc-chips">
+            <button type="button" class="fc-chip is-on" id="fc-gl-res" data-zh="民用電價" data-en="Residential">民用電價</button>
+            <button type="button" class="fc-chip" id="fc-gl-com" data-zh="商用電價" data-en="Commercial">商用電價</button>
+          </div>
+        </div>
+        <div id="fc-gl-chart"></div>
+        <div class="fc-note" id="fc-gl-detail" style="margin-top:12px;border-left-color:var(--blue);background:#f4f9fc;color:var(--ink);"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 5-YEAR COMPOUND REINVESTMENT (V5 & V4) -->
+    <div class="fc-tab-pane" id="fc-rtab-compound">
+      <div class="fc-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 class="fc-h3" style="margin:0;" data-zh="售電滾存再購機：5 年複式增長推演" data-en="5-Year Reinvestment Compounding Explorer">售電滾存再購機：5 年複式增長推演</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);" data-zh="假設以每度電 HK$2 出售，每累積足夠金額即增購一台 10kW 機組（日產 240 kWh）。" data-en="Models selling at HK$2/kWh and reinvesting cumulative revenue into each additional 10kW unit (240 kWh/d).">假設以每度電 HK$2 出售，每累積足夠金額即增購一台 10kW 機組（日產 240 kWh）。</div>
+          </div>
+          <div class="fc-chips">
+            <button type="button" class="fc-chip is-on" id="fc-cp-v5" data-zh="V5 方案（HK$240,000／台）" data-en="V5 Plan (HK$240k/unit)">V5 方案（HK$240,000／台）</button>
+            <button type="button" class="fc-chip" id="fc-cp-v4" data-zh="V4 方案（HK$172,800／台）" data-en="V4 Plan (HK$172.8k/unit)">V4 方案（HK$172,800／台）</button>
+          </div>
+        </div>
+        <div class="fc-field">
+          <label><span id="fc-cp-slider-lbl" data-zh="拖曳檢視持有電機數量進程" data-en="Drag to Inspect Unit Growth">拖曳檢視持有電機數量進程</span><span id="fc-cp-cur-lbl">第 21 台</span></label>
+          <input type="range" class="fc-range" id="fc-cp-slider" min="1" max="21" value="21">
+        </div>
+        <div class="fc-grid-4" style="margin-bottom:14px;">
+          <div class="fc-card-soft" style="text-align:center;"><div class="fc-gauge-l" data-zh="累積機組數" data-en="Units Held">累積機組數</div><div class="fc-gauge-v" id="fc-cp-units">21 台</div></div>
+          <div class="fc-card-soft" style="text-align:center;"><div class="fc-gauge-l" data-zh="每日理論售電" data-en="Daily Revenue">每日理論售電</div><div class="fc-gauge-v is-green" id="fc-cp-dayrev">HK$10,080</div></div>
+          <div class="fc-card-soft" style="text-align:center;"><div class="fc-gauge-l" data-zh="對應累積日數／年份" data-en="Elapsed Days / Yr">對應累積日數／年份</div><div class="fc-gauge-v" id="fc-cp-days">1,823 日</div></div>
+          <div class="fc-card-soft" style="text-align:center;"><div class="fc-gauge-l" data-zh="年化售電估算" data-en="Annualized Rev.">年化售電估算</div><div class="fc-gauge-v is-green" id="fc-cp-annrev">HK$3,679,200</div></div>
+        </div>
+        <div id="fc-cp-chart" style="background:#f7fbfe;border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;"></div>
+        <div class="fc-note is-warn" id="fc-cp-note" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: GRID ARCHITECTURE & 6 DERIVATIVE GREEN INDUSTRIES -->
+<section class="fc-sec" id="grid">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="系統架構與衍生產業" data-en="Grid Layout &amp; Green Ecosystem">系統架構與衍生產業</span>
+    <h2 class="fc-h2" data-zh="從一盞碼頭燈，到一片「零電費」的沿岸生態圈" data-en="From a Single Pier Lamp to a Low-Cost Coastal Ecosystem">從一盞碼頭燈，到一片「零電費」的沿岸生態圈</h2>
+
+    <div class="fc-card" style="margin-bottom:24px;">
+      <div class="fc-chips" style="margin-bottom:12px;">
+        <button type="button" class="fc-chip is-on" data-gmode="small" data-zh="小型電力自用（住宅／獨立設施）" data-en="Small Self-Use (Home / Pier)">小型電力自用（住宅／獨立設施）</button>
+        <button type="button" class="fc-chip" data-gmode="util" data-zh="大型發電場・售予電力公司" data-en="Large Farm • Sell to Utility">大型發電場・售予電力公司</button>
+        <button type="button" class="fc-chip" data-gmode="direct" data-zh="大型發電場・直售用戶" data-en="Large Farm • Direct to User">大型發電場・直售用戶</button>
+      </div>
+      <div id="fc-grid-svg" class="fc-svg-box"></div>
+      <div style="font-size:12.5px;color:var(--ink-muted);margin-top:8px;" id="fc-grid-caption"></div>
+    </div>
+
+    <h3 class="fc-h3" data-zh="六大上中下游衍生綠色產業（點擊卡片展開說明）" data-en="6 Derivative Green Industries (Click Card to Expand)">六大上中下游衍生綠色產業（點擊卡片展開說明）</h3>
+    <div class="fc-grid-3" id="fc-ind-grid">
+      <div class="fc-ind-card is-open"><b style="color:var(--green);" data-zh="01｜退役電動車鋰電池回收儲能" data-en="01 | Second-Life EV Batteries">01｜退役電動車鋰電池回收儲能</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="70–80% 容量仍屬優質儲電" data-en="70–80% SoH ideal for storage">70–80% 容量仍屬優質儲電</div><div class="fc-ind-body" data-zh="電動車電池效能下降至 70–80% 已不宜行車，但轉作再生能源儲電裝置仍相當可靠，收購成本低，具協同效益與環保價值。" data-en="EV packs retired at 70–80% capacity remain strong stationary buffers for renewable storage—lowering capital cost while cutting e-waste.">電動車電池效能下降至 70–80% 已不宜行車，但轉作再生能源儲電裝置仍相當可靠，收購成本低，具協同效益與環保價值。</div></div>
+      <div class="fc-ind-card"><b style="color:var(--green);" data-zh="02｜海上平台與海上種植" data-en="02 | Offshore Floating Platforms">02｜海上平台與海上種植</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="機組群之上開拓流動空間" data-en="Space above generator arrays">機組群之上開拓流動空間</div><div class="fc-ind-body" data-zh="在多台機組組成的海上發電場上方架設可移動平台，用作海上種植（亮點項目）或休憩場地。" data-en="Modular floating decks above buoy arrays create relocatable space for sea farming or coastal recreation.">在多台機組組成的海上發電場上方架設可移動平台，用作海上種植（亮點項目）或休憩場地。</div></div>
+      <div class="fc-ind-card"><b style="color:var(--green);" data-zh="03｜綠色航運與觀光充電" data-en="03 | Green Maritime &amp; Charging">03｜綠色航運與觀光充電</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="電動船載客、載貨、觀光" data-en="Electric ferries, cargo &amp; EVs">電動船載客、載貨、觀光</div><div class="fc-ind-body" data-zh="配合海上平台或碼頭作為供電站，支援電動船載客、貨運與旅遊觀光，並為沿岸電動車充電。" data-en="Paired with piers or offshore platforms to charge electric passenger/cargo vessels, tourism boats, and coastal EVs.">配合海上平台或碼頭作為供電站，支援電動船載客、貨運與旅遊觀光，並為沿岸電動車充電。</div></div>
+      <div class="fc-ind-card"><b style="color:var(--green);" data-zh="04｜沿岸與離島綠色工業" data-en="04 | Coastal Green Industry">04｜沿岸與離島綠色工業</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="適合高耗電製造工場" data-en="Suited for power-heavy plants">適合高耗電製造工場</div><div class="fc-ind-body" data-zh="沿海區域、離島或荒島是理想發電場地，在沿岸設立工場可就近使用大量電力，兼顧經濟與環保。" data-en="Coasts and outlying islands offer ideal siting for manufacturing facilities needing steady local energy.">沿海區域、離島或荒島是理想發電場地，在沿岸設立工場可就近使用大量電力，兼顧經濟與環保。</div></div>
+      <div class="fc-ind-card"><b style="color:var(--green);" data-zh="05｜零電費清理海上垃圾" data-en="05 | Zero-Power-Cost Cleanup">05｜零電費清理海上垃圾</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="遙控電動船＋壓縮消毒" data-en="RC boats + compression/disinfect">遙控電動船＋壓縮消毒</div><div class="fc-ind-body" data-zh="利用近岸低邊際電費優勢，配合遙控電動船收集海洋漂浮垃圾，並就地壓縮與消毒處理。" data-en="Uses local wave power to run electric debris-skimming boats and on-site compaction/disinfection stations.">利用近岸低邊際電費優勢，配合遙控電動船收集海洋漂浮垃圾，並就地壓縮與消毒處理。</div></div>
+      <div class="fc-ind-card"><b style="color:var(--green);" data-zh="06｜零電費膠樽環保回收" data-en="06 | Plastic Bottle Recycling">06｜零電費膠樽環保回收</b><div style="font-size:12px;color:var(--ink-muted);" data-zh="分類切割壓縮再造粒" data-en="Sort, shred, mold &amp; pelletize">分類切割壓縮再造粒</div><div class="fc-ind-body" data-zh="將收集所得膠樽進行分類、清洗、切割、壓縮、注塑及打粒，把副產品再造膠重新出售。" data-en="Powers sorting, washing, shredding, molding, and pelletizing equipment to turn coastal plastic waste into marketable resin.">將收集所得膠樽進行分類、清洗、切割、壓縮、注塑及打粒，把副產品再造膠重新出售。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: FOUNDER (YUEN YUN FAI ONLY), 10-YEAR TIMELINE & ROADMAP -->
+<section class="fc-sec fc-sec-mint" id="founder">
+  <div class="fc-wrap">
+    <span class="fc-eyebrow" data-zh="創辦人與十年筆記" data-en="The Inventor &amp; 10-Year Journal">創辦人與十年筆記</span>
+    <h2 class="fc-h2" data-zh="搬過工場，拆過舊模，唯獨對水的耐性留了下來" data-en="Models Were Dismantled; Patience with Water Remained">搬過工場，拆過舊模，唯獨對水的耐性留了下來</h2>
+
+    <div class="fc-founder-grid">
+      <div>
+        <div class="fc-founder-photo" data-lb="founder">
+          <img id="fc-img-founder" src="" alt="袁潤輝工作照" referrerpolicy="no-referrer" loading="lazy">
+          <div class="fc-photo-fallback" style="position:relative;height:100%;"><b data-zh="未能載入袁潤輝工作照" data-en="Portrait unavailable">未能載入袁潤輝工作照</b><a id="fc-fb-founder" href="#" target="_blank" rel="noopener noreferrer" data-zh="按此開啟原圖 ↗" data-en="Open URL ↗">按此開啟原圖 ↗</a></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-muted);text-align:center;margin-top:8px;" data-zh="東榮源創科技有限公司創辦人・袁潤輝（點擊放大）" data-en="Yuen Yun Fai, Founder &amp; Patent Inventor (click to enlarge)">東榮源創科技有限公司創辦人・袁潤輝（點擊放大）</div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 4px 0;font-size:22px;color:#0f3452;" data-zh="袁潤輝（Yuen Yun Fai）" data-en="Yuen Yun Fai">袁潤輝（Yuen Yun Fai）</h3>
+        <div style="font-size:13.5px;color:var(--green);font-weight:700;margin-bottom:14px;" data-zh="東榮源創科技有限公司創辦人｜專利設計及撰寫人" data-en="Founder, Tung Wing Yuen Chong Tech Ltd. | Patent Designer &amp; Drafter">東榮源創科技有限公司創辦人｜專利設計及撰寫人</div>
+        <p class="fc-essay" data-zh="若從 2005 年全職投入與水有關的工程算起，袁潤輝已經和水打了二十多年交道。過往從事機械工程、電器裝置與海事工程，平日熱愛潛水與水上活動；曾做出具提示訊號的浮標裝置、排水管防倒流閥門，以及三種無堵塞水力發電渦輪。" data-en="Working full-time on water-related engineering since 2005 across mechanical, electrical, and marine disciplines—and an avid diver off the clock—Yuen previously built signal buoys, anti-backflow drainage valves, and three clog-free hydro turbines.">若從 2005 年全職投入與水有關的工程算起，袁潤輝已經和水打了二十多年交道。過往從事機械工程、電器裝置與海事工程，平日熱愛潛水與水上活動；曾做出具提示訊號的浮標裝置、排水管防倒流閥門，以及三種無堵塞水力發電渦輪。</p>
+        <p class="fc-essay" data-zh="十多年前，他手上已有好幾項水力發電專利設計，其中最得意的一套配備兩組可以獨立運作的渦輪。可是走遍地形後他明白，大自然裡適合做傳統水力發電的地方始終有限。於是一轉身，他把目光投向地球蘊藏量最高的再生能源——海浪。過去十多年，大大小小親手做過的模型不少於十個；直到後來屯門工場搬遷，很多舊相裡見到的實體模型，被迫一件件拆散或割愛。金屬走了，留在筆記與記憶裡的參數卻都在——它們最終長成了今天的變頻式微浪發電系統。" data-en="More than ten years ago, he held several hydropower patents—including a standout dual-turbine design operating independently. Yet realizing natural sites suited for river hydropower are finite, he pivoted to Earth’s richest renewable reservoir: ocean waves. Over the past decade he built no fewer than ten prototypes of varying scales. When a workshop move in Tuen Mun forced the dismantling and retirement of many early physical models, the empirical numbers survived—shaping today’s indirect-drive system.">十多年前，他手上已有好幾項水力發電專利設計，其中最得意的一套配備兩組可以獨立運作的渦輪。可是走遍地形後他明白，大自然裡適合做傳統水力發電的地方始終有限。於是一轉身，他把目光投向地球蘊藏量最高的再生能源——海浪。過去十多年，大大小小親手做過的模型不少於十個；直到後來屯門工場搬遷，很多舊相裡見到的實體模型，被迫一件件拆散或割愛。金屬走了，留在筆記與記憶裡的參數卻都在——它們最終長成了今天的變頻式微浪發電系統。</p>
+        <div class="fc-card-soft" style="font-size:13px;color:var(--ink-mid);" data-zh="資金現況（簡報紀錄）：前期所有支出由創辦人全數自行承擔，並計劃開設公司帳戶注入港幣 20 萬元作下一階段推進之用。" data-en="Early funding (per deck): All R&amp;D costs self-funded by the founder to date, with a planned HK$200,000 injection into the dedicated company account.">資金現況（簡報紀錄）：前期所有支出由創辦人全數自行承擔，並計劃開設公司帳戶注入港幣 20 萬元作下一階段推進之用。</div>
+      </div>
+    </div>
+
+    <!-- Interactive 4-stage timeline -->
+    <div style="margin-top:34px;">
+      <h3 class="fc-h3" style="margin-bottom:14px;" data-zh="十年研發演進（點擊各階段展開）" data-en="Ten-Year R&amp;D Timeline (Click to Expand)">十年研發演進（點擊各階段展開）</h3>
+      <div class="fc-tl-item is-active">
+        <b style="color:var(--blue);" data-zh="第一階段｜十多年前：水力雙渦輪專利奠基" data-en="Stage 1 | 10+ Years Ago: Dual-Turbine Hydropower Patents">第一階段｜十多年前：水力雙渦輪專利奠基</b>
+        <div class="fc-tl-detail" data-zh="完成多項水力發電專利設計（包括兩組渦輪獨立運作設計及無堵塞水力渦輪），同時深覺內陸水力區域有限，決定轉向研究波浪能。" data-en="Completed multiple hydropower patents including an independent dual-turbine design and clog-free turbines; recognized geographic limits and shifted toward ocean wave energy.">完成多項水力發電專利設計（包括兩組渦輪獨立運作設計及無堵塞水力渦輪），同時深覺內陸水力區域有限，決定轉向研究波浪能。</div>
+      </div>
+      <div class="fc-tl-item">
+        <b style="color:var(--blue);" data-zh="第二階段｜研發中期：逾十款原型機反覆試錯" data-en="Stage 2 | Mid R&amp;D: 10+ Prototypes Tested">第二階段｜研發中期：逾十款原型機反覆試錯</b>
+        <div class="fc-tl-detail" data-zh="累積製作不少於十個大小模型（留存大量舊照片），在升降測試台與實地反覆測試扭矩、彈簧與擺幅，逐步確定「間接驅動＋機械變頻」路線。" data-en="Built and tested at least ten prototypes of varied sizes on elevating test rigs and open water, locking down the indirect-drive mechanical frequency conversion principle.">累積製作不少於十個大小模型（留存大量舊照片），在升降測試台與實地反覆測試扭矩、彈簧與擺幅，逐步確定「間接驅動＋機械變頻」路線。</div>
+      </div>
+      <div class="fc-tl-item">
+        <b style="color:var(--blue);" data-zh="第三階段｜屯門工場搬遷：拆散舊模、保留參數" data-en="Stage 3 | Tuen Mun Relocation: Consolidating the Core">第三階段｜屯門工場搬遷：拆散舊模、保留參數</b>
+        <div class="fc-tl-detail" data-zh="因屯門工場搬遷，多款珍貴早期實體模型被迫放棄或拆散；然而多年實驗累積的機械數據、比例與失敗教訓悉數保存並模組化。" data-en="Relocation in Tuen Mun forced dismantling many early physical models, yet every hard-won parameter and design lesson was preserved and refined into modular sub-assemblies.">因屯門工場搬遷，多款珍貴早期實體模型被迫放棄或拆散；然而多年實驗累積的機械數據、比例與失敗教訓悉數保存並模組化。</div>
+      </div>
+      <div class="fc-tl-item">
+        <b style="color:var(--green);" data-zh="第四階段｜2017–2020 至今：T1–T3 定型與大埔魚排實海驗證" data-en="Stage 4 | 2017–Present: T1–T3 &amp; Tai Po Sea Compliance Rig">第四階段｜2017–2020 至今：T1–T3 定型與大埔魚排實海驗證</b>
+        <div class="fc-tl-detail" data-zh="完成 T1 水池測試、T2 透明結構驗證、T3 黃色雙浮體海灘夜測，以及最新大埔魚排紅艇合規驗證模型（再次強調：正式商業版本將封裝於圓形／圓筒形全密封浮波內）。" data-en="Completed T1 tank tests, T2 clear-case tests, T3 beach night lighting test, and the Tai Po boat-mounted compliance rig (final product will be enclosed inside a sealed cylindrical buoy).">完成 T1 水池測試、T2 透明結構驗證、T3 黃色雙浮體海灘夜測，以及最新大埔魚排紅艇合規驗證模型（再次強調：正式商業版本將封裝於圓形／圓筒形全密封浮波內）。</div>
+      </div>
+    </div>
+
+    <!-- Development Roadmap (06 PDF + PPTX) -->
+    <div class="fc-card" style="margin-top:26px;">
+      <h3 class="fc-h3" style="margin-bottom:6px;" data-zh="發展地圖大綱（每階段可選 A 自行推進／B 外判或伙伴合作）" data-en="Commercialization Roadmap (Option A In-House / Option B Partner)">發展地圖大綱（每階段可選 A 自行推進／B 外判或伙伴合作）</h3>
+      <div style="font-size:13px;color:var(--ink-muted);" data-zh="優先鎖定高電價、具電費補貼或島嶼多的市場：歐盟成員國、美國、日本、台灣及韓國；目標 12 個月完成 0.2kW／1kW 產品化及國際認證，第 13 個月起推進更大功率；計劃參與日內瓦、紐倫堡、匹茲堡國際發明展及舉辦公眾開放日。" data-en="Priority markets: EU, US, Japan, Taiwan &amp; Korea (high tariffs, subsidies, or islands). Targets: 12 mo for 0.2kW &amp; 1kW units + certification; month 13+ larger power; Geneva/Nuremberg/Pittsburgh invention expos &amp; open days.">優先鎖定高電價、具電費補貼或島嶼多的市場：歐盟成員國、美國、日本、台灣及韓國；目標 12 個月完成 0.2kW／1kW 產品化及國際認證，第 13 個月起推進更大功率；計劃參與日內瓦、紐倫堡、匹茲堡國際發明展及舉辦公眾開放日。</div>
+      <div class="fc-road-grid">
+        <div class="fc-road-step"><b data-zh="1. 取得共識" data-en="1. Alignment">1. 取得共識</b><div class="fc-road-ab" data-zh="投資與願景對齊" data-en="Vision &amp; scope">投資與願景對齊</div></div>
+        <div class="fc-road-step"><b data-zh="2. 項目融資" data-en="2. Financing">2. 項目融資</b><div class="fc-road-ab" data-zh="設立實驗所／認證" data-en="Lab &amp; certs">設立實驗所／認證</div></div>
+        <div class="fc-road-step"><b data-zh="3. 產品研發" data-en="3. Product R&amp;D">3. 產品研發</b><div class="fc-road-ab" data-zh="A 自研｜B 外判" data-en="A In-house | B Outsource">A 自研｜B 外判</div></div>
+        <div class="fc-road-step"><b data-zh="4. 本地試用" data-en="4. Local Pilot">4. 本地試用</b><div class="fc-road-ab" data-zh="A 自推｜B 伙伴" data-en="A Direct | B Partner">A 自推｜B 伙伴</div></div>
+        <div class="fc-road-step"><b data-zh="5. 全球發佈" data-en="5. Global Launch">5. 全球發佈</b><div class="fc-road-ab" data-zh="A 自發｜B 伙伴" data-en="A Direct | B Partner">A 自發｜B 伙伴</div></div>
+        <div class="fc-road-step"><b data-zh="6. 全球市場" data-en="6. Global Scale">6. 全球市場</b><div class="fc-road-ab" data-zh="A 自產｜B 伙伴" data-en="A Direct | B Partner">A 自產｜B 伙伴</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: CONTACT & PARTNERSHIPS -->
+<section class="fc-sec" id="contact">
+  <div class="fc-wrap fc-grid-2" style="align-items:start;">
+    <div>
+      <span class="fc-eyebrow" data-zh="合作與洽談" data-en="Partnerships &amp; Contact">合作與洽談</span>
+      <h2 class="fc-h2" data-zh="如果這二十厘米微浪值得被看見，歡迎坐下來談" data-en="If 20cm Ripples Matter to Your Coast, Let’s Talk">如果這二十厘米微浪值得被看見，歡迎坐下來談</h2>
+      <p class="fc-essay" data-zh="無論你是關心電費與低碳轉型的碼頭／酒店營運者、尋找具專利壁壘項目的投資機構，抑或對環保回收與綠色航運感興趣的伙伴，都歡迎聯絡我們。目標客戶不分國界。" data-en="Whether you operate a pier or resort looking to lower energy costs, an investor evaluating patented renewable hardware, or a partner exploring green marine spin-offs, we welcome dialogue across borders.">無論你是關心電費與低碳轉型的碼頭／酒店營運者、尋找具專利壁壘項目的投資機構，抑或對環保回收與綠色航運感興趣的伙伴，都歡迎聯絡我們。目標客戶不分國界。</p>
+      <div class="fc-grid-2" style="gap:10px;margin-top:16px;">
+        <div class="fc-card-soft"><b style="color:var(--blue);" data-zh="產品出售與試點" data-en="Product Sales &amp; Pilots">產品出售與試點</b><div style="font-size:12.5px;color:var(--ink-muted);" data-zh="碼頭、酒店、沿海住宅及離島設備" data-en="Piers, resorts, coastal homes">碼頭、酒店、沿海住宅及離島設備</div></div>
+        <div class="fc-card-soft"><b style="color:var(--blue);" data-zh="海上發電場售電" data-en="Offshore Power Farms">海上發電場售電</b><div style="font-size:12.5px;color:var(--ink-muted);" data-zh="組裝列陣，鎖定補貼或高電價市場" data-en="Arrays in high-tariff markets">組裝列陣，鎖定補貼或高電價市場</div></div>
+        <div class="fc-card-soft"><b style="color:var(--green);" data-zh="融資與海外網絡" data-en="Financing &amp; Network">融資與海外網絡</b><div style="font-size:12.5px;color:var(--ink-muted);" data-zh="策略意見、以股代資、本地海外聯繫" data-en="Advisory, equity, overseas ties">策略意見、以股代資、本地海外聯繫</div></div>
+        <div class="fc-card-soft"><b style="color:var(--green);" data-zh="專利授權與衍生項目" data-en="IP Licensing &amp; Spin-offs">專利授權與衍生項目</b><div style="font-size:12.5px;color:var(--ink-muted);" data-zh="特許經營、專利出售／授權合作" data-en="Licensing, franchise &amp; eco spin-offs">特許經營、專利出售／授權合作</div></div>
+      </div>
+    </div>
+
+    <div class="fc-card">
+      <h3 class="fc-h3" data-zh="聯絡查詢（前端示範表單）" data-en="Inquiry Form (Static Front-End Demo)">聯絡查詢（前端示範表單）</h3>
+      <form id="fc-contact-form">
+        <div class="fc-field"><label data-zh="姓名 *" data-en="Name *">姓名 *</label><input type="text" id="fc-cf-name" required></div>
+        <div class="fc-field"><label data-zh="電郵 *" data-en="Email *">電郵 *</label><input type="email" id="fc-cf-email" required></div>
+        <div class="fc-field">
+          <label data-zh="洽談方向" data-en="Topic">洽談方向</label>
+          <select id="fc-cf-topic">
+            <option data-zh="產品採購與沿海試點" data-en="Product Purchase &amp; Pilot">產品採購與沿海試點</option>
+            <option data-zh="海上發電場投資與售電" data-en="Offshore Power Farm Investment">海上發電場投資與售電</option>
+            <option data-zh="融資／基金合作／專業顧問" data-en="Financing &amp; Strategic Advisory">融資／基金合作／專業顧問</option>
+            <option data-zh="專利授權／衍生綠色項目" data-en="IP Licensing &amp; Green Spin-offs">專利授權／衍生綠色項目</option>
+          </select>
+        </div>
+        <div class="fc-field"><label data-zh="訊息內容 *" data-en="Message *">訊息內容 *</label><textarea id="fc-cf-msg" rows="4" required></textarea></div>
+        <button type="submit" class="fc-btn fc-btn-primary" style="width:100%;" data-zh="送出查詢（示範）" data-en="Submit Inquiry (Demo)">送出查詢（示範）</button>
+        <div id="fc-cf-status" class="fc-note" style="display:none;margin-top:10px;"></div>
+      </form>
+      <div style="font-size:11.5px;color:var(--ink-muted);margin-top:10px;" data-zh="註：此網頁為靜態單頁，正式發布至 Google 協作平台時可配合 Google 表單或 Formspree 實際收取電郵。" data-en="Note: Static demo form. Pair with Google Forms or Formspree on Google Sites to receive live email submissions.">註：此網頁為靜態單頁，正式發布至 Google 協作平台時可配合 Google 表單或 Formspree 實際收取電郵。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fc-footer">
+  <div class="fc-wrap">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <strong style="color:#fff;font-size:15px;" data-zh="東榮源創科技有限公司｜變頻式微浪發電系統" data-en="Tung Wing Yuen Chong Tech Ltd. | Frequency Conversion Wave Generator">東榮源創科技有限公司｜變頻式微浪發電系統</strong>
+        <div style="margin-top:6px;max-width:660px;font-size:12px;color:#b8cfe2;" data-zh="數據註記：網站引用項目提供之簡介 PDF、商業簡報、應用模式 V1 PDF 及 Excel 數據表（74 V4、75 V5、82 V2）；海外歷史電價註明參考國際能源網能源資訊中心及 GlobalPetrolPrices。所有回本期均屬理論估算，實際表現取決於海域條件、法規及最新電價。" data-en="Data note: Figures cite supplied project PDFs, pitch deck, application examples V1, and Excel models (74 V4, 75 V5, 82 V2); historical electricity rates reference International Energy Net and GlobalPetrolPrices. Estimates are theoretical and vary with real sea conditions, permitting, and tariffs.">數據註記：網站引用項目提供之簡介 PDF、商業簡報、應用模式 V1 PDF 及 Excel 數據表（74 V4、75 V5、82 V2）；海外歷史電價註明參考國際能源網能源資訊中心及 GlobalPetrolPrices。所有回本期均屬理論估算，實際表現取決於海域條件、法規及最新電價。</div>
+      </div>
+      <div style="font-size:12px;color:#b8cfe2;white-space:nowrap;">© 東榮源創科技有限公司</div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="fc-top-btn" id="fc-top-btn" aria-label="Back to top">↑ TOP</button>
+
+<!-- LIGHTBOX MODAL -->
+<div class="fc-lightbox" id="fc-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="fc-lb-inner">
+    <div class="fc-lb-imgbox"><img id="fc-lb-img" src="" alt="" referrerpolicy="no-referrer"></div>
+    <div class="fc-lb-bar">
+      <div id="fc-lb-cap"></div>
+      <button type="button" class="fc-lb-close" id="fc-lb-close" data-zh="關閉 ✕" data-en="Close ✕">關閉 ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// 集中管理多媒體連結（日後換相／換片只需改呢度！）
+// ================================================================
+var MEDIA_CONFIG = {
+  animZhUrl: "https://youtu.be/J9v4qvymVqs",
+  animZhEmbed: "https://www.youtube.com/embed/J9v4qvymVqs?rel=0",
+  animEnUrl: "https://youtu.be/Z0Ab0O6Tt5Q",
+  animEnEmbed: "https://www.youtube.com/embed/Z0Ab0O6Tt5Q?rel=0",
+  buoyPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg",
+  boatPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg",
+  latestPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg",
+  founderPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg",
+  taiPoVideoUrl: "" // 上載 IMG_0073.mov 到 YouTube 後貼入連結即可自動變成按鈕
+};
+var EXCEL82_RATES = [{"id": "de_r", "nameZh": "德國", "nameEn": "Germany", "type": "res", "tariff": 2.6832, "sheetPayback": 1.83}, {"id": "es_r", "nameZh": "西班牙", "nameEn": "Spain", "type": "res", "tariff": 2.28, "sheetPayback": 2.16}, {"id": "uk_r", "nameZh": "英國", "nameEn": "UK", "type": "res", "tariff": 1.57, "sheetPayback": 3.13}, {"id": "gr_r", "nameZh": "希臘", "nameEn": "Greece", "type": "res", "tariff": 1.56, "sheetPayback": 3.15}, {"id": "cl_r", "nameZh": "智利", "nameEn": "Chile", "type": "res", "tariff": 1.55, "sheetPayback": 3.17}, {"id": "fr_r", "nameZh": "法國", "nameEn": "France", "type": "res", "tariff": 1.47, "sheetPayback": 3.35}, {"id": "hk_r", "nameZh": "香港", "nameEn": "Hong Kong", "type": "res", "tariff": 1.0, "sheetPayback": 4.92}, {"id": "us_r", "nameZh": "美國", "nameEn": "USA", "type": "res", "tariff": 1.0, "sheetPayback": 4.92}, {"id": "kr_r", "nameZh": "韓國", "nameEn": "South Korea", "type": "res", "tariff": 0.85, "sheetPayback": 5.79}, {"id": "cn_r", "nameZh": "中國內地", "nameEn": "Mainland China", "type": "res", "tariff": 0.65, "sheetPayback": 7.57}, {"id": "de_c", "nameZh": "德國", "nameEn": "Germany", "type": "com", "tariff": 1.115, "sheetPayback": 4.41}, {"id": "cl_c", "nameZh": "智利", "nameEn": "Chile", "type": "com", "tariff": 1.09, "sheetPayback": 4.51}, {"id": "uk_c", "nameZh": "英國", "nameEn": "UK", "type": "com", "tariff": 0.97, "sheetPayback": 5.07}, {"id": "es_c", "nameZh": "西班牙", "nameEn": "Spain", "type": "com", "tariff": 0.9, "sheetPayback": 5.47}, {"id": "fr_c", "nameZh": "法國", "nameEn": "France", "type": "com", "tariff": 0.86, "sheetPayback": 5.72}, {"id": "gr_c", "nameZh": "希臘", "nameEn": "Greece", "type": "com", "tariff": 0.83, "sheetPayback": 5.93}, {"id": "cn_c", "nameZh": "中國內地", "nameEn": "Mainland China", "type": "com", "tariff": 0.83, "sheetPayback": 5.93}, {"id": "kr_c", "nameZh": "韓國", "nameEn": "South Korea", "type": "com", "tariff": 0.77, "sheetPayback": 6.39}, {"id": "us_c", "nameZh": "美國", "nameEn": "USA", "type": "com", "tariff": 0.53, "sheetPayback": 9.29}];
+var V5_STEPS = [{"n": 1, "kwh": 240, "revDay": 480, "daysNext": 500.0, "cumDays": 500.0, "yr": 1.37}, {"n": 2, "kwh": 480, "revDay": 960, "daysNext": 250.0, "cumDays": 750.0, "yr": 2.05}, {"n": 3, "kwh": 720, "revDay": 1440, "daysNext": 166.67, "cumDays": 916.67, "yr": 2.51}, {"n": 4, "kwh": 960, "revDay": 1920, "daysNext": 125.0, "cumDays": 1041.67, "yr": 2.85}, {"n": 5, "kwh": 1200, "revDay": 2400, "daysNext": 100.0, "cumDays": 1141.67, "yr": 3.13}, {"n": 6, "kwh": 1440, "revDay": 2880, "daysNext": 83.33, "cumDays": 1225.0, "yr": 3.36}, {"n": 7, "kwh": 1680, "revDay": 3360, "daysNext": 71.43, "cumDays": 1296.43, "yr": 3.55}, {"n": 8, "kwh": 1920, "revDay": 3840, "daysNext": 62.5, "cumDays": 1358.93, "yr": 3.72}, {"n": 9, "kwh": 2160, "revDay": 4320, "daysNext": 55.56, "cumDays": 1414.48, "yr": 3.88}, {"n": 10, "kwh": 2400, "revDay": 4800, "daysNext": 50.0, "cumDays": 1464.48, "yr": 4.01}, {"n": 11, "kwh": 2640, "revDay": 5280, "daysNext": 45.45, "cumDays": 1509.94, "yr": 4.14}, {"n": 12, "kwh": 2880, "revDay": 5760, "daysNext": 41.67, "cumDays": 1551.61, "yr": 4.25}, {"n": 13, "kwh": 3120, "revDay": 6240, "daysNext": 38.46, "cumDays": 1590.07, "yr": 4.36}, {"n": 14, "kwh": 3360, "revDay": 6720, "daysNext": 35.71, "cumDays": 1625.78, "yr": 4.45}, {"n": 15, "kwh": 3600, "revDay": 7200, "daysNext": 33.33, "cumDays": 1659.11, "yr": 4.55}, {"n": 16, "kwh": 3840, "revDay": 7680, "daysNext": 31.25, "cumDays": 1690.36, "yr": 4.63}, {"n": 17, "kwh": 4080, "revDay": 8160, "daysNext": 29.41, "cumDays": 1719.78, "yr": 4.71}, {"n": 18, "kwh": 4320, "revDay": 8640, "daysNext": 27.78, "cumDays": 1747.55, "yr": 4.79}, {"n": 19, "kwh": 4560, "revDay": 9120, "daysNext": 26.32, "cumDays": 1773.87, "yr": 4.86}, {"n": 20, "kwh": 4800, "revDay": 9600, "daysNext": 25.0, "cumDays": 1798.87, "yr": 4.93}, {"n": 21, "kwh": 5040, "revDay": 10080, "daysNext": 23.81, "cumDays": 1822.68, "yr": 4.99}];
+var V4_STEPS = [{"year": 1, "n": 1, "gen": 86400, "rev": 172800}, {"year": 2, "n": 2, "gen": 172800, "rev": 345600}, {"year": 3, "n": 4, "gen": 345600, "rev": 691200}, {"year": 4, "n": 8, "gen": 691200, "rev": 1382400}, {"year": 5, "n": 16, "gen": 1382400, "rev": 2764800}];
+(function(){
+  var lang = 'zh';
+  var INFRA_10KW = 431500;
+  function q(id){ return document.getElementById(id); }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function setImg(elId, url, fbId){
+    var img = q(elId);
+    if(!img) return;
+    img.onerror = function(){
+      if(img.parentNode) img.parentNode.classList.add('is-err');
+    };
+    img.onload = function(){
+      if(img.parentNode) img.parentNode.classList.remove('is-err');
+    };
+    img.src = url;
+    if(fbId && q(fbId)) q(fbId).href = url;
+  }
+  function initMedia(){
+    setImg('fc-img-buoy-main', MEDIA_CONFIG.buoyPhoto, 'fc-fb-buoy');
+    setImg('fc-img-boat-main', MEDIA_CONFIG.boatPhoto, 'fc-fb-boat');
+    setImg('fc-arch-latest', MEDIA_CONFIG.latestPhoto, 'fc-fb-latest');
+    setImg('fc-arch-buoy', MEDIA_CONFIG.buoyPhoto, 'fc-fb-buoy2');
+    setImg('fc-arch-boat', MEDIA_CONFIG.boatPhoto, 'fc-fb-boat2');
+    setImg('fc-arch-founder', MEDIA_CONFIG.founderPhoto, 'fc-fb-founder2');
+    setImg('fc-img-founder', MEDIA_CONFIG.founderPhoto, 'fc-fb-founder');
+    if(MEDIA_CONFIG.taiPoVideoUrl){
+      var slot = q('fc-taipo-vid-slot');
+      if(slot){
+        var a = document.createElement('a');
+        a.href = MEDIA_CONFIG.taiPoVideoUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'fc-btn fc-btn-outline';
+        a.style.padding = '6px 12px';
+        a.style.fontSize = '12px';
+        a.setAttribute('data-zh','觀看大埔實拍 ↗');
+        a.setAttribute('data-en','Watch Tai Po Clip ↗');
+        a.textContent = '觀看大埔實拍 ↗';
+        slot.parentNode.replaceChild(a, slot);
+      }
+    }
+  }
+  // Bilingual switch
+  function applyLang(){
+    var nodes = document.querySelectorAll('[data-zh]');
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      el.textContent = el.getAttribute(lang==='zh'?'data-zh':'data-en');
+    }
+    q('fc-svg-shell').textContent = lang==='zh'?'全天候密封浮波外殼（無金屬零件外露）':'All-Weather Sealed Buoy Hull (No Exposed Metal)';
+    q('fc-svg-s2').textContent = lang==='zh'?'2. 變頻調控':'2. Freq. Ctrl';
+    q('fc-svg-s3').textContent = lang==='zh'?'3. 彈簧飛輪儲能':'3. Spring/Flywheel';
+    q('fc-svg-s4').textContent = lang==='zh'?'4. 18/36極發電機':'4. 18/36-Pole Gen';
+    q('fc-3d-lbl-l').textContent = lang==='zh'?'⚠️ 露天金屬構件・僅作海事法例合規測試':'⚠️ Exposed Metal • Compliance Test Only';
+    q('fc-3d-lbl-r').textContent = lang==='zh'?'✓ 全密封防腐浮殼・無金屬外露':'✓ Sealed Hull • Zero Exposed Metal';
+    updateSimText();
+    renderHow();
+    populateRegionSelect();
+    calcRoi();
+    renderGlobalChart();
+    renderCompound();
+    renderGridSvg();
+    q('fc-sim-pause').textContent = simPaused ? (lang==='zh'?'繼續':'Play') : (lang==='zh'?'暫停':'Pause');
+    q('fc-how-auto').textContent = howAuto ? (lang==='zh'?'自動輪播：開':'Auto Play: ON') : (lang==='zh'?'自動輪播：關':'Auto Play: OFF');
+    document.documentElement.lang = lang==='zh' ? 'zh-Hant' : 'en';
+  }
+  q('fc-lang-btn').addEventListener('click', function(){
+    lang = lang==='zh' ? 'en' : 'zh';
+    applyLang();
+  });
+  // Mobile menu & scroll progress
+  q('fc-menu-btn').addEventListener('click', function(){
+    q('fc-nav-links').classList.toggle('is-open');
+  });
+  var navAs = q('fc-nav-links').querySelectorAll('a');
+  for(var ni=0;ni<navAs.length;ni++){
+    navAs[ni].addEventListener('click', function(){ q('fc-nav-links').classList.remove('is-open'); });
+  }
+  window.addEventListener('scroll', function(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    q('fc-progress').style.width = pct.toFixed(1) + '%';
+    q('fc-top-btn').classList.toggle('is-show', window.scrollY > 480);
+  });
+  q('fc-top-btn').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  // Accordions (traditional types)
+  var accBtns = document.querySelectorAll('#fc-trad-acc .fc-acc-btn');
+  for(var ai=0;ai<accBtns.length;ai++){
+    accBtns[ai].addEventListener('click', function(){
+      this.parentNode.classList.toggle('is-open');
+    });
+  }
+  // Derivative industry cards
+  var indCards = document.querySelectorAll('#fc-ind-grid .fc-ind-card');
+  for(var ii=0;ii<indCards.length;ii++){
+    indCards[ii].addEventListener('click', function(){
+      this.classList.toggle('is-open');
+    });
+  }
+  // Timeline items
+  var tlItems = document.querySelectorAll('#founder .fc-tl-item');
+  for(var ti=0;ti<tlItems.length;ti++){
+    tlItems[ti].addEventListener('click', function(){
+      for(var tj=0;tj<tlItems.length;tj++){ tlItems[tj].classList.remove('is-active'); }
+      this.classList.add('is-active');
+    });
+  }
+  // ---------------- 60FPS CANVAS SIMULATOR ----------------
+  var canvas = q('fc-sim-canvas');
+  var ctx = canvas.getContext('2d');
+  var simMode = 'buoy';
+  var simWaveMm = 220;
+  var simSpeed = 1.0;
+  var simPaused = false;
+  var simT = 0;
+  var flywheel = 0;
+  var submerge = 0;
+  var cw = 640, ch = 300;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resizeCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    cw = Math.max(rect.width, 280);
+    ch = Math.max(rect.height, 260);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function updateSimText(){
+    var note = q('fc-sim-note');
+    if(simMode === 'buoy'){
+      note.className = 'fc-note';
+      note.textContent = lang==='zh'
+        ? '商業目標形態：發電機組封裝於圓形／圓筒形全密封浮波內，無外露金屬零件；遇颱風或巨浪時啟動內置保護系統壓低姿態待機。'
+        : 'Target commercial form: Machinery is sealed inside a cylindrical/spherical buoy with zero exposed metal, stabilizing automatically during severe storms.';
+    } else {
+      note.className = 'fc-note is-warn';
+      note.textContent = lang==='zh'
+        ? '⚠️ 重要提醒：大埔魚排紅艇開架機組只為配合香港現行海事法例進行可行性測試，並非最終產品形態。露天金屬長期在海上必然遭受侵蝕。'
+        : '⚠️ Notice: The Tai Po boat-mounted open frame is strictly for marine law compliance & feasibility proof—NOT the final product. Exposed steel corrodes over time.';
+    }
+    updateSimMetrics();
+  }
+  function updateSimMetrics(){
+    var isStorm = simWaveMm >= 1200;
+    var isActive = simWaveMm >= 200;
+    var pitch = Math.min(28, (simWaveMm / 200) * 9.5);
+    var pwr = isStorm ? 0 : (isActive ? Math.min(100, Math.round(25 + (simWaveMm - 200) * 0.08)) : 8);
+    q('fc-sim-wave-lbl').textContent = simWaveMm + ' mm';
+    q('fc-g-h').textContent = simWaveMm + ' mm';
+    q('fc-g-a').textContent = (isStorm && simMode==='buoy' ? '6.0°' : pitch.toFixed(1) + '°');
+    var gf = q('fc-g-f');
+    if(isStorm){
+      gf.textContent = lang==='zh'?'保護鎖定':'Protected';
+      gf.className = 'fc-gauge-v is-amber';
+      q('fc-g-p').textContent = lang==='zh'?'待機':'Standby';
+      q('fc-g-bar').style.width = '12%';
+    } else if(isActive){
+      gf.textContent = '50.0 Hz';
+      gf.className = 'fc-gauge-v is-green';
+      q('fc-g-p').textContent = pwr + '%';
+      q('fc-g-bar').style.width = pwr + '%';
+    } else {
+      gf.textContent = lang==='zh'?'未達起動':'Below Start';
+      gf.className = 'fc-gauge-v';
+      q('fc-g-p').textContent = lang==='zh'?'待命':'Idle';
+      q('fc-g-bar').style.width = '6%';
+    }
+  }
+  function waveY(x, tm){
+    var amp = 6 + (simWaveMm / 1500) * 32;
+    var base = ch * 0.6;
+    return base + Math.sin(x * 0.015 + tm * 1.9) * amp + Math.sin(x * 0.029 - tm * 1.2) * (amp * 0.25);
+  }
+  function drawSim(){
+    if(!simPaused) simT += 0.025 * simSpeed;
+    var isStorm = simWaveMm >= 1200;
+    var isActive = simWaveMm >= 200;
+    if(!simPaused){
+      flywheel += isStorm ? 0.006 : (isActive ? 0.022 + (simWaveMm/1500)*0.075*simSpeed : 0.002);
+    }
+    var sky = ctx.createLinearGradient(0,0,0,ch*0.65);
+    sky.addColorStop(0, isStorm?'#cbd7e3':'#ddf0fb');
+    sky.addColorStop(1, isStorm?'#e4edf4':'#f9fdff');
+    ctx.fillStyle = sky; ctx.fillRect(0,0,cw,ch);
+    ctx.beginPath(); ctx.moveTo(0,ch);
+    for(var x=0;x<=cw;x+=8) ctx.lineTo(x, waveY(x,simT));
+    ctx.lineTo(cw,ch); ctx.closePath();
+    var sea = ctx.createLinearGradient(0,ch*0.52,0,ch);
+    sea.addColorStop(0, isStorm?'#0d4d75':'#1180c2');
+    sea.addColorStop(1, isStorm?'#07253a':'#084068');
+    ctx.fillStyle = sea; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for(var xf=0;xf<=cw;xf+=8){ var yf=waveY(xf,simT); if(xf===0) ctx.moveTo(xf,yf); else ctx.lineTo(xf,yf); }
+    ctx.stroke();
+    ctx.fillStyle = '#062c47'; ctx.fillRect(0,ch-16,cw,16);
+    var cx = cw * 0.5, cy = waveY(cx, simT);
+    var slope = Math.atan2(waveY(cx+18,simT)-waveY(cx-18,simT), 36);
+    if(simMode === 'buoy'){
+      submerge += ((isStorm?1:0) - submerge) * 0.06;
+      var sy = submerge * 44;
+      ctx.strokeStyle = 'rgba(195,228,248,0.55)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy+sy+30); ctx.quadraticCurveTo(cx+32, ch-48, cx+95, ch-12); ctx.stroke();
+      if(isActive && !isStorm){
+        for(var p=0;p<4;p++){
+          var u = ((simT*0.45)+p/4)%1;
+          var px = (1-u)*(1-u)*cx + 2*(1-u)*u*(cx+32) + u*u*(cx+95);
+          var py = (1-u)*(1-u)*(cy+sy+30) + 2*(1-u)*u*(ch-48) + u*u*(ch-12);
+          ctx.fillStyle = '#22e594'; ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+        }
+      }
+      ctx.strokeStyle = '#0b5e9c'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx+95,ch-12); ctx.lineTo(cw-16,ch-12); ctx.stroke();
+      ctx.save(); ctx.translate(cx, cy+sy-8); ctx.rotate(slope*(1-submerge*0.65));
+      ctx.fillStyle = '#f5c418'; ctx.strokeStyle = '#b78a00'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(0,0,70,50,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffe059'; ctx.beginPath(); ctx.ellipse(0,-17,56,18,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e7f5fe'; ctx.strokeStyle = '#0b5e9c'; ctx.lineWidth = 2;
+      ctx.beginPath(); if(typeof ctx.roundRect==='function'){ctx.roundRect(-42,-20,84,40,12);}else{ctx.rect(-42,-20,84,40);} ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.2;
+      var sp = Math.sin(simT*2.1)*(isStorm?2:5);
+      ctx.beginPath(); ctx.moveTo(-28,-14); for(var s=0;s<4;s++) ctx.lineTo(s%2===0?-20:-36,-9+s*5+sp*.4); ctx.lineTo(-28,12); ctx.stroke();
+      ctx.save(); ctx.translate(-2,0); ctx.rotate(flywheel); ctx.strokeStyle='#138a60'; ctx.lineWidth=4.5;
+      ctx.beginPath(); ctx.arc(0,0,12,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-12,0); ctx.lineTo(12,0); ctx.moveTo(0,-12); ctx.lineTo(0,12); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.translate(22,1); ctx.rotate(-flywheel*1.4); ctx.strokeStyle='#0b5e9c'; ctx.lineWidth=3.8;
+      ctx.beginPath(); ctx.arc(0,0,9,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-9,0); ctx.lineTo(9,0); ctx.stroke(); ctx.restore();
+      ctx.restore();
+      ctx.fillStyle = isStorm?'rgba(255,243,224,0.95)':'rgba(255,255,255,0.9)';
+      ctx.fillRect(12,12,Math.min(cw-24,350),26);
+      ctx.strokeStyle = isStorm?'#d97706':'#bfd7ea'; ctx.lineWidth=1; ctx.strokeRect(12,12,Math.min(cw-24,350),26);
+      ctx.fillStyle = isStorm?'#9a3412':'#0b5e9c';
+      ctx.font = 'bold 11.5px "PingFang HK","Microsoft JhengHei",sans-serif';
+      ctx.fillText(isStorm?(lang==='zh'?'颱風巨浪保護：自動壓低鎖定待機':'Typhoon Mode: Stabilised / Locked'):(lang==='zh'?'全密封浮波（內置飛輪儲能・防海蝕）':'Sealed Buoy (Internal Flywheel • Anti-Corrosion)'), 20, 29);
+    } else {
+      ctx.save(); ctx.translate(cx, cy-4); ctx.rotate(slope*0.85);
+      ctx.fillStyle = '#c82333'; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-110,-6); ctx.lineTo(116,-6); ctx.lineTo(100,26); ctx.lineTo(-98,26); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(-100,4,7,0,Math.PI*2); ctx.arc(110,2,6.5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      [-55,-18,18,55].forEach(function(px){ ctx.fillRect(px-3,-92,6,86); });
+      ctx.fillRect(-61,-52,122,5); ctx.fillRect(-61,-24,122,4);
+      var rShift = Math.sin(simT*2.2)*(isStorm?9:4);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.2;
+      [-36,-8,20].forEach(function(rx){ ctx.beginPath(); ctx.moveTo(rx,-86); ctx.lineTo(rx,-28+rShift); ctx.stroke(); });
+      ctx.save(); ctx.translate(38,-15); ctx.rotate(flywheel*1.1);
+      ctx.fillStyle='#e2e8f0'; ctx.strokeStyle='#334155'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(0,0,10,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(10,0); ctx.stroke(); ctx.restore();
+      ctx.fillStyle='#e5e7eb'; ctx.strokeStyle='#6b7280'; ctx.lineWidth=1.8;
+      ctx.beginPath(); ctx.moveTo(-68,-90); ctx.quadraticCurveTo(0,-103,68,-90); ctx.lineTo(68,-82); ctx.quadraticCurveTo(0,-94,-68,-82); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,248,235,0.96)'; ctx.fillRect(12,12,Math.min(cw-24,385),26);
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth=1.5; ctx.strokeRect(12,12,Math.min(cw-24,385),26);
+      ctx.fillStyle = '#9a3412'; ctx.font = 'bold 11.5px "PingFang HK","Microsoft JhengHei",sans-serif';
+      ctx.fillText(lang==='zh'?'大埔魚排船載驗證模型（非最終商業形態）':'Tai Po Boat Validation Prototype (NOT Final Form)', 20, 29);
+    }
+    window.requestAnimationFrame(drawSim);
+  }
+  q('fc-sim-buoy').addEventListener('click', function(){
+    simMode='buoy'; this.className='fc-mode-btn is-buoy'; q('fc-sim-boat').className='fc-mode-btn'; updateSimText();
+  });
+  q('fc-sim-boat').addEventListener('click', function(){
+    simMode='boat'; this.className='fc-mode-btn is-boat'; q('fc-sim-buoy').className='fc-mode-btn'; updateSimText();
+  });
+  q('fc-sim-pause').addEventListener('click', function(){
+    simPaused = !simPaused;
+    this.textContent = simPaused ? (lang==='zh'?'繼續':'Play') : (lang==='zh'?'暫停':'Pause');
+  });
+  q('fc-sim-wave').addEventListener('input', function(){
+    simWaveMm = parseInt(this.value,10) || 200;
+    var wbs = document.querySelectorAll('[data-wave]');
+    for(var i=0;i<wbs.length;i++) wbs[i].classList.toggle('is-on', parseInt(wbs[i].getAttribute('data-wave'),10)===simWaveMm);
+    updateSimMetrics();
+  });
+  var wBtns = document.querySelectorAll('[data-wave]');
+  for(var wi=0;wi<wBtns.length;wi++){
+    wBtns[wi].addEventListener('click', function(){
+      simWaveMm = parseInt(this.getAttribute('data-wave'),10);
+      q('fc-sim-wave').value = simWaveMm;
+      for(var j=0;j<wBtns.length;j++) wBtns[j].classList.remove('is-on');
+      this.classList.add('is-on');
+      updateSimMetrics();
+    });
+  }
+  var sBtns = document.querySelectorAll('[data-speed]');
+  for(var si=0;si<sBtns.length;si++){
+    sBtns[si].addEventListener('click', function(){
+      simSpeed = parseFloat(this.getAttribute('data-speed'));
+      for(var j=0;j<sBtns.length;j++) sBtns[j].classList.remove('is-on');
+      this.classList.add('is-on');
+    });
+  }
+  window.addEventListener('resize', resizeCanvas);
+  // ---------------- DRAG COMPARISON SLIDER ----------------
+  var cmpStage = q('fc-cmp-stage'), cmpRight = q('fc-cmp-right'), cmpHandle = q('fc-cmp-handle'), cmpRange = q('fc-cmp-range');
+  var cmpDrag = false;
+  function setCmp(p){
+    var v = Math.max(5, Math.min(95, p));
+    cmpRight.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+    cmpRight.style.webkitClipPath = 'inset(0 0 0 ' + v + '%)';
+    cmpHandle.style.left = v + '%';
+    cmpRange.value = Math.round(v);
+  }
+  cmpStage.addEventListener('pointerdown', function(e){
+    cmpDrag = true;
+    var r = cmpStage.getBoundingClientRect();
+    setCmp(((e.clientX - r.left) / r.width) * 100);
+    if(cmpStage.setPointerCapture) cmpStage.setPointerCapture(e.pointerId);
+  });
+  cmpStage.addEventListener('pointermove', function(e){
+    if(!cmpDrag) return;
+    var r = cmpStage.getBoundingClientRect();
+    setCmp(((e.clientX - r.left) / r.width) * 100);
+  });
+  cmpStage.addEventListener('pointerup', function(){ cmpDrag = false; });
+  cmpStage.addEventListener('pointercancel', function(){ cmpDrag = false; });
+  cmpRange.addEventListener('input', function(){ setCmp(parseFloat(this.value)); });
+  // ---------------- PRINCIPLE ANIMATION SWITCHER ----------------
+  q('fc-vid-zh').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-vid-en').classList.remove('is-on');
+    q('fc-anim-iframe').src = MEDIA_CONFIG.animZhEmbed;
+    q('fc-vid-ext').href = MEDIA_CONFIG.animZhUrl;
+  });
+  q('fc-vid-en').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-vid-zh').classList.remove('is-on');
+    q('fc-anim-iframe').src = MEDIA_CONFIG.animEnEmbed;
+    q('fc-vid-ext').href = MEDIA_CONFIG.animEnUrl;
+  });
+  // ---------------- 4-STEP INTERACTIVE CUTAWAY ----------------
+  var howData = [
+    {zh:{t:'Step 1｜動力增強系統（Power Boosting System）',d:'掌握海浪「扭矩大、行程小」的本質，只要 200mm 浪幅或 10° 輕微傾角即可起動，放大微弱動能。',a:'白話比喻：如同長柄扳手（力矩 T = F × L），輕輕一借力也能轉開緊扣的螺絲。'},en:{t:'Step 1 | Power Boosting System',d:'Captures high-torque, short-stroke wave motion—activating at just 200mm height or 10° tilt to amplify gentle movement.',a:'Analogy: Like a longer wrench (T = F × L) easing open a stubborn bolt.'}},
+    {zh:{t:'Step 2｜機械變頻技術（Mechanical Frequency Conversion）',d:'海浪高低與周期從不均勻。機械變頻機構自動調控節奏，將間歇性的擺動整理成連續且穩定的傳動。',a:'白話比喻：如同單車變速波箱，無論上坡或平路，雙腳都能維持平均節奏。'},en:{t:'Step 2 | Mechanical Frequency Conversion',d:'Automatically adapts to changing wave height and period, smoothing irregular rocking into steady mechanical drive.',a:'Analogy: Like a bicycle gearbox maintaining steady cadence across rolling hills.'}},
+    {zh:{t:'Step 3｜重心轉移與動力儲存裝置（CoG Shifting & Power Storage）',d:'配合重心轉移、彈簧與儲能飛輪先把能量暫存起來，徹底隔絕發電機負載阻力反推浮體，讓浮體持續順應浪勢。',a:'白話比喻：如同水塘先蓄水再平穩開閘，不會因水輪負載而堵住來水。'},en:{t:'Step 3 | Centre of Gravity Shifting & Power Storage',d:'Springs, gravity shifting, and flywheels store incoming wave energy so generator drag cannot push back against the buoy.',a:'Analogy: Like a reservoir buffering river flow so demand never stalls the inlet.'}},
+    {zh:{t:'Step 4｜低速發電機穩定輸出（Low-RPM Generator）',d:'由儲能裝置均勻推動 18 極／36 極低速發電機（1kW 級，亦備 30–150W 微型發電機），再經蓄電池與逆變器穩定供電。',a:'白話比喻：無需強求極高轉速，低速而厚力便能穩定點亮碼頭與家居。'},en:{t:'Step 4 | Low-RPM Generator Output',d:'Drives an 18- or 36-pole low-RPM generator (1kW class; 30–150W mini units) smoothly through storage batteries and inverters.',a:'Analogy: Calm, steady torque powers coastal lights without chasing extreme RPM.'}}
+  ];
+  var howCur = 0, howAuto = true, howTimer = null;
+  var howBtns = document.querySelectorAll('#fc-how-card .fc-step-btn');
+  function renderHow(){
+    for(var i=0;i<howBtns.length;i++){
+      howBtns[i].classList.toggle('is-active', i===howCur);
+      var nd = q('fc-hn-'+i); if(nd) nd.classList.toggle('is-hi', i===howCur);
+    }
+    q('fc-ex-t').textContent = howData[howCur][lang].t;
+    q('fc-ex-d').textContent = howData[howCur][lang].d;
+    q('fc-ex-a').textContent = howData[howCur][lang].a;
+    q('fc-how-auto').classList.toggle('is-on', howAuto);
+    q('fc-how-auto').textContent = howAuto ? (lang==='zh'?'自動輪播：開':'Auto Play: ON') : (lang==='zh'?'自動輪播：關':'Auto Play: OFF');
+    q('fc-how-svgwrap').classList.toggle('fc-paused', !howAuto);
+  }
+  function startHow(){
+    if(howTimer) clearInterval(howTimer);
+    if(howAuto) howTimer = setInterval(function(){ howCur = (howCur+1)%4; renderHow(); }, 4200);
+  }
+  for(var hi=0;hi<howBtns.length;hi++){
+    howBtns[hi].addEventListener('click', function(){ howCur = parseInt(this.getAttribute('data-step'),10); howAuto=false; startHow(); renderHow(); });
+  }
+  q('fc-how-auto').addEventListener('click', function(){ howAuto = !howAuto; startHow(); renderHow(); });
+  // ---------------- DUAL FORM PHOTO / 3D VIEWER ----------------
+  q('fc-form-view-photo').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-form-view-3d').classList.remove('is-on');
+    q('fc-panel-photo').style.display = 'grid';
+    q('fc-panel-3d').style.display = 'none';
+    q('fc-3d-ctrl-wrap').style.display = 'none';
+  });
+  q('fc-form-view-3d').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-form-view-photo').classList.remove('is-on');
+    q('fc-panel-photo').style.display = 'none';
+    q('fc-panel-3d').style.display = 'block';
+    q('fc-3d-ctrl-wrap').style.display = 'flex';
+  });
+  q('fc-3d-yaw').addEventListener('input', function(){
+    var deg = parseInt(this.value,10) || 0;
+    q('fc-3d-deg').textContent = deg + '°';
+    q('fc-3d-left').style.transform = 'rotateY(' + deg + 'deg)';
+    q('fc-3d-right').style.transform = 'rotateY(' + (-deg) + 'deg)';
+  });
+  var curBoatKey = 'boat';
+  q('fc-boat-pic-1').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-boat-pic-2').classList.remove('is-on');
+    curBoatKey = 'boat';
+    setImg('fc-img-boat-main', MEDIA_CONFIG.boatPhoto, 'fc-fb-boat');
+  });
+  q('fc-boat-pic-2').addEventListener('click', function(){
+    this.classList.add('is-on'); q('fc-boat-pic-1').classList.remove('is-on');
+    curBoatKey = 'latest';
+    setImg('fc-img-boat-main', MEDIA_CONFIG.latestPhoto, 'fc-fb-boat');
+  });
+  // ---------------- ROI TABS & CALCULATOR ----------------
+  var rtabs = document.querySelectorAll('[data-rtab]');
+  for(var ri=0;ri<rtabs.length;ri++){
+    rtabs[ri].addEventListener('click', function(){
+      var key = this.getAttribute('data-rtab');
+      for(var j=0;j<rtabs.length;j++) rtabs[j].classList.remove('is-active');
+      this.classList.add('is-active');
+      var panes = document.querySelectorAll('.fc-tab-pane');
+      for(var p=0;p<panes.length;p++) panes[p].classList.remove('is-active');
+      q('fc-rtab-'+key).classList.add('is-active');
+    });
+  }
+  var specs = {
+    '3':{kw:3,price:80000,kwh:72,maint:3650},
+    '5':{kw:5,price:150000,kwh:120,maint:3650},
+    '10':{kw:10,price:200000,kwh:240,maint:3650}
+  };
+  var cases = {
+    pier:{spec:'3',qty:1,rate:1.00,zh:'例 1 碼頭：雙樁夾碼連伸縮桿（適應潮水漲退，漲潮預留約 1 米高度），供 20 支 300W 夜間照明 10 小時（日用 60 kWh，額定日產 72 kWh），按 PDF 算式 HK$80,000 ÷ (60 - 10) = 1,600 日（4.38 年）。',en:'Case 1 Pier: Telescopic mount between pier piles (~1m tide clearance); powers 20×300W lights for 10h/night (60 kWh/d load, 72 kWh/d rated). PDF: 80,000 ÷ (60-10) = 1,600 days (4.38 yrs).'},
+    hotel:{spec:'10',qty:17,rate:1.00,zh:'例 2 渡假酒店：100 間房（2,000 kWh）＋酒店設施（2,000 kWh）＝日需 4,000 kWh。以 17 台 10kW 列陣式部署（離岸 10m 以上用錨／石躉固定或掛於浮橋下），總價 HK$340 萬；單台 HK$20 萬 ÷ (240 - 10) ≈ 869.6 日（2.38 年）。',en:'Case 2 Resort: 100 rooms (2,000 kWh) + facilities (2,000 kWh) = 4,000 kWh/d via 17×10kW moored array or under pontoons (HK$3.4M). Per unit: 200,000 ÷ (240-10) ≈ 869.6 d (2.38 yrs).'},
+    home:{spec:'5',qty:1,rate:1.00,zh:'例 3 沿海住戶：4 人家庭（80 kWh）＋電動車（30 kWh）＝日需 110 kWh；配 1 台 5kW（額定日產 120 kWh，HK$150,000），按 HK$150,000 ÷ (120 - 10) ≈ 1,363.6 日（約 3.74 年；原 PDF 取整 1,363 日／3.73 年）。',en:'Case 3 Home: 4 residents (80 kWh) + EV (30 kWh) = 110 kWh/d via 1×5kW (120 kWh/d rated, HK$150k). Exact: 150,000 ÷ (120-10) ≈ 1,363.6 d (3.74 yrs; PDF rounds 1,363 d / 3.73 yrs).'}
+  };
+  var activeCase = 'pier';
+  function populateRegionSelect(){
+    var sel = q('fc-r-region');
+    var prev = sel.value || '1.00';
+    sel.innerHTML = '';
+    EXCEL82_RATES.forEach(function(r){
+      var opt = document.createElement('option');
+      opt.value = String(r.tariff);
+      var ty = r.type==='res' ? (lang==='zh'?'民用':'Res.') : (lang==='zh'?'商用':'Com.');
+      opt.textContent = (lang==='zh'?r.nameZh:r.nameEn) + ' (' + ty + ') — HK$' + r.tariff;
+      sel.appendChild(opt);
+    });
+    sel.value = prev;
+  }
+  function renderCaseSvg(){
+    var box = q('fc-case-svg');
+    if(activeCase==='hotel'){
+      box.innerHTML = '<svg viewBox="0 0 360 110" width="100%"><rect width="360" height="110" rx="10" fill="#eaf5fc"/><rect x="14" y="18" width="90" height="72" rx="6" fill="#fff" stroke="#0b5e9c" stroke-width="2"/><text x="59" y="58" text-anchor="middle" fill="#0b5e9c" font-size="11" font-weight="700">'+(lang==='zh'?'酒店 100 房':'100 Rooms')+'</text><line x1="104" y1="54" x2="152" y2="54" stroke="#138a60" stroke-width="4" stroke-dasharray="5 3"/><rect x="150" y="18" width="196" height="74" rx="10" fill="#cfe9f9" stroke="#7eb6da"/><circle cx="195" cy="40" r="11" fill="#f5c418"/><circle cx="245" cy="40" r="11" fill="#f5c418"/><circle cx="295" cy="40" r="11" fill="#f5c418"/><circle cx="195" cy="70" r="11" fill="#f5c418"/><circle cx="245" cy="70" r="11" fill="#f5c418"/><circle cx="295" cy="70" r="11" fill="#f5c418"/><line x1="195" y1="40" x2="295" y2="40" stroke="#0b5e9c" stroke-width="1.5"/><line x1="195" y1="70" x2="295" y2="70" stroke="#0b5e9c" stroke-width="1.5"/></svg>';
+    } else if(activeCase==='home'){
+      box.innerHTML = '<svg viewBox="0 0 360 110" width="100%"><rect width="360" height="110" rx="10" fill="#eaf5fc"/><ellipse cx="64" cy="68" rx="34" ry="22" fill="#f5c418" stroke="#b78a00" stroke-width="2"/><path d="M98 70 L146 70 L146 56 L170 56" fill="none" stroke="#138a60" stroke-width="4"/><rect x="170" y="28" width="70" height="58" rx="6" fill="#fff" stroke="#0b5e9c" stroke-width="2"/><text x="205" y="54" text-anchor="middle" fill="#0b5e9c" font-size="10.5" font-weight="700">'+(lang==='zh'?'儲電＋逆變':'Battery/Inv')+'</text><text x="205" y="72" text-anchor="middle" fill="#138a60" font-size="10" font-weight="700">120 kWh/d</text><line x1="240" y1="56" x2="268" y2="56" stroke="#0b5e9c" stroke-width="3"/><polygon points="270,54 306,24 342,54 342,88 270,88" fill="#fff" stroke="#0b5e9c" stroke-width="2"/><text x="306" y="72" text-anchor="middle" fill="#0b5e9c" font-size="10.5" font-weight="700">'+(lang==='zh'?'住宅+EV':'Home+EV')+'</text></svg>';
+    } else {
+      box.innerHTML = '<svg viewBox="0 0 360 110" width="100%"><rect width="360" height="110" rx="10" fill="#eaf5fc"/><rect x="0" y="68" width="360" height="42" fill="#9fd0ee"/><rect x="108" y="16" width="16" height="82" fill="#64748b"/><rect x="236" y="16" width="16" height="82" fill="#64748b"/><rect x="124" y="42" width="112" height="10" fill="#94a3b8"/><rect x="174" y="34" width="12" height="32" fill="#0b5e9c"/><ellipse cx="180" cy="70" rx="34" ry="18" fill="#f5c418" stroke="#b78a00" stroke-width="2"/><text x="180" y="29" text-anchor="middle" fill="#0b5e9c" font-size="10.5" font-weight="700">'+(lang==='zh'?'碼頭伸縮夾碼（預留 1m 潮位）':'Pier Telescopic Mount (1m tide)')+'</text></svg>';
+    }
+  }
+  function calcRoi(){
+    var s = specs[q('fc-r-spec').value];
+    var qty = parseInt(q('fc-r-qty').value,10) || 1;
+    var rate = parseFloat(q('fc-r-rate').value) || 1.0;
+    q('fc-r-lbl-spec').textContent = s.kw + ' kW';
+    q('fc-r-lbl-qty').textContent = qty + (lang==='zh'?' 台':' unit'+(qty>1?'s':''));
+    q('fc-r-lbl-rate').textContent = 'HK$' + rate.toFixed(2);
+    var ratedDay = s.kwh * qty;
+    var effDay = (activeCase==='pier' && qty===1 && q('fc-r-spec').value==='3') ? 60 : ratedDay;
+    var cap = s.price * qty;
+    var dayNet = effDay * rate - (s.maint/365)*qty;
+    q('fc-r-cap').textContent = 'HK$' + fmt(cap);
+    q('fc-r-kwh').textContent = fmt(ratedDay) + ' kWh';
+    if(dayNet > 0){
+      var days = cap / dayNet;
+      q('fc-r-days').textContent = fmt(days) + (lang==='zh'?' 日':' d');
+      q('fc-r-yrs').textContent = (days/365).toFixed(2) + (lang==='zh'?' 年':' yrs');
+      q('fc-r-yrnet').textContent = 'HK$' + fmt(dayNet*365);
+    } else {
+      q('fc-r-days').textContent = '—';
+      q('fc-r-yrs').textContent = '—';
+      q('fc-r-yrnet').textContent = lang==='zh'?'未抵銷保養':'Below maint.';
+    }
+    q('fc-r-desc').textContent = activeCase ? cases[activeCase][lang] : (lang==='zh'?'自訂試算組合（按所選功率、數量與電費即時計算）。':'Custom scenario calculated live from your inputs.');
+    renderCaseSvg();
+  }
+  var cBtns = document.querySelectorAll('.fc-case-btn');
+  for(var ci=0;ci<cBtns.length;ci++){
+    cBtns[ci].addEventListener('click', function(){
+      activeCase = this.getAttribute('data-case');
+      var cs = cases[activeCase];
+      q('fc-r-spec').value = cs.spec;
+      q('fc-r-qty').value = cs.qty;
+      q('fc-r-rate').value = cs.rate;
+      for(var j=0;j<cBtns.length;j++){ cBtns[j].style.borderColor='#d5e4f0'; cBtns[j].style.background='#fff'; }
+      this.style.borderColor='#138a60'; this.style.background='#f2fcf7';
+      calcRoi();
+    });
+  }
+  q('fc-r-spec').addEventListener('change', function(){ activeCase=null; calcRoi(); });
+  q('fc-r-qty').addEventListener('input', function(){ if(!(activeCase==='pier' && parseInt(this.value,10)===1)) activeCase=null; calcRoi(); });
+  q('fc-r-region').addEventListener('change', function(){ q('fc-r-rate').value = parseFloat(this.value); calcRoi(); });
+  q('fc-r-rate').addEventListener('input', calcRoi);
+  // ---------------- GLOBAL EXCEL 82 CHART ----------------
+  var glType = 'res';
+  var glSelId = 'de_r';
+  function renderGlobalChart(){
+    var list = EXCEL82_RATES.filter(function(x){ return x.type===glType; }).slice().sort(function(a,b){ return a.sheetPayback - b.sheetPayback; });
+    var maxP = 10.0;
+    var rowH = 32, topPad = 14, h = topPad + list.length * rowH + 14;
+    var svg = '<svg viewBox="0 0 760 ' + h + '" width="100%" role="img" aria-label="Global payback bar chart">';
+    list.forEach(function(item, idx){
+      var y = topPad + idx * rowH;
+      var barW = Math.min(440, (item.sheetPayback / maxP) * 440);
+      var isSel = item.id === glSelId;
+      var fill = isSel ? '#138a60' : (item.sheetPayback < 3.5 ? '#0f7cc3' : (item.sheetPayback < 5.5 ? '#3b9ad9' : '#7ba6c7'));
+      svg += '<g class="fc-chart-bar-row" data-gid="'+item.id+'">';
+      svg += '<rect x="0" y="'+(y-2)+'" width="760" height="'+(rowH-2)+'" rx="6" fill="'+(isSel?'#e6f7f0':'transparent')+'"/>';
+      svg += '<text x="118" y="'+(y+17)+'" text-anchor="end" fill="#132b3e" font-size="12.5" font-weight="'+(isSel?'800':'600')+'">'+(lang==='zh'?item.nameZh:item.nameEn)+'</text>';
+      svg += '<rect x="132" y="'+(y+3)+'" width="440" height="20" rx="6" fill="#edf4f9"/>';
+      svg += '<rect x="132" y="'+(y+3)+'" width="'+barW.toFixed(1)+'" height="20" rx="6" fill="'+fill+'"/>';
+      svg += '<text x="'+(132+barW+10).toFixed(1)+'" y="'+(y+17)+'" fill="#0f3452" font-size="12" font-weight="700">'+item.sheetPayback.toFixed(2)+(lang==='zh'?' 年':' yrs')+' (HK$'+item.tariff+')</text>';
+      svg += '</g>';
+    });
+    svg += '</svg>';
+    q('fc-gl-chart').innerHTML = svg;
+    var rows = q('fc-gl-chart').querySelectorAll('.fc-chart-bar-row');
+    for(var k=0;k<rows.length;k++){
+      rows[k].addEventListener('click', function(){
+        glSelId = this.getAttribute('data-gid');
+        renderGlobalChart();
+      });
+    }
+    var cur = list.filter(function(x){ return x.id===glSelId; })[0] || list[0];
+    glSelId = cur.id;
+    var revDay = 240 * cur.tariff;
+    var rev20 = cur.id==='hk_r' ? 1728000 : Math.round(revDay * 7300);
+    var gross20 = rev20 - INFRA_10KW;
+    q('fc-gl-detail').textContent = (lang==='zh')
+      ? (cur.nameZh + '（' + (cur.type==='res'?'民用':'商用') + '）｜參考電價：HK$' + cur.tariff + '/kWh｜理論日售電：HK$' + revDay.toFixed(1) + '｜20 年售電收入：HK$' + fmt(rev20) + '｜扣除 HK$431,500 總基建保養後毛利：HK$' + fmt(gross20) + '｜Excel 原表回本期：' + cur.sheetPayback.toFixed(2) + ' 年（按 240×365 算式核對為 ' + (INFRA_10KW/(240*365*cur.tariff)).toFixed(2) + ' 年）。')
+      : (cur.nameEn + ' (' + (cur.type==='res'?'Residential':'Commercial') + ') | Tariff: HK$' + cur.tariff + '/kWh | Daily rev: HK$' + revDay.toFixed(1) + ' | 20-yr rev: HK$' + fmt(rev20) + ' | Gross after HK$431,500 infra: HK$' + fmt(gross20) + ' | Sheet payback: ' + cur.sheetPayback.toFixed(2) + ' yrs (formula: ' + (INFRA_10KW/(240*365*cur.tariff)).toFixed(2) + ' yrs).');
+  }
+  q('fc-gl-res').addEventListener('click', function(){ glType='res'; glSelId='de_r'; this.classList.add('is-on'); q('fc-gl-com').classList.remove('is-on'); renderGlobalChart(); });
+  q('fc-gl-com').addEventListener('click', function(){ glType='com'; glSelId='de_c'; this.classList.add('is-on'); q('fc-gl-res').classList.remove('is-on'); renderGlobalChart(); });
+  // ---------------- 5-YEAR COMPOUND EXPLORER (V5 / V4) ----------------
+  var cpMode = 'v5';
+  function renderCompound(){
+    var sl = q('fc-cp-slider');
+    if(cpMode === 'v5'){
+      sl.min = 1; sl.max = 21;
+      var idx = Math.min(21, Math.max(1, parseInt(sl.value,10) || 21)) - 1;
+      var st = V5_STEPS[idx];
+      q('fc-cp-cur-lbl').textContent = (lang==='zh'?'第 '+st.n+' 台':'Unit #'+st.n);
+      q('fc-cp-units').textContent = st.n + (lang==='zh'?' 台':'');
+      q('fc-cp-dayrev').textContent = 'HK$' + fmt(st.revDay);
+      q('fc-cp-days').textContent = fmt(st.cumDays) + (lang==='zh'?' 日':' d');
+      q('fc-cp-annrev').textContent = 'HK$' + fmt(st.revDay * 365);
+      var maxR = V5_STEPS[20].revDay;
+      var svg = '<svg viewBox="0 0 700 185" width="100%">';
+      V5_STEPS.forEach(function(item, k){
+        var bh = (item.revDay / maxR) * 130;
+        var x = 22 + k * 31.5;
+        var col = k===idx ? '#138a60' : (k < idx ? '#0f7cc3' : '#cfe2f1');
+        svg += '<rect x="'+x.toFixed(1)+'" y="'+(155-bh).toFixed(1)+'" width="22" height="'+bh.toFixed(1)+'" rx="4" fill="'+col+'"/>';
+        if(item.n===1 || item.n===5 || item.n===10 || item.n===15 || item.n===21){
+          svg += '<text x="'+(x+11).toFixed(1)+'" y="173" text-anchor="middle" fill="#375166" font-size="10.5">'+item.n+'</text>';
+        }
+      });
+      svg += '</svg>';
+      q('fc-cp-chart').innerHTML = svg;
+      q('fc-cp-note').textContent = lang==='zh'
+        ? 'V5 原表註記：單台 HK$240,000、每度電 HK$2 售電滾存，5 年（1,825 天）達 21 台、年售電 HK$3,679,200（增幅約 15.33 倍）。核對提示：原表第 14 台填 38.27 日，按 240,000 ÷ 6,720 實算為 35.71 日，故總計約 1,822.68 日；另本複式推演未扣除維護費（原表附註 10kW 級首 5 年無需大修，其後每 5 年保養 HK$30,000 及儲電更換 HK$20,000，平均 HK$10,000／年）。'
+        : 'V5 model: HK$240k/unit at HK$2/kWh reinvested over 5 years reaches 21 units generating HK$3,679,200/yr (~15.33×). Audit note: Unit #14 exact math is 35.71 d (sheet shows 38.27 d), totaling ~1,822.68 d; model excludes maintenance (sheet notes HK$30k/5yr upkeep + HK$20k/5yr battery after yr 5, avg HK$10k/yr).';
+    } else {
+      sl.min = 1; sl.max = 5;
+      var yIdx = Math.min(5, Math.max(1, parseInt(sl.value,10) || 5)) - 1;
+      var ys = V4_STEPS[yIdx];
+      q('fc-cp-cur-lbl').textContent = lang==='zh'?'第 '+ys.year+' 年':'Year '+ys.year;
+      q('fc-cp-units').textContent = ys.n + (lang==='zh'?' 台':'');
+      q('fc-cp-dayrev').textContent = 'HK$' + fmt(ys.rev/360);
+      q('fc-cp-days').textContent = (lang==='zh'?'第 '+ys.year+' 年':'Year '+ys.year);
+      q('fc-cp-annrev').textContent = 'HK$' + fmt(ys.rev);
+      var maxY = V4_STEPS[4].rev;
+      var sv4 = '<svg viewBox="0 0 700 185" width="100%">';
+      V4_STEPS.forEach(function(it, k){
+        var bh = (it.rev / maxY) * 126;
+        var x = 75 + k * 120;
+        var col = k===yIdx ? '#138a60' : (k < yIdx ? '#0f7cc3' : '#cfe2f1');
+        sv4 += '<rect x="'+x+'" y="'+(150-bh).toFixed(1)+'" width="76" height="'+bh.toFixed(1)+'" rx="6" fill="'+col+'"/>';
+        sv4 += '<text x="'+(x+38)+'" y="'+(144-bh).toFixed(1)+'" text-anchor="middle" fill="#0f3452" font-size="11" font-weight="700">'+it.n+(lang==='zh'?'台':'u')+'</text>';
+        sv4 += '<text x="'+(x+38)+'" y="172" text-anchor="middle" fill="#375166" font-size="11.5">'+(lang==='zh'?'第'+it.year+'年':'Y'+it.year)+'</text>';
+      });
+      sv4 += '</svg>';
+      q('fc-cp-chart').innerHTML = sv4;
+      q('fc-cp-note').textContent = lang==='zh'
+        ? 'V4 原表假設：單台 HK$172,800、每度電 HK$2（按 360 日／年計，每年收入恰等於一台機價），1→2→4→8→16 台，第 5 年理論年售電 HK$2,764,800（原表結論寫 2,764,000，增幅約 16 倍），未扣除保養費用。'
+        : 'V4 model: HK$172,800/unit at HK$2/kWh (360 d/yr), doubling 1→2→4→8→16 units with Year-5 revenue of HK$2,764,800 (~16×), excluding maintenance.';
+    }
+  }
+  q('fc-cp-v5').addEventListener('click', function(){ cpMode='v5'; this.classList.add('is-on'); q('fc-cp-v4').classList.remove('is-on'); q('fc-cp-slider').max=21; q('fc-cp-slider').value=21; renderCompound(); });
+  q('fc-cp-v4').addEventListener('click', function(){ cpMode='v4'; this.classList.add('is-on'); q('fc-cp-v5').classList.remove('is-on'); q('fc-cp-slider').max=5; q('fc-cp-slider').value=5; renderCompound(); });
+  q('fc-cp-slider').addEventListener('input', renderCompound);
+  // ---------------- GRID ARCHITECTURE SWITCHER ----------------
+  var gMode = 'small';
+  function renderGridSvg(){
+    var steps, cap;
+    if(gMode==='small'){
+      steps = lang==='zh' ? ['浮波發電','岸上輸電','充電控制器/蓄電池/逆變器','配電箱/電表/Fuse Box'] : ['Buoy Gen.','Transmission','Controller / Battery / Inv.','DB / Meter / Fuse Box'];
+      cap = lang==='zh' ? '小型自用模式（04 示意圖）：小量電力自用或售電設備增減，整體費用相近。' : 'Small self-use mode (doc 04): Similar overall hardware cost whether self-consuming or small feed-in.';
+    } else if(gMode==='util'){
+      steps = lang==='zh' ? ['海上列陣（離岸≥10m/水深≥2m）','海底輸電纜','電力公司配電站','輸電網絡→用戶'] : ['Array (≥10m off, ≥2m deep)','Subsea Cable','Utility Substation','Grid → End Users'];
+      cap = lang==='zh' ? '大型發電場・出售給電力公司：省略龐大儲電投資，直接併入既有配電站與電網。' : 'Large farm selling to utility: Feeds directly into substation and existing power grid.';
+    } else {
+      steps = lang==='zh' ? ['海上列陣（離岸≥10m/水深≥2m）','輸電纜','自設儲電系統','配電站→直接用戶'] : ['Array (≥10m off, ≥2m deep)','Transmission','On-Site Storage','Substation → Direct User'];
+      cap = lang==='zh' ? '大型發電場・直接售予用戶：需自設輸電網絡與儲電系統，適合沿岸工場或渡假村集群。' : 'Large farm direct-to-user: Requires dedicated transmission and storage—suited to coastal plants or resorts.';
+    }
+    var svg = '<svg viewBox="0 0 820 120" width="100%">';
+    steps.forEach(function(st, i){
+      var x = 16 + i * 202;
+      var bg = i===0 ? '#fff5cc' : (i===steps.length-1 ? '#e6f7f0' : '#eaf4fc');
+      var bd = i===0 ? '#d9a400' : (i===steps.length-1 ? '#138a60' : '#0b5e9c');
+      svg += '<rect x="'+x+'" y="24" width="174" height="72" rx="14" fill="'+bg+'" stroke="'+bd+'" stroke-width="2.5"/>';
+      svg += '<text x="'+(x+87)+'" y="65" text-anchor="middle" fill="#132b3e" font-size="11.5" font-weight="700">'+st+'</text>';
+      if(i < steps.length-1){
+        svg += '<line x1="'+(x+174)+'" y1="60" x2="'+(x+202)+'" y2="60" stroke="#0b5e9c" stroke-width="3.5" class="fc-flow"/>';
+      }
+    });
+    svg += '</svg>';
+    q('fc-grid-svg').innerHTML = svg;
+    q('fc-grid-caption').textContent = cap;
+  }
+  var gBtns = document.querySelectorAll('[data-gmode]');
+  for(var gi=0;gi<gBtns.length;gi++){
+    gBtns[gi].addEventListener('click', function(){
+      gMode = this.getAttribute('data-gmode');
+      for(var j=0;j<gBtns.length;j++) gBtns[j].classList.remove('is-on');
+      this.classList.add('is-on');
+      renderGridSvg();
+    });
+  }
+  // ---------------- LIGHTBOX ----------------
+  var lbMeta = {
+    buoy:{url:MEDIA_CONFIG.buoyPhoto,zh:'圓形／圓筒形全密封浮波實物（商業目標形態：100% 全天候密封防海蝕）',en:'Circular/cylindrical fully sealed buoy hardware (target commercial form)'},
+    boat:{url:MEDIA_CONFIG.boatPhoto,zh:'船載合規測試模型實物（僅作配合香港海事法例之可行性驗證・非最終商業形態）',en:'Boat-mounted validation rig (compliance testing only — NOT final form)'},
+    latest:{url:MEDIA_CONFIG.latestPhoto,zh:'最新實拍圖（img_0085）',en:'Latest field photograph (img_0085)'},
+    founder:{url:MEDIA_CONFIG.founderPhoto,zh:'創辦人袁潤輝先生工作實拍',en:'Founder Yuen Yun Fai at work'}
+  };
+  var lbFrames = document.querySelectorAll('[data-lb]');
+  function openLb(key){
+    var m = lbMeta[key]; if(!m) return;
+    q('fc-lb-img').src = m.url;
+    q('fc-lb-cap').textContent = m[lang];
+    q('fc-lightbox').classList.add('is-open');
+  }
+  for(var li=0;li<lbFrames.length;li++){
+    lbFrames[li].addEventListener('click', function(){
+      var key = this.getAttribute('data-lb');
+      var isMainBoat = (this.querySelector('img') && this.querySelector('img').id === 'fc-img-boat-main');
+      if(isMainBoat && curBoatKey==='latest') key = 'latest';
+      openLb(key);
+    });
+  }
+  q('fc-lb-close').addEventListener('click', function(){ q('fc-lightbox').classList.remove('is-open'); });
+  q('fc-lightbox').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('is-open'); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') q('fc-lightbox').classList.remove('is-open'); });
+  // ---------------- CONTACT FORM DEMO ----------------
+  q('fc-contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nm = q('fc-cf-name').value.trim();
+    var st = q('fc-cf-status');
+    st.style.display = 'block';
+    st.className = 'fc-note';
+    st.textContent = lang==='zh'
+      ? ('多謝 ' + (nm||'閣下') + '！此為靜態示範表單，內容並未傳送至伺服器。正式上線時可接駁 Google 表單或 Formspree 接收訊息。')
+      : ('Thank you, ' + (nm||'guest') + '! This is a static demo form—no data was sent. Connect Google Forms or Formspree to receive live messages.');
+    this.reset();
+  });
+  // ---------------- INIT ----------------
+  initMedia();
+  resizeCanvas();
+  populateRegionSelect();
+  applyLang();
+  startHow();
+  drawSim();
+})();
+</script>
+</body>
+</html>
