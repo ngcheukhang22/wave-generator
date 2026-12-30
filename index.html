@@ -532,19 +532,45 @@ table.tbl tr:last-child td{border-bottom:0;}
           <h2 class="h2" style="margin-bottom:4px;" data-zh="研究團隊十年深耕細作，外行看熱鬧，內行看門道" data-en="Ten Years of Hands-On Prototyping—Built for Those Who Know">研究團隊十年深耕細作，外行看熱鬧，內行看門道</h2>
         </div>
         <div class="chips" id="gal-pages">
-          <button type="button" class="chip on" data-gcat="all" data-zh="全部實拍（11 張）" data-en="All Photos (11)">全部實拍（11 張）</button>
-          <button type="button" class="chip" data-gcat="early" data-zh="2018–20 早期（3 張）" data-en="2018–20 Early (3)">2018–20 早期（3 張）</button>
-          <button type="button" class="chip" data-gcat="smt" data-zh="2022–23 三門仔（5 張）" data-en="2022–23 Sam Mun Tsai (5)">2022–23 三門仔（5 張）</button>
-          <button type="button" class="chip" data-gcat="latest" data-zh="密封浮波與最新（3 張）" data-en="Sealed Buoy &amp; Latest (3)">密封浮波與最新（3 張）</button>
+          <button type="button" class="chip on" data-gcat="all" data-zh="全部實拍" data-en="All Photos">全部實拍</button>
+          <button type="button" class="chip" data-gcat="early" data-zh="2018–20 早期" data-en="2018–20 Early">2018–20 早期</button>
+          <button type="button" class="chip" data-gcat="smt" data-zh="2022–23 三門仔" data-en="2022–23 Sam Mun Tsai">2022–23 三門仔</button>
+          <button type="button" class="chip" data-gcat="latest" data-zh="密封浮波與最新" data-en="Sealed Buoy &amp; Latest">密封浮波與最新</button>
         </div>
       </div>
 
-      <!-- Newly Added Early Development Videos (87o6eX7Leog & nRgVSFTjXfc) -->
-      <div class="early-vids">
+      <!-- Embedded Prototype & Early Development Videos (2x2 Grid: T1+T2 ZH/EN + Early Clips) -->
+      <div class="early-vids" id="demo-videos">
         <div class="evid-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
-              <span class="tag tag-b" data-zh="早期發展紀錄 #1" data-en="Early R&amp;D #1">早期發展紀錄 #1</span>
+              <span class="tag tag-b">T1 + T2</span>
+              <strong style="margin-left:6px;font-size:14px;" data-zh="原型機測試示範（中文版）" data-en="Prototype Demo (Chinese)">原型機測試示範（中文版）</strong>
+            </div>
+            <a id="t12-zh-ext" href="https://www.youtube.com/watch?v=2WrXsiDDw3Y" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
+          </div>
+          <div class="vid-frame">
+            <iframe id="t12-zh-if" src="https://www.youtube.com/embed/2WrXsiDDw3Y?rel=0" title="T1+T2 Prototype Demo (Chinese)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="evid-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-b">T1 + T2</span>
+              <strong style="margin-left:6px;font-size:14px;" data-zh="原型機測試示範（英文版）" data-en="Prototype Demo (English)">原型機測試示範（英文版）</strong>
+            </div>
+            <a id="t12-en-ext" href="https://www.youtube.com/watch?v=YlOiQMSIov4" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
+          </div>
+          <div class="vid-frame">
+            <iframe id="t12-en-if" src="https://www.youtube.com/embed/YlOiQMSIov4?rel=0" title="T1+T2 Prototype Demo (English)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="evid-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <span class="tag tag-g" data-zh="早期發展 #1" data-en="Early R&amp;D #1">早期發展 #1</span>
               <strong style="margin-left:6px;font-size:14px;" data-zh="早期原型實測短片（Shorts）" data-en="Early Prototype Clip (Shorts)">早期原型實測短片（Shorts）</strong>
             </div>
             <a id="early-vid-1-ext" href="https://youtube.com/shorts/87o6eX7Leog" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
@@ -557,7 +583,7 @@ table.tbl tr:last-child td{border-bottom:0;}
         <div class="evid-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
-              <span class="tag tag-g" data-zh="早期發展紀錄 #2" data-en="Early R&amp;D #2">早期發展紀錄 #2</span>
+              <span class="tag tag-g" data-zh="早期發展 #2" data-en="Early R&amp;D #2">早期發展 #2</span>
               <strong style="margin-left:6px;font-size:14px;" data-zh="早期研發測試影片" data-en="Early Development Test Video">早期研發測試影片</strong>
             </div>
             <a id="early-vid-2-ext" href="https://youtu.be/nRgVSFTjXfc" target="_blank" rel="noopener noreferrer" class="btn btn-o" style="padding:4px 10px;font-size:11.5px;" data-zh="YouTube 觀看 ↗" data-en="Watch on YouTube ↗">YouTube 觀看 ↗</a>
@@ -571,7 +597,7 @@ table.tbl tr:last-child td{border-bottom:0;}
       <div class="note warn" style="margin-top:14px;" data-zh="註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。" data-en="Note: The Tai Po boat-mounted open rig is strictly for HK marine regulation compliance testing—NOT final form. Commercial builds use the fully sealed cylindrical buoy.">註：大埔魚排見到的紅艇開架機組只為符合香港海事法例進行可行性測試，並非最終商品；正式商業量產版本為全密封圓形／圓筒浮波，杜絕海水侵蝕。</div>
 
       <div class="bento" id="bento-grid"></div>
-      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換全部 11 張實拍）。日後於頂部 GALLERY_PHOTOS 貼入新網址即可無限擴充。" data-en="Click any photo to browse all 11 real shots full-screen (arrow keys supported). Add more URLs in GALLERY_PHOTOS anytime.">點擊任何實物相片全螢幕放大瀏覽（支援左右鍵切換）。於程式碼頂部 GALLERY_PHOTOS 加入相片連結即可自動擴充多頁。</div>
+      <div style="font-size:12px;color:var(--ink-muted);margin-top:10px;text-align:right;" data-zh="點擊相片可全螢幕放大瀏覽（支援左右鍵切換）。" data-en="Click any photo to view full-screen (arrow keys supported).">點擊相片可全螢幕放大瀏覽（支援左右鍵切換）。</div>
     </div>
   </div>
 </section>
@@ -831,7 +857,9 @@ var MEDIA_CONFIG = {
   animEnUrl: "https://youtu.be/Z0Ab0O6Tt5Q",
   animEnEmbed: "https://www.youtube.com/embed/Z0Ab0O6Tt5Q?rel=0",
   t12ZhUrl: "https://www.youtube.com/watch?v=2WrXsiDDw3Y",
+  t12ZhEmbed: "https://www.youtube.com/embed/2WrXsiDDw3Y?rel=0",
   t12EnUrl: "https://www.youtube.com/watch?v=YlOiQMSIov4",
+  t12EnEmbed: "https://www.youtube.com/embed/YlOiQMSIov4?rel=0",
   earlyVid1Url: "https://youtube.com/shorts/87o6eX7Leog",
   earlyVid1Embed: "https://www.youtube.com/embed/87o6eX7Leog?rel=0",
   earlyVid2Url: "https://youtu.be/nRgVSFTjXfc",
@@ -841,7 +869,7 @@ var MEDIA_CONFIG = {
   garageActivePhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg",
   founderPhoto: "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg"
 };
-// 十年磨一劍多圖照片牆（全部 11 張實拍；日後再加相只要多貼一行即可）
+// 十年磨一劍多圖照片牆（日後再加相只要多貼一行即可）
 var GALLERY_PHOTOS = [{"cat": "latest", "big": true, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20230119_181114.jpg", "zh": "2023.01｜100% 全密封圓筒浮波實物（商業目標形態）", "en": "2023.01 | 100% Sealed Cylindrical Buoy (Target Form)"}, {"cat": "latest", "big": true, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0085.jpg", "zh": "最新實拍｜大埔魚排實海紀錄（船載合規驗證）", "en": "Latest | Tai Po Fish Farm Sea Test (Compliance Rig)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002053.jpg", "zh": "2022.03｜三門仔測試實拍（一）", "en": "2022.03 | Sam Mun Tsai Trial (1)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002131_1.jpg", "zh": "2022.03｜三門仔測試實拍（二）", "en": "2022.03 | Sam Mun Tsai Trial (2)"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20220305_002203.jpg", "zh": "2022.03｜三門仔船載合規測試模型", "en": "2022.03 | Sam Mun Tsai Boat Validation Rig"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221119_180028.jpg", "zh": "2022.11｜三門仔實海測試紀錄", "en": "2022.11 | Sam Mun Tsai Sea Trial"}, {"cat": "smt", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20221204_170326.jpg", "zh": "2022.12｜三門仔階段測試實拍", "en": "2022.12 | Sam Mun Tsai Field Test"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20181212_164011.jpg", "zh": "2018.12｜早期原型研發實拍", "en": "2018.12 | Early Prototype R&D"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_20190503_173943.jpg", "zh": "2019.05｜早期機組測試紀錄", "en": "2019.05 | Early Unit Test Log"}, {"cat": "early", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img-20190723-wa0008.jpg", "zh": "2019.07｜早期研發測試實拍", "en": "2019.07 | Early Testing Photo"}, {"cat": "latest", "big": false, "url": "https://wavegeneratorcom.wordpress.com/wp-content/uploads/2026/12/img_0075.jpg", "zh": "創辦人袁潤輝工作實拍", "en": "Founder Yuen Yun Fai at Work"}];
 var BENCH_PAIRS = {
   early: [
@@ -910,6 +938,10 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     setImg('team-founder-img', MEDIA_CONFIG.founderPhoto);
     if(q('vid-t12-zh')) q('vid-t12-zh').href = MEDIA_CONFIG.t12ZhUrl;
     if(q('vid-t12-en')) q('vid-t12-en').href = MEDIA_CONFIG.t12EnUrl;
+    if(q('t12-zh-ext')) q('t12-zh-ext').href = MEDIA_CONFIG.t12ZhUrl;
+    if(q('t12-zh-if')) q('t12-zh-if').src = MEDIA_CONFIG.t12ZhEmbed;
+    if(q('t12-en-ext')) q('t12-en-ext').href = MEDIA_CONFIG.t12EnUrl;
+    if(q('t12-en-if')) q('t12-en-if').src = MEDIA_CONFIG.t12EnEmbed;
     if(q('early-vid-1-ext')) q('early-vid-1-ext').href = MEDIA_CONFIG.earlyVid1Url;
     if(q('early-vid-1-if')) q('early-vid-1-if').src = MEDIA_CONFIG.earlyVid1Embed;
     if(q('early-vid-2-ext')) q('early-vid-2-ext').href = MEDIA_CONFIG.earlyVid2Url;
@@ -1212,8 +1244,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
       curGalCat = this.getAttribute('data-gcat');
       for(var j=0;j<gpBtns.length;j++) gpBtns[j].classList.remove('on');
       this.classList.add('on');
-      renderBench();
-    renderGallery();
+      renderGallery();
     });
   }
   // ---------------- SECTION 4: ECONOMIC BENEFIT CHARTS ----------------
@@ -1413,7 +1444,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     lbIdx = (lbIdx + realPhotos.length) % realPhotos.length;
     var it = realPhotos[lbIdx];
     q('lb-img').src = it.url;
-    q('lb-cap').textContent = (lbIdx+1) + ' / ' + realPhotos.length + ' — ' + it[lang];
+    q('lb-cap').textContent = it[lang];
   }
   function openLbByIndex(i){ lbIdx = i || 0; showLb(); q('lb').classList.add('open'); }
   function openLbByUrl(url){
@@ -1456,6 +1487,7 @@ var V4_COMP_YR = [{"year": 1, "units": 1, "revYr": 172800}, {"year": 2, "units":
     renderFlowSvgs();
     renderElec();
     updateHz(parseInt(q('hz-slider').value,10)||40);
+    renderBench();
     renderGallery();
     renderCashflowChart();
     renderGlobalBars();
